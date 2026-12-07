@@ -14,6 +14,18 @@ Kies een missie in het menu. Gehaalde missies krijgen een vinkje (opgeslagen in 
 | 2 | **Operatie Stille Haven** | Nacht | Knip radiotelegrafiste Mira los uit een ren achter een pakhuis en breng haar naar de roeiboot. Mira loopt daarna mee, ongewapend en gewond. |
 | 3 | **Operatie Witte Molen** | Ochtendmist | Steel het codeboek uit de boerderij, blaas de radiomast op en verdwijn in het bos. Een uitkijkpost in de molen kijkt met een verrekijker heel ver over de akkers. |
 
+## Moeilijkheid
+
+Kies in het menu een modus; je keuze wordt onthouden.
+
+| Modus | Wat je ziet |
+| --- | --- |
+| **Verkenner** | Alles: alle bewakers en hun kijkkegels, de hele kaart. Goed om te leren. |
+| **Veteraan** (standaard) | Bewakers en lichamen alleen waar je team zicht heeft. Waar je nog niet bent geweest is het donker, waar je eerder was gedimd. Kijkkegels zie je door een bewaker aan te tikken. Een bewaker die uit beeld raakt laat 20 seconden een merkteken achter. Je kunt minder ver uitzoomen. |
+| **Elite** | Als Veteraan, maar merktekens verdwijnen na 6 seconden, je overziet nog minder en bewakers reageren sneller. |
+
+Doelen en het ophaalpunt zijn in elke modus zichtbaar.
+
 ## Het team
 
 | | Rol | Vaardigheden |
@@ -71,6 +83,7 @@ src/ui.js · input.js · audio.js
 src/progress.js         gehaalde missies (localStorage)
 src/icons.js            eigen iconenset (SVG-paden, ook op de canvas)
 src/engine/objectives.js  doelen: vernietigen, ophalen, bevrijden, ophaalpunt
+src/engine/sight.js     moeilijkheidsmodi, zicht van het team, verkende gebieden, merktekens
 src/missions/
   index.js              lijst met missies in speelvolgorde
   team.js               het vaste team (Bram, Lotte, Jens)

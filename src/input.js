@@ -1,5 +1,6 @@
 // Aanraken, muis en tikken op de kaart
 import {S} from './state.js';
+import {bodyVisible,visibleToTeam} from './engine/sight.js';
 import {sfx} from './audio.js';
 import {H,T,W,angTo,clamp,cv,dist,mini,walkable} from './core.js';
 import {los,pathWorld} from './engine/path.js';
@@ -36,7 +37,8 @@ cv.addEventListener('wheel',e=>{e.preventDefault();stopPan();const w=s2w(e.clien
 mini.addEventListener('pointerdown',e=>{stopPan();const r=mini.getBoundingClientRect();cam.x=(e.clientX-r.left)/r.width*W*T;cam.y=(e.clientY-r.top)/r.height*H*T;clampCam();});
 
 function nearestOf(list,p,r){let best=null,bd=r;for(const o of list){const d=dist(o,p);if(d<bd){bd=d;best=o;}}return best;}
-const draggable=()=>S.guards.filter(g=>!g.alive&&!g.dragged&&!g.floating&&!g.sunk);
+const draggable=()=>S.guards.filter(g=>!g.alive&&!g.dragged&&!g.floating&&!g.sunk&&bodyVisible(g));
+const seenGuards=()=>S.guards.filter(g=>g.alive&&visibleToTeam(g));
 function startDrag(c,b){
  if(b.tower){toast('Dat lichaam ligt boven op de toren',true);return;}
  if(c.drag){toast('Laat eerst het andere lichaam los',true);return;}
@@ -51,16 +53,16 @@ function onTap(sx,sy){
  if(S.mode){abilityTap(c,S.mode,wp,hr);return;}
  const body=nearestOf(draggable(),wp,hr*1.1);
  if(body&&!c.drag){startDrag(c,body);return;}
- if(!S.showCones){const g=nearestOf(S.guards.filter(g=>g.alive),wp,hr);if(g){g.inspect=!g.inspect;return;}}
+ if(!S.showCones){const g=nearestOf(seenGuards(),wp,hr);if(g){g.inspect=!g.inspect;return;}}
  c.task=null;
  const p=pathWorld(c,wp);if(!p){toast('Daar kan niemand komen',true);return;}
  c.path=p;
 }
 function abilityTap(c,m,wp,hr){
- if(m==='knife'){const g=nearestOf(S.guards.filter(g=>g.alive),wp,hr*1.3);if(!g){toast('Tik op een bewaker');return;}
+ if(m==='knife'){const g=nearestOf(seenGuards(),wp,hr*1.3);if(!g){toast('Tik op een bewaker');return;}
   c.task={type:'knife',target:g,re:0};}
  else if(m==='drag'){const b=nearestOf(draggable(),wp,hr*1.3);if(!b){toast('Tik op een lichaam');return;}startDrag(c,b);}
- else if(m==='rifle'||m==='pistol'){const g=nearestOf(S.guards.filter(g=>g.alive),wp,hr*1.3);if(!g){toast('Tik op een bewaker');return;}
+ else if(m==='rifle'||m==='pistol'){const g=nearestOf(seenGuards(),wp,hr*1.3);if(!g){toast('Tik op een bewaker');return;}
   if(dist(c,g)>AB[m].range*T){toast('Buiten bereik',true);return;}
   if(!los(c.x,c.y,g.x,g.y)){toast('Geen vrij schootsveld',true);return;}
   c.path=[];c.task={type:'aim',target:g,t:0,w:m,dur:m==='rifle'?(c.crouch?.9:1.25):.45};}

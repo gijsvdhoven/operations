@@ -12,6 +12,8 @@ import {buildTerrain} from './render/terrain.js';
 import {buildSquadUI,setIcon,setMode,updateUI} from './ui.js';
 import {hydrateIcons,svg} from './icons.js';
 import {isDone} from './progress.js';
+import {MODES,mode,resetSight,updateSight} from './engine/sight.js';
+try{S.diff=localStorage.getItem('operations.mode')||'normal';}catch(e){}
 
 hydrateIcons();
 
@@ -24,7 +26,8 @@ function init(){
  S.selected=S.squad[0];S.mode=null;S.paused=false;S.over=false;S.endTimer=-1;
  S.stats={kills:0,alarms:0,time:0};S.alarmT=0;S.alertT=0;S.shake=0;S.radioT=45;
  cam.z=defaultZoom();cam.x=S.M.START_CAM[0]*T;cam.y=S.M.START_CAM[1]*T;clampCam();
- initObjectives();
+ initObjectives();resetSight();
+ $('bEye').style.display=mode().cones?'':'none';$('bEye').classList.toggle('on',S.showCones);
  buildSquadUI();setMode(null);updateUI();
  $('paused').style.display='none';setIcon($('bPause'),'pause');
 }
@@ -33,6 +36,10 @@ function init(){
 function showMenu(){
  $('mList').innerHTML=MISSIONS.map((m,i)=>`<button class="mcard" data-m="${i}"><span class="mn">${i+1}</span><span class="mt"><b>${m.name}</b><small>${m.time} · ${m.sub}</small></span><span class="mdone">${isDone(m.id)?svg('check'):''}</span></button>`).join('');
  for(const b of $('mList').querySelectorAll('.mcard'))b.onclick=()=>chooseMission(+b.dataset.m);
+ const drawModes=()=>{$('modes').innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="mode${S.diff===k?' on':''}" data-k="${k}">${m.name}</button>`).join('');
+  $('modeDesc').textContent=mode().desc;
+  for(const b of $('modes').querySelectorAll('.mode'))b.onclick=()=>{S.diff=b.dataset.k;try{localStorage.setItem('operations.mode',S.diff);}catch(e){}drawModes();};};
+ drawModes();
  $('ovEnd').classList.remove('show');$('ovIntro').classList.remove('show');$('ovMenu').classList.add('show');
 }
 function chooseMission(i){
@@ -50,7 +57,7 @@ function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;
  if(S.ready){
   if(S.started&&!S.paused&&!S.over)update(dt);
-  updateCam(dt);
+  updateSight(dt);updateCam(dt);
   $('alarm').classList.toggle('show',S.alarmT>0&&!S.over);
   const wary=S.alertT>0&&S.alarmT<=0&&!S.over;$('wary').classList.toggle('show',wary);
   if(wary){const s=Math.ceil(S.alertT);$('waryT').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}$('vig').classList.toggle('alarm',S.alarmT>0&&!S.over);
