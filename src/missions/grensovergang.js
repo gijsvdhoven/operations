@@ -92,8 +92,8 @@ export const MISSION={
  id:'grensovergang',name:'Operatie Grensovergang',time:'Ochtendmist',hard:true,W,H,
  sub:'Steel het douaneregister, blaas de grensbrug en de zendmast op. Vijf man, dichte mist.',
  BRIEF:`<p>Over deze grensbrug komen de versterkingen binnen. Aan de overkant ligt in het douanehuis een register met de namen van iedereen die voor de vijand werkt. Steel het, blaas beide landhoofden van de brug op en leg ook de zendmast op de oostheuvel plat. Ontsnap daarna naar de bosrand in het zuidwesten.</p>
-<p>Er hangt dichte mist: de bewakers zien minder ver, maar jij ook. Aan beide kanten van de brug staat een slagboom met wachtposten, en op beide oevers draait een zoeklicht. Noor verkent, Mira stoort de radio en stuurt bewakers weg, Lotte dekt, Bram doet het mes en Jens heeft vier bommen.</p>`,
- COMMANDO_DEFS:team(STARTS,{jens:{bombs:4}},['noor','mira','bram','lotte','jens']),START_CAM:[8,8],
+<p>Er hangt dichte mist: de bewakers zien minder ver, maar jij ook. Aan beide kanten van de brug staat een slagboom met wachtposten, en op beide oevers draait een zoeklicht. Mira stoort de radio en stuurt bewakers weg, Lotte dekt, Bram doet het mes en Jens heeft vier ladingen.</p>`,
+ COMMANDO_DEFS:team(STARTS,{jens:{bombs:4}},['mira','bram','lotte','jens']),START_CAM:[8,8],
  POSTNAMES:['slagboom west noord','slagboom west zuid','slagboom oost noord','slagboom oost zuid','toren west','toren oost','grenskamp west','douanehuis','kazerne','kazernedeur','mast','mastomheining','voetbrug west','voetbrug oost','westoever noord','oostoever zuid','westoever zuid','boerderij','landweg','zuidpad','schuur','oostpad','oostrand','noordakkers','zuidakkers','noordoost','wachthuis'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,FIELDS,GUARD_FAR:6,RADIO:35,
  AMBIENT:{dark:'rgba(70,84,108,.24)',mini:'rgba(60,70,90,.16)',fog:.2,crickets:false},
@@ -104,5 +104,6 @@ export const MISSION={
  ],
  EXFIL:{text:'Naar de bosrand in het zuidwesten',icon:'flare',go:'Naar de bosrand in het zuidwesten!',win:'De brug ligt in de rivier, de mast zwijgt en het register is binnen.'},
  onGroupDone:{brug:()=>{for(const b of S.LAY.bridges)if(b.style==='steel'){b.broken=true;const mx=Math.floor((b.xl+b.xr)/2);for(let y=21;y<=23;y++)for(let x=mx-1;x<=mx;x++)if(S.map[y][x]==='B')S.map[y][x]='~';}}},
+ OFFICERS:[2],
  buildMap,
 };

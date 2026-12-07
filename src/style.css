@@ -141,3 +141,4 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mode{height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.28);font-weight:700}
 .mode.on{border-color:var(--brass);background:rgba(216,191,98,.18);color:var(--brass)}
 .act[hidden]{display:none!important}
+.extra{color:var(--dim);font-size:14px;line-height:1.6}.extra .ico{width:15px;height:15px;vertical-align:-3px;margin-right:2px}

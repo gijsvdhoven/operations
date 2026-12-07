@@ -66,7 +66,7 @@ export const MISSION={
  id:'eilandrijk',name:'Operatie Eilandrijk',time:'Nacht',group:'Nieuwe terreinen',BIOME:'coast',W,H,
  sub:'Eilanden, duinen en zee: steel het codeboek en blaas twee kustkanonnen op.',
  BRIEF:`<p>Een eilandengroep voor de kust: duinen, een vuurtoren en een batterij kustkanonnen die elk schip onder vuur neemt. Steel het codeboek uit de bunker op het grote eiland en blaas beide kanonnen op het noordoostelijke eiland op. Een boot wacht bij het eilandje in het zuidoosten.</p>
-<p>Alleen <b>Sanne</b> kan varen. Er liggen twee rubberboten, elk met plaats voor drie anderen. Tussen het grote eiland en de batterij ligt een houten dam. Het licht van de vuurtoren strijkt over het water, en in de duinen kun je je goed verstoppen in het helmgras. Bram, Lotte en Jens gaan mee. Jens heeft drie bommen.</p>`,
+<p>Alleen <b>Sanne</b> kan varen. Er liggen twee rubberboten, elk met plaats voor drie anderen. Tussen het grote eiland en de batterij ligt een houten dam. Het licht van de vuurtoren strijkt over het water, en in de duinen kun je je goed verstoppen in het helmgras. Bram, Lotte en Jens gaan mee. Jens heeft drie ladingen.</p>`,
  COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['sanne','bram','lotte','jens']),START_CAM:[8,28],
  POSTNAMES:['vuurtoren','bunker','duinpad','dorp','dorpsweg','dam west','dam oost','batterij','kanon noord','kanon oost','strand','westduinen','batterijweg','duintop'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,GUARD_FAR:7,GRASS:[[10,28,2.6],[14,20,3],[33,22,2.6],[22,24,2.4],[46,32,1.8],[17,12,2.6],[38,18,2]],

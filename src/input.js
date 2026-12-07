@@ -7,6 +7,7 @@ import {los,pathWorld} from './engine/path.js';
 import {AB} from './engine/squad.js';
 import {birdCall,issueOrder,lightTargets,startLights,startScope} from './engine/specialists.js';
 import {canDrive,driveTo,leave,nearVeh,startEngine} from './engine/vehicles.js';
+import {barrelAt,leaveMg,mgFire,mgNear,startCarry,startDistract,startHeal,startMan,throwGrenade} from './engine/gear.js';
 import {cam,clampCam,minZoom,resize,s2w,stopPan} from './render/camera.js';
 import {select,setMode,toast,updateUI} from './ui.js';
 
@@ -50,9 +51,17 @@ function onTap(sx,sy){
  if(!S.started||S.over)return;
  const wp=s2w(sx,sy),hr=30/cam.z;
  const own=nearestOf(S.squad.filter(c=>c.alive&&!c.inVeh),wp,hr);
+ // op het geselecteerde teamlid zelf tikken: stoppen
+ if(!S.mode&&own&&own===S.selected){own.path=[];own.task=null;own.run=false;sfx.click();updateUI();return;}
  if(!S.mode&&own){select(own);sfx.click();return;}
  const c=S.selected;if(!c||!c.alive)return;
  if(S.mode){abilityTap(c,S.mode,wp,hr);return;}
+ // achter het mitrailleursnest: tik op een bewaker om te vuren, ergens anders om op te staan
+ if(c.mg){const g=nearestOf(seenGuards(),wp,hr*1.3);if(g){mgFire(c,g);return;}leaveMg(c);}
+ // een nest bemannen (alleen Ruben)
+ const mg=mgNear(wp);if(mg){if(!c.drive){toast('Alleen Ruben kan het mitrailleursnest bedienen',true);return;}if(mg.man){toast('Daar zit al iemand',true);return;}startMan(c,mg);return;}
+ // een brandstofvat oppakken (alleen Bram)
+ if(c.carry&&!c.carrying&&!c.drag){const b=barrelAt(wp,hr*1.2+T*.3);if(b){startCarry(c,b);return;}}
  // in een voertuig: de bestuurder stuurt, een passagier stapt uit en loopt
  if(c.inVeh){if(driveTo(c,wp))return;leave(c);const p=pathWorld(c,wp);if(p)c.path=p;return;}
  // op een voertuig tikken: instappen (bestuurder of passagier)
@@ -72,13 +81,17 @@ function abilityTap(c,m,wp,hr){
  if(m==='knife'){const g=nearestOf(seenGuards(),wp,hr*1.3);if(!g){toast('Tik op een bewaker');return;}
   c.task={type:'knife',target:g,re:0};}
  else if(m==='drag'){const b=nearestOf(draggable(),wp,hr*1.3);if(!b){toast('Tik op een lichaam');return;}startDrag(c,b);}
- else if(m==='rifle'||m==='pistol'){let g=nearestOf(seenGuards(),wp,hr*1.3);
+ else if(m==='rifle'||m==='pistol'||m==='harpoon'){let g=nearestOf(seenGuards(),wp,hr*1.3);
   // geen bewaker? dan misschien een brandstofvat
-  if(!g){const tx=Math.floor(wp.x/T),ty=Math.floor(wp.y/T);for(let dy=-1;dy<=1&&!g;dy++)for(let dx=-1;dx<=1;dx++){const x=tx+dx,y=ty+dy;if(S.map[y]&&S.map[y][x]==='o'&&Math.hypot((x+.5)*T-wp.x,(y+.5)*T-wp.y)<hr*1.4+T*.5){g={barrel:true,alive:true,tx:x,ty:y,x:(x+.5)*T,y:(y+.5)*T,path:[],state:'post'};break;}}}
+  if(!g&&m!=='harpoon'){const tx=Math.floor(wp.x/T),ty=Math.floor(wp.y/T);for(let dy=-1;dy<=1&&!g;dy++)for(let dx=-1;dx<=1;dx++){const x=tx+dx,y=ty+dy;if(S.map[y]&&S.map[y][x]==='o'&&Math.hypot((x+.5)*T-wp.x,(y+.5)*T-wp.y)<hr*1.4+T*.5){g={barrel:true,alive:true,tx:x,ty:y,x:(x+.5)*T,y:(y+.5)*T,path:[],state:'post'};break;}}}
   if(!g){toast('Tik op een bewaker of een brandstofvat');return;}
   if(dist(c,g)>AB[m].range*T){toast('Buiten bereik',true);return;}
   if(!los(c.x,c.y,g.x,g.y)){toast('Geen vrij schootsveld',true);return;}
   c.path=[];c.task={type:'aim',target:g,t:0,w:m,dur:m==='rifle'?(c.crouch?.9:1.25):.45};}
+ else if(m==='medkit'){const o=nearestOf(S.squad.filter(o=>o.alive&&!o.inVeh),wp,hr*1.4);if(!o){toast('Tik op een teamlid');return;}if(!startHeal(c,o))return;}
+ else if(m==='grenade'){if(dist(c,wp)>AB.grenade.range*T){toast('Te ver om te gooien',true);return;}if(c.cd>0)return;throwGrenade(c,wp);}
+ else if(m==='distract'){const g=nearestOf(seenGuards(),wp,hr*1.3);if(!g){toast('Tik op een bewaker');return;}if(!startDistract(c,g))return;}
+ else if(m==='inject'){const g=nearestOf(seenGuards().filter(g=>!g.tower),wp,hr*1.3);if(!g){toast('Tik op een bewaker');return;}c.task={type:'knife',target:g,re:0,sedate:true};}
  else if(m==='stone'){if(dist(c,wp)>AB.stone.range*T){toast('Te ver om te gooien',true);return;}
   if(c.cd>0)return;c.cd=1.5;c.face=angTo(c,wp);c.path=[];c.task=null;S.stones.push({sx:c.x,sy:c.y,tx:wp.x,ty:wp.y,t:0,dur:.6});}
  else if(m==='bomb'){const p=pathWorld(c,wp);if(!p){toast('Daar kan Jens niet komen',true);return;}c.path=p;c.task={type:'bomb'};}
@@ -101,7 +114,7 @@ function abilityTap(c,m,wp,hr){
  else if(m==='drive'){const v=nearVeh(wp,1.6);if(!v||v.kind!=='truck'){toast('Tik op een vrachtwagen',true);return;}if(v.driver){toast('Er zit al iemand achter het stuur',true);return;}const p=pathWorld(c,v);if(!p){toast('Ruben kan niet bij de wagen',true);return;}c.path=p;c.task={type:'board',v};}
  else if(m==='engine'){const v=nearVeh(wp,1.6);if(!v||v.kind!=='truck'||v.driver){toast('Tik op een geparkeerde vrachtwagen',true);return;}if(!startEngine(c,v))return;}
  else if(m==='trap'){const[tx,ty]=[Math.floor(wp.x/T),Math.floor(wp.y/T)];if(!walkable(tx,ty)){toast('Daar kun je geen draad spannen',true);return;}
-  const p=pathWorld(c,{x:(tx+.5)*T,y:(ty+.5)*T});if(!p){toast('Daar kan Daan niet komen',true);return;}c.path=p;c.task={type:'trap',prog:0};}
+  const p=pathWorld(c,{x:(tx+.5)*T,y:(ty+.5)*T});if(!p){toast('Daar kan Jens niet komen',true);return;}c.path=p;c.task={type:'trap',prog:0};}
  setMode(null);updateUI();
 }
 

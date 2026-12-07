@@ -39,6 +39,8 @@ const sfx={
  scuffle(){noise(.18,.14,600,'lowpass');noise(.06,.08,2400,'bandpass',.08);},
  engine(){for(let i=0;i<8;i++)tone(70+Math.random()*10,.14,.05,'sawtooth',60,i*.12);noise(1,.05,300,'lowpass');},
  splash(){noise(.25,.12,900,'lowpass');},
+ harpoon(){noise(.08,.05,3000,'bandpass');tone(900,.1,.03,'triangle',300);},
+ heal(){tone(660,.12,.05,'sine',880);tone(880,.16,.05,'sine',990,.14);},
  bite(){noise(.12,.3,1400,'bandpass');tone(200,.1,.12,'sawtooth',90);},
  bark(v,pan){for(let i=0;i<2;i++){tone(320,.1,.16*v,'sawtooth',180,i*.2,pan);noise(.08,.12*v,900,'bandpass',i*.2,pan);}},
  win(){[523,659,784,1046].forEach((f,i)=>tone(f,.35,.12,'triangle',0,i*.16));},

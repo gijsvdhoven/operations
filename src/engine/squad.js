@@ -8,6 +8,7 @@ import {los,moveAlong,pathWorld} from './path.js';
 import {footR,inSafe,isLit} from './vision.js';
 import {ring} from './sound.js';
 import {updateSpecialTask} from './specialists.js';
+import {climbTile,gearTask,leaveMg} from './gear.js';
 import {renderObjects} from '../render/objects.js';
 import {toast,updateUI} from '../ui.js';
 
@@ -16,19 +17,24 @@ const AB={
  pistol:{label:'Pistool',icon:'pistol',range:5,hint:'Tik op een bewaker binnen de cirkel'},
  rifle:{label:'Geweer',icon:'rifle',range:11,hint:'Tik op een bewaker binnen de cirkel'},
  stone:{label:'Steen',icon:'stone',range:8,hint:'Tik waar de steen moet landen'},
- bomb:{label:'Bom',icon:'bomb',hint:'Tik waar Jens de bom moet planten'},
+ bomb:{label:'Lading',icon:'bomb',hint:'Tik waar Jens de lading moet plaatsen. Laat hem knallen met Ontsteken.'},
  cut:{label:'Knippen',icon:'cut',hint:'Tik op een stuk hek om erdoor te knippen'},
  none:{label:'—',icon:'',hint:''},
  drag:{label:'Slepen',icon:'drag',hint:'Tik op een lichaam om het weg te slepen'},
- scope:{label:'Kijker',icon:'scope',range:16,hint:'Tik op de plek waar Noor naar moet kijken'},
+ scope:{label:'Kijker',icon:'scope',range:16,hint:'Tik op de plek waar Lotte naar moet kijken'},
  call:{label:'Lokroep',icon:'bird',range:9,hint:'Tik waar de bewaker heen moet komen'},
  jam:{label:'Storen',icon:'jam',instant:true,hint:''},
  order:{label:'Order',icon:'order',hint:'Tik op de bewaker die de valse order krijgt',hint2:'Tik nu op de plek waar hij heen moet'},
  lights:{label:'Licht uit',icon:'bulbOff',hint:'Tik op een lamp, een wachttoren of een aggregaat'},
- trap:{label:'Draad',icon:'trap',hint:'Tik waar Daan de struikeldraad moet spannen'},
+ trap:{label:'Draad',icon:'trap',hint:'Tik waar Jens de struikeldraad moet spannen'},
  drive:{label:'Rijden',icon:'truck',hint:'Tik op een vrachtwagen om in te stappen'},
  engine:{label:'Motor',icon:'engine',hint:'Tik op een geparkeerde vrachtwagen om de motor te starten'},
  dive:{label:'Duiken',icon:'dive',instant:true,hint:''},
+ medkit:{label:'Verband',icon:'medkit',hint:'Tik op een gewond teamlid (of op jezelf)'},
+ grenade:{label:'Granaat',icon:'grenade',range:7,hint:'Tik waar de granaat moet landen'},
+ harpoon:{label:'Harpoen',icon:'harpoon',range:6,hint:'Tik op een bewaker binnen de cirkel'},
+ distract:{label:'Afleiden',icon:'talk',hint:'Tik op een bewaker om hem aan de praat te houden (alleen in uniform)'},
+ inject:{label:'Spuit',icon:'inject',hint:'Tik op een bewaker. Van achteren werkt het het best.'},
 };
 function hitChance(c,g,w){
  const d=dist(c,g)/T;let p;
@@ -42,6 +48,7 @@ function hitChance(c,g,w){
 function updateCommando(c,dt){
  if(!c.alive)return;
  if(c.inVeh){c.task=null;c.path=[];return;}
+ if(c.mg&&c.path.length)leaveMg(c);
  // zwemmen en duiken (alleen de marinier)
  c.inWater=!!c.swim&&tAt(c)==='~';
  if(!c.inWater&&c.diving){c.diving=false;}
@@ -53,11 +60,13 @@ function updateCommando(c,dt){
  let speed=(c.drag?c.dragSpd*(c.run?1.4:1):c.crouch?50:c.run?132:84)*wound*(c.drag?1:c.spd||1);
  if(c.inWater)speed=c.diving?40:48;
  const t=c.task;
- if(t&&!updateSpecialTask(c,t,dt)){
+ if(c.carrying)speed*=.7;
+ if(c.climb&&!c.inWater&&climbTile(c))speed=Math.min(speed,34);
+ if(t&&!updateSpecialTask(c,t,dt)&&!gearTask(c,t,dt)){
   if(t.type==='knife'){const g=t.target;
    if(!g.alive)c.task=null;
    else{const d=dist(c,g);
-    if(d<36){startStruggle(c,g);c.path=[];}
+    if(d<36){startStruggle(c,g,t.sedate);c.path=[];}
     else{t.re-=dt;if(t.re<=0){c.path=pathWorld(c,g)||[];t.re=.3;}if(d<1.8*T)speed=150;}}}
   else if(t.type==='pickup'){const b=t.target;
    if(b.dragged||b.alive||b.floating)c.task=null;
@@ -87,18 +96,23 @@ function updateCommando(c,dt){
 }
 // Mes: geen klik maar een worsteling. Van achteren en gebukt is het kort en vrij stil;
 // van voren duurt het langer, schreeuwt de bewaker om hulp en kun je gewond raken.
-function startStruggle(c,g){
+function startStruggle(c,g,sedate){
+ if(sedate){const a=Math.abs(angDiff(angTo(g,c),g.face)),front=(a<g.fov/2&&g.state!=='post')||a<.6||g.state==='alert'||g.state==='search';
+  c.shots--;c.task={type:'struggle',target:g,t:0,dur:front?1.6:.8,front,noise:front?2.5:.6,nT:.4,sedate:true};g.grappled=c;g.path=[];c.crouch=false;sfx.click();
+  if(front){toast('Hij ziet de spuit aankomen en verzet zich!',true);for(const o of S.guards)if(o.alive&&o!==g&&dist(o,g)<6*T&&o.state!=='alert')goAlert(o,{x:c.x,y:c.y},null);alarm({x:c.x,y:c.y});spotted();}
+  updateUI();return;}
  if(c.inWater){c.task={type:'struggle',target:g,t:0,dur:.9,front:false,noise:.7,nT:.3,drown:true};g.grappled=c;g.path=[];sfx.splash();updateUI();return;}
  const a=Math.abs(angDiff(angTo(g,c),g.face)),front=(a<g.fov/2&&g.state!=='post')||a<.6||g.state==='alert'||g.state==='search';
  const sneak=!front&&c.crouch,dur=(front?2.2:sneak?1:1.5)+(c.hp<3?.4:0)+(g.dog?.2:0);
  c.task={type:'struggle',target:g,t:0,dur,front,noise:front?3:sneak?1.2:2,nT:0};g.grappled=c;g.path=[];
  c.crouch=false;sfx.knife();
  if(front){toast(g.dog?'De hond sloeg aan en vecht terug!':'Hij zag je aankomen: een worsteling, en hij schreeuwt om hulp!',true);
-  for(const o of S.guards)if(o.alive&&o!==g&&dist(o,g)<6*T&&o.state!=='alert')goAlert(o,{x:c.x,y:c.y},null);alarm();spotted();}
+  for(const o of S.guards)if(o.alive&&o!==g&&dist(o,g)<6*T&&o.state!=='alert')goAlert(o,{x:c.x,y:c.y},null);alarm({x:c.x,y:c.y});spotted();}
  updateUI();
 }
 function finishStruggle(c,g,t){
  g.grappled=null;
+ if(t.sedate){c.face=angTo(c,g);killGuard(g,true);toast(`${c.name} heeft ${g.dog?'een waakhond':'een bewaker'} verdoofd. Nog ${c.shots} spuit${c.shots===1?'':'en'}.`,false,'sleep');updateUI();return;}
  if(t.drown){killGuard(g);g.x=c.x;g.y=c.y;g.floating=true;g.ft=3;sfx.splash();toast(`${c.name} trekt een bewaker onder water. Er blijft geen lichaam achter.`);return;}
  const hurtP=t.front?(g.dog?.55:.35):t.noise>1.5?.08:0;
  if(Math.random()<hurtP){toast(`${c.name} raakt gewond in de worsteling`,true);hurt(c);if(!c.alive)return;}
@@ -121,17 +135,17 @@ function fireAt(c,g,w){
  const range=AB[w].range*T;
  if(dist(c,g)>range||!los(c.x,c.y,g.x,g.y)){toast('Doel uit zicht, schot afgebroken',true);return;}
  c.ammo--;const p=hitChance(c,g,w),hit=Math.random()<p,a=angTo(c,g);
- S.flashes.push({x:c.x+Math.cos(a)*(w==='rifle'?22:12),y:c.y+Math.sin(a)*(w==='rifle'?22:12),a,t:.07,r:w==='rifle'?3:1.6});
- S.decals.push({k:'casing',x:c.x+Math.cos(a+1.6)*9,y:c.y+Math.sin(a+1.6)*9,a:Math.random()*PI});
+ if(w!=='harpoon'){S.flashes.push({x:c.x+Math.cos(a)*(w==='rifle'?22:12),y:c.y+Math.sin(a)*(w==='rifle'?22:12),a,t:.07,r:w==='rifle'?3:1.6});
+ S.decals.push({k:'casing',x:c.x+Math.cos(a+1.6)*9,y:c.y+Math.sin(a+1.6)*9,a:Math.random()*PI});}
  const mx=hit?g.x:g.x+(Math.random()-.5)*30,my=hit?g.y:g.y+(Math.random()-.5)*30;
- S.tracers.push({x1:c.x,y1:c.y,x2:mx,y2:my,t:.12});
- w==='rifle'?sfx.rifle():sfx.pistol();
- if(hit){killGuard(g);S.decals.push({k:'blood',x:g.x+Math.cos(a)*6,y:g.y+Math.sin(a)*6,r:3.5});toast(`Raak. Nog ${c.ammo} kogel${c.ammo===1?'':'s'}.`);}
+ S.tracers.push({x1:c.x,y1:c.y,x2:mx,y2:my,t:w==='harpoon'?.25:.12,harpoon:w==='harpoon'});
+ w==='rifle'?sfx.rifle():w==='harpoon'?sfx.harpoon():sfx.pistol();
+ if(hit){killGuard(g);S.decals.push({k:'blood',x:g.x+Math.cos(a)*6,y:g.y+Math.sin(a)*6,r:3.5});toast(w==='harpoon'?`Raak. Nog ${c.ammo} harpoen${c.ammo===1?'':'en'}.`:`Raak. Nog ${c.ammo} kogel${c.ammo===1?'':'s'}.`);}
  else{for(let i=0;i<6;i++)S.particles.push({x:mx,y:my,vx:(Math.random()-.5)*60,vy:(Math.random()-.5)*60,life:.4,max:.4,size:2.5,type:'dust'});
-  goAlert(g,{x:c.x,y:c.y},c);alarm();spotted();toast('Mis! De bewaker is gewaarschuwd.',true);}
+  goAlert(g,{x:c.x,y:c.y},c);alarm({x:c.x,y:c.y});spotted();toast('Mis! De bewaker is gewaarschuwd.',true);}
  if(w==='rifle'){makeNoise(c.x,c.y,6,'shot');
   for(const o of S.guards)if(o.alive&&!o.tower&&o.state!=='alert'&&o.state!=='search'&&dist(o,c)>=6*T&&dist(o,c)<11*T){o.sus=Math.max(o.sus,.45);o.susPos={x:c.x,y:c.y};o.susKind='noise';if(o.state!=='investigate'){o.state='suspicious';o.path=[];o.suspT=0;}}}
- else makeNoise(c.x,c.y,2,'shot');
+ else makeNoise(c.x,c.y,w==='harpoon'?.8:2,'shot');
  updateUI();
 }
 function hurt(c){
@@ -145,8 +159,8 @@ function hurt(c){
 }
 function killCommando(c){
  if(S.M.sandbox){c.hp=3;c.hurt=.5;toast(`Oefenterrein: ${c.name} zou zijn gesneuveld, maar staat weer op`,true);updateUI();return;}
- if(!c.alive)return;c.alive=false;c.hp=0;c.path=[];c.task=null;
- if(c.drag)dropBody(c,true);
+ if(!c.alive)return;c.alive=false;c.hp=0;c.path=[];
+ if(c.drag)dropBody(c,true);if(c.mg)leaveMg(c);c.carrying=false;
  if(c.task&&c.task.type==='struggle')c.task.target.grappled=null;c.task=null;
  toast(`${c.name} is gesneuveld!`,true);
  if(S.endTimer<0){S.endTimer=1.8;S.endInfo={win:false,tx:`${c.name} is gesneuveld. Niemand blijft achter, dus de missie is afgeblazen.`};}
@@ -165,10 +179,12 @@ function dropBody(c,silent){
  }
  updateUI();
 }
+// Alle geplaatste ladingen van dit teamlid laten knallen.
+function detonate(c){let n=0;for(const b of S.bombs)if(b.remote&&b.owner===c){b.remote=false;b.t=.35+n*.15;n++;}if(n){sfx.click();toast(n>1?`${n} ladingen ontsteken!`:'Lading ontsteken!',true);}updateUI();}
 function placeBomb(c){
  if(c.bombs<=0)return;c.bombs--;
- S.bombs.push({x:c.x,y:c.y,t:5,beep:1});sfx.click();
- toast('Bom staat op scherp: 5 seconden, wegwezen!',true);updateUI();
+ S.bombs.push({x:c.x,y:c.y,t:Infinity,beep:-1,remote:true,owner:c});sfx.click();
+ toast('Lading geplaatst. Ga op veilige afstand staan en tik op Ontsteken.',false,'detonate');updateUI();
 }
 function cutFence(fx,fy){
  S.map[fy][fx]='x';renderObjects();sfx.cut();
@@ -176,4 +192,4 @@ function cutFence(fx,fy){
  makeNoise((fx+.5)*T,(fy+.5)*T,1.5,'cut');
 }
 
-export {AB,hitChance,updateCommando,startStruggle,finishStruggle,knifeKill,fireAt,hurt,killCommando,dropBody,placeBomb,cutFence};
+export {detonate,AB,hitChance,updateCommando,startStruggle,finishStruggle,knifeKill,fireAt,hurt,killCommando,dropBody,placeBomb,cutFence};

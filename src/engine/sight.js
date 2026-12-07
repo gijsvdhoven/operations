@@ -26,7 +26,7 @@ function computeVis(){
    for(let d=8;d<=R;d+=10){const tx=Math.floor((x+dx*d)/T),ty=Math.floor((y+dy*d)/T);if(!inb(tx,ty))break;
     vis[ty*W+tx]=1;if(!seeThrough(tx,ty))break;}}};
  for(const c of S.squad||[])if(c.alive)cast(c.x,c.y,(c.crouch?7:8.5)*T);
- // verrekijker: Noor kijkt een tijdje in een verder gebied
+ // verrekijker: Lotte kijkt een tijdje in een verder gebied
  for(const a of scopeSpots())cast(a.x,a.y,SCOPE_R*T);
  for(let i=0;i<vis.length;i++)if(vis[i])S.seen[i]=1;
 }

@@ -12,6 +12,7 @@ import {updateVehicles} from './vehicles.js';
 import {makeNoise,radioCheck,updateGuard} from './guards.js';
 import {updateCommando} from './squad.js';
 import {updateTraps} from './specialists.js';
+import {updateGrenades} from './gear.js';
 import {updateGuardSounds,updateRings} from './sound.js';
 
 function update(dt){
@@ -19,11 +20,11 @@ function update(dt){
  for(const c of S.squad)updateCommando(c,dt);
  for(const g of S.guards){updateGuard(g,dt);updateGuardSounds(g,dt);}
  updateRings(dt);
- if(S.M.sandbox){S.refillT=(S.refillT||0)-dt;if(S.refillT<=0){S.refillT=1;for(const c of S.squad){const d=S.M.COMMANDO_DEFS.find(x=>x.id===c.id);if(!d)continue;c.ammo=d.ammo||0;c.bombs=d.bombs||0;c.jams=d.jams||0;c.orders=d.orders||0;c.traps=d.traps||0;}for(const r of S.racks||[])if(r.n<2){r.n=2;S.redrawObjects=true;}}}updateVehicles(dt);
+ if(S.M.sandbox){S.refillT=(S.refillT||0)-dt;if(S.refillT<=0){S.refillT=1;for(const c of S.squad){const d=S.M.COMMANDO_DEFS.find(x=>x.id===c.id);if(!d)continue;c.ammo=d.ammo||0;c.bombs=d.bombs||0;c.jams=d.jams||0;c.orders=d.orders||0;c.traps=d.traps||0;c.meds=d.meds||0;c.grenades=d.grenades||0;c.shots=d.shots||0;}for(const r of S.racks||[])if(r.n<2){r.n=2;S.redrawObjects=true;}}}updateVehicles(dt);
  if(S.redrawObjects){S.redrawObjects=false;renderObjects();}
  if(S.jamT>0){S.jamT-=dt;if(S.jamT<=0){S.jamT=0;S.jamNote=0;toast('De radio werkt weer',false,'radio');}}
  else S.radioT-=dt;
- updateTraps();
+ updateTraps();updateGrenades(dt);
  if(S.radioT<=0){S.radioT=S.alertT>0?25:(S.M.RADIO||45);radioCheck();}
  if(S.alertT>0){S.alertT-=dt;if(S.alertT<=0){S.alertT=0;for(const g of S.guards)g.alertMul=Math.max(g.alertMul,1.25);
   toast('De paraatheid zakt weer, maar de bewakers blijven alerter dan eerst.',false,'eye');}}
@@ -52,8 +53,8 @@ function endGame(win,tx){
  S.over=true;$('endTitle').textContent=win?'Missie geslaagd':'Missie mislukt';
  $('endTitle').style.color=win?'var(--brass)':'var(--red)';$('endTx').textContent=tx;
  const s=Math.floor(S.stats.time);$('sTime').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
- $('sKills').textContent=S.stats.kills;$('sAlarms').textContent=S.stats.spotted;
- const st=S.stats,crit=[[win,'Missie geslaagd',''],[win&&st.spotted===0,'Nooit ontdekt',st.spotted?`${st.spotted}× ontdekt`:''],[win&&st.kills===0,'Niemand uitgeschakeld',st.kills?`${st.kills} uitgeschakeld`:'']];
+ $('sKills').textContent=S.stats.kills+(S.stats.knocked?` (+${S.stats.knocked} verdoofd)`:'');$('sAlarms').textContent=S.stats.spotted;
+ const st=S.stats,crit=[[win,'Missie geslaagd',''],[win&&st.spotted===0,'Nooit ontdekt',st.spotted?`${st.spotted}× ontdekt`:''],[win&&st.kills===0,'Niemand gedood',st.kills?`${st.kills} gedood`:'']];
  const n=crit.filter(c=>c[0]).length,best=bestStars(S.M.id);
  $('endStars').innerHTML=[0,1,2].map(i=>`<span class="estar${i<n?' on':''}" style="animation-delay:${.25+i*.3}s">${svg('star')}</span>`).join('');
  $('endCrit').innerHTML=crit.map(([ok,t,d])=>`<li class="${ok?'ok':''}">${svg(ok?'check':'close')}<span>${t}</span>${d&&!ok?`<small>${d}</small>`:''}</li>`).join('')

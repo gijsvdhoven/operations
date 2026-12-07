@@ -1,4 +1,4 @@
-// Missie 6: Operatie Lichtval — twee vliegtuigen vernietigen op een fel verlicht vliegveld, met Daan als monteur
+// Missie 6: Operatie Lichtval — twee vliegtuigen vernietigen op een fel verlicht vliegveld, met Ruben als monteur
 import {S} from '../state.js';
 import {PI,T} from '../core.js';
 import {team} from './team.js';
@@ -19,7 +19,7 @@ const LAMPS=[
  {x:27,y:16.6,r:3,grid:'veld'},{x:33,y:16.6,r:3,grid:'veld'},{x:39,y:16.6,r:3,grid:'veld'},
  {x:19,y:12.6,r:2.4},{x:11.5,y:7.6,r:2.2},{x:22.4,y:26.6,r:2.4},{x:29,y:7.4,r:2,grid:'veld'},{x:37,y:7.4,r:2,grid:'veld'},
 ];
-const PROPS={trucks:[{x:15,y:14}],gates:[{x:22.8,y:27.4}],gens:[{x:23,y:15,grid:'veld'}]};
+const PROPS={mgs:[{x:18,y:14,a:-1.6}],trucks:[{x:15,y:14}],gates:[{x:22.8,y:27.4}],gens:[{x:23,y:15,grid:'veld'}]};
 const YARDS=[
  {rect:[5,19.5,45,23.5],kind:'concrete',marks:'runway'},
  {rect:[24.5,7.5,42,18.5],kind:'concrete'},
@@ -77,10 +77,10 @@ function buildMap(){
 
 export const MISSION={
  id:'lichtval',name:'Operatie Lichtval',time:'Nacht',
- sub:'Vernietig twee jagers op een fel verlicht vliegveld. Nieuw: Daan, de monteur.',
+ sub:'Vernietig twee jagers op een fel verlicht vliegveld. Ruben legt het licht plat.',
  BRIEF:`<p>Op dit vliegveld staan twee jagers klaar voor een aanval bij zonsopgang. Het platform baadt in het licht van schijnwerpers, en op twee wachttorens draaien zoeklichten. Zonder het licht uit te schakelen kom je er niet ongezien bij.</p>
-<p>Daarom gaat <b>Daan</b> mee, onze monteur. Hij kan lampen en zoeklichten saboteren, en het aggregaat naast de verkeerstoren voedt alle schijnwerpers op het platform tegelijk. Wees wel snel: als het licht uitvalt, komt er iemand kijken. Daan heeft ook drie struikeldraden, Jens heeft drie bommen en Bram gaat mee met mes en pistool. Ontsnap daarna via het bos in het noordwesten.</p>`,
- COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['daan','lotte','jens','bram']),START_CAM:[10,26],
+<p>Daarom gaat <b>Ruben</b> mee, chauffeur en monteur. Hij kan lampen en zoeklichten saboteren, en het aggregaat naast de verkeerstoren voedt alle schijnwerpers op het platform tegelijk. Wees wel snel: als het licht uitvalt, komt er iemand kijken. Jens heeft drie ladingen en drie struikeldraden en Bram gaat mee met mes en pistool. Ontsnap daarna via het bos in het noordwesten.</p>`,
+ COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['ruben','lotte','jens','bram']),START_CAM:[10,26],
  POSTNAMES:['hoofdpoort','toren zuid','toren oost','platform','tussen de jagers','verkeerstoren','startbaan','loodsen','barak','aggregaat','hangar oost','westveld','hangars','noordhek'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,FIELDS,
  AMBIENT:{dark:'rgba(6,10,30,.66)',mini:'rgba(10,14,36,.32)',fog:0},

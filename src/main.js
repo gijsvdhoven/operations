@@ -8,6 +8,7 @@ import {initLights} from './engine/specialists.js';
 import {grass,makeShelter,reedBelts} from './engine/mapkit.js';
 import {placeRacks} from './engine/disguise.js';
 import {initVehicles} from './engine/vehicles.js';
+import {initGear,placeClimbs} from './engine/gear.js';
 import {MISSIONS,PLAYGROUND} from './missions/index.js';
 import {TEAM} from './missions/team.js';
 import {AB} from './engine/squad.js';
@@ -24,13 +25,13 @@ try{S.diff=localStorage.getItem('operations.mode')||'normal';}catch(e){}
 hydrateIcons();
 
 function init(){
- S.M.buildMap();reedBelts(S.mi*7+3);for(const g of S.M.GRASS||[])grass(...g);placeRacks();S.safe=makeShelter(S.M.COMMANDO_DEFS.map(d=>d.start));if(!S.terrainReady)buildTerrain();renderObjects();
+ S.M.buildMap();placeClimbs();reedBelts(S.mi*7+3);for(const g of S.M.GRASS||[])grass(...g);placeRacks();S.safe=makeShelter(S.M.COMMANDO_DEFS.map(d=>d.start));if(!S.terrainReady)buildTerrain();renderObjects();
  S.squad=S.M.COMMANDO_DEFS.map(d=>({...d,x:(d.start[0]+.5)*T,y:(d.start[1]+.5)*T,hp:d.hp||3,crouch:false,path:[],face:-PI/2,alive:true,
-  task:null,drag:null,bombs:d.bombs||0,jams:d.jams||0,orders:d.orders||0,traps:d.traps||0,disguised:false,inVeh:null,inWater:false,diving:false,breath:10,cool:{},cd:0,hurt:0,moving:false,walk:0,dragAcc:0}));
- S.guards=S.GD.map(mkGuard);initLights();initVehicles();
+  task:null,drag:null,bombs:d.bombs||0,jams:d.jams||0,orders:d.orders||0,traps:d.traps||0,meds:d.meds||0,grenades:d.grenades||0,shots:d.shots||0,carrying:false,mg:null,disguised:false,inVeh:null,inWater:false,diving:false,breath:10,cool:{},cd:0,hurt:0,moving:false,walk:0,dragAcc:0}));
+ S.guards=S.GD.map(mkGuard);initLights();initVehicles();initGear();
  S.bombs=[];S.stones=[];S.rings=[];S.lastTap=null;S.tracers=[];S.particles=[];S.decals=[];S.timers=[];S.flashes=[];
  S.selected=S.squad[0];S.mode=null;S.paused=false;S.over=false;S.endTimer=-1;
- S.stats={kills:0,alarms:0,spotted:0,time:0};S.alarmT=0;S.alertT=0;S.shake=0;S.radioT=S.M.RADIO||45;
+ S.stats={kills:0,knocked:0,alarms:0,spotted:0,time:0};S.alarmT=0;S.alertT=0;S.shake=0;S.radioT=S.M.RADIO||45;
  cam.z=defaultZoom();cam.x=S.M.START_CAM[0]*T;cam.y=S.M.START_CAM[1]*T;clampCam();
  initObjectives();resetSight();
  $('bEye').style.display='none';
@@ -50,10 +51,16 @@ function showMenu(){
  drawModes();
  $('ovEnd').classList.remove('show');$('ovIntro').classList.remove('show');$('ovMenu').classList.add('show');
 }
+// Korte extra regels in de briefing over wat er in deze missie te vinden is.
+function extras(M){const L=[];
+ if(M.PROPS&&M.PROPS.mgs&&!M.sandbox)L.push(`${svg('mg')} Er staat ${M.PROPS.mgs.length>1?'een paar mitrailleursnesten':'een mitrailleursnest'}: Ruben kan het overnemen.`);
+ if(M.OFFICERS&&!M.sandbox)L.push(`${svg('order')} Let op de officier met de pet: van dichtbij prikt hij door een vermomming heen.`);
+ if(M.CLIMB&&!M.sandbox)L.push(`${svg('climb')} Bram kan via een klimplek (rots met een touw) door de rotsen.`);
+ return L.length?`<p class="extra">${L.join('<br>')}</p>`:'';}
 function chooseMission(i){
  S.mi=i;S.M=i==='pg'?PLAYGROUND:MISSIONS[i];setMapSize(S.M.W||48,S.M.H||32);S.ready=false;S.started=false;S.terrainReady=false;
  document.title=`${S.M.name} · Operations`;
- $('bTitle').textContent=S.M.name;$('bTime').textContent=S.M.time;$('bBody').innerHTML=S.M.BRIEF+(S.M.sandbox?'':'<p><b style="color:var(--red)">Sneuvelt één teamlid, dan mislukt de missie.</b></p>');
+ $('bTitle').textContent=S.M.name;$('bTime').textContent=S.M.time;$('bBody').innerHTML=S.M.BRIEF+extras(S.M)+(S.M.sandbox?'':'<p><b style="color:var(--red)">Sneuvelt één teamlid, dan mislukt de missie.</b></p>');
  // compact: per teamlid één regel met zijn vaardigheden; de volledige uitleg staat in het uitlegpaneel
  const skills=d=>[...d.ab.filter(a=>a!=='none').map(a=>[AB[a].icon,AB[a].label]),...(d.disguise?[['uniform','Verkleden']]:[]),...(d.swim?[['wave','Zwemmen']]:[])].map(([i,l])=>`<span class="sk"><span class="ii">${svg(i)}</span>${l}</span>`).join('');
  $('helpTeam').innerHTML=TEAM.map(d=>`<div class="mem"><span class="ic" style="background:${css(shC(d.uni,-14))};border:2px solid ${css(d.ring)}">${d.name[0]}</span><div><b>${d.name}</b> <small>${d.role}</small><br>${(d.desc||'').replace(/\[(\w+)\]/g,(_,n)=>`<span class="ii">${svg(n)}</span>`)}</div></div>`).join('');

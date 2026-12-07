@@ -22,7 +22,7 @@ const LAMPS=[
  {x:41.5,y:27.6,r:2.6,grid:'depot'},{x:48,y:27.6,r:2.6,grid:'depot'},{x:35.6,y:22,r:2.4,grid:'depot'},
  {x:12,y:9.6,r:2.4},{x:14,y:12.6,r:2.2},{x:29.5,y:23.6,r:2.2},{x:61,y:6.6,r:2.2},{x:56.5,y:34.6,r:2},
 ];
-const PROPS={racks:[{x:31,y:23}],trucks:[{x:46,y:21},{x:25,y:24}],gens:[{x:37,y:28,grid:'depot'}],gates:[]};
+const PROPS={mgs:[{x:32,y:19,a:3.14}],racks:[{x:31,y:23}],trucks:[{x:46,y:21},{x:25,y:24}],gens:[{x:37,y:28,grid:'depot'}],gates:[]};
 const YARDS=[{rect:[34.5,14.5,52.5,29.5]},{rect:[8.5,4.5,20.5,12.5]},{ell:[29.6,23.4,3.6,2]},{rect:[56.5,3.5,64.5,9.5]},{ell:[56.6,34.6,3,1.8]}];
 const PILOOT={id:'wim',name:'Wim',role:'Verzetsman',icon:'stone',ring:[220,200,160],uni:[100,86,66],trim:[64,54,40],head:'bare',gun:'none',ab:['stone','none'],ammo:0,bombs:0,dragSpd:34,hp:2,
  desc:'Opgepakte verzetsman. Gewond, maar kan nog lopen en een steen gooien.'};
@@ -99,8 +99,8 @@ export const MISSION={
  id:'ijzeren-woud',name:'Operatie IJzeren Woud',time:'Nacht',hard:true,W,H,
  sub:'Brandstofdepot, gevangenkamp en zendmast diep in het bos. Vijf man.',
  BRIEF:`<p>Diep in het bos ligt een brandstofdepot dat de hele vijandelijke divisie bevoorraadt. Blaas alle drie de tanks op. In een kamp ten noordwesten zit verzetsman Wim gevangen, en op de heuvel in het noordoosten staat een zendmast die het depot met het hoofdkwartier verbindt. Haal Wim eruit en leg de mast plat.</p>
-<p>Het depot is fel verlicht. De schijnwerpers hangen aan een aggregaat in de zuidwesthoek, en op drie torens draaien zoeklichten. Daan saboteert het licht, Mira houdt de radio stil, Lotte dekt, Bram doet het mes, Jens heeft drie bommen en Ruben rijdt als het moet een vrachtwagen het depot in. Ga daarna over de beek naar het ophaalpunt in het zuidoosten.</p>`,
- COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['bram','lotte','jens','daan','mira','ruben']),START_CAM:[8,28],
+<p>Het depot is fel verlicht. De schijnwerpers hangen aan een aggregaat in de zuidwesthoek, en op drie torens draaien zoeklichten. Ruben saboteert het licht, Mira houdt de radio stil, Lotte dekt, Bram doet het mes, Jens heeft drie ladingen en Ruben rijdt als het moet ook een vrachtwagen het depot in. Ga daarna over de beek naar het ophaalpunt in het zuidoosten.</p>`,
+ COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['bram','lotte','jens','mira','ruben']),START_CAM:[8,28],
  POSTNAMES:['toren west','toren oost','depotpoort noord','depotpoort zuid','depot noord','depot zuid','tussen de tanks','depotpoort oost','kamp','kamppoort','barak','kamptoren','kampweg','bosweg','boswachterij','vijverpad','mast','mastomheining','heuvelweg','zuidweg','schuur','beekbrug oost','beekbrug west','zuidbos','noordbos','open plek','oostrand'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,GUARD_FAR:7,RADIO:35,
  AMBIENT:{dark:'rgba(6,12,30,.64)',mini:'rgba(10,16,36,.32)',fog:0},
@@ -110,5 +110,6 @@ export const MISSION={
   {id:'mast',type:'destroy',text:'Blaas de zendmast op de heuvel op',doneText:'De zendmast ligt plat!'},
  ],
  EXFIL:{text:'Over de beek naar het zuidoosten',icon:'flare',go:'Over de beek naar het ophaalpunt in het zuidoosten!',win:'Het depot brandt, de mast zwijgt en Wim is vrij. De divisie staat zonder brandstof.'},
+ OFFICERS:[10],
  buildMap,
 };

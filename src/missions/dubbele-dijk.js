@@ -109,8 +109,8 @@ export const MISSION={
  id:'dubbele-dijk',name:'Operatie Dubbele Dijk',time:'Schemering',hard:true,W,H,
  sub:'Blaas beide sluisdeuren op en steel de dijkkaarten. Grote polder, vier man.',
  BRIEF:`<p>De vijand heeft de sluis in de vaart in handen. Met de dijkkaarten uit het dijkhuis kunnen ze de hele polder onder water zetten zodra wij oprukken. Blaas beide sluisdeuren op, dan loopt de polder nu leeg en is het water geen wapen meer. Steel ook de kaarten uit het dijkhuis aan de overkant.</p>
-<p>Het gebied is groot. Langs de vaart lopen patrouilles op beide dijken, en twee zoeklichttorens houden de sluis in de gaten. Noor verkent vooruit, Lotte dekt van ver, Bram doet het stille werk en Jens heeft drie bommen. Sanne kan door de vaart zwemmen naar de sluisdeuren, en op de wetering ligt een rubberboot. Ontsnap via het bos in het noordoosten.</p>`,
- COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['bram','lotte','jens','noor','sanne']),START_CAM:[8,38],
+<p>Het gebied is groot. Langs de vaart lopen patrouilles op beide dijken, en twee zoeklichttorens houden de sluis in de gaten. Lotte verkent met de verrekijker en dekt van ver, Bram doet het stille werk en Jens heeft drie ladingen. Sanne kan door de vaart zwemmen naar de sluisdeuren, en op de wetering ligt een rubberboot. Ontsnap via het bos in het noordoosten.</p>`,
+ COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['bram','lotte','jens','sanne']),START_CAM:[8,38],
  POSTNAMES:['brug west','brug oost','sluistoren','sluis west','sluis oost','westdijk','oostdijk','depot','depotplein','depotpoort','dijkhuis','boerderij','akkerweg','polderweg','gemaal','wetering','zuidakkers','zuidhoeve','poldertoren','westpolder','noordbos','kruispunt','loods'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,FIELDS,GUARD_FAR:7.5,RADIO:40,
  NOISE:[{x:34.5,y:35,r:4}],

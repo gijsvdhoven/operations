@@ -13,10 +13,10 @@ Kies een missie in het menu. Gehaalde missies krijgen een vinkje (opgeslagen in 
 | 1 | **Operatie Zwarte Rivier** | Schemering | Steek de rivier over, blaas het brandstofdepot op en ontsnap met de rubberboot. |
 | 2 | **Operatie Stille Haven** | Nacht | Knip radiotelegrafiste Mira los uit een ren achter een pakhuis en breng haar naar de roeiboot. Mira loopt daarna mee, ongewapend en gewond. |
 | 3 | **Operatie Witte Molen** | Ochtendmist | Steel het codeboek uit de boerderij, blaas de radiomast op en verdwijn in het bos. Een uitkijkpost in de molen kijkt met een verrekijker heel ver over de akkers. |
-| 4 | **Operatie Spoorbrug** | Schemering | Blaas beide landhoofden van een stalen spoorbrug op, één aan elke oever. Introduceert **Noor**, de verkenner. |
+| 4 | **Operatie Spoorbrug** | Schemering | Blaas beide landhoofden van een stalen spoorbrug op, één aan elke oever. Lotte gebruikt hier haar verrekijker. |
 | 5 | **Operatie Stoorzender** | Nacht | Steel een codemachine uit een kasteel en blaas de zendmast in de tuin op. De radio controleert hier elke 30 seconden. Introduceert **Mira** als radiotelegrafiste. |
-| 6 | **Operatie Lichtval** | Nacht | Vernietig twee jagers op een fel verlicht vliegveld met twee zoeklichttorens. Introduceert **Daan**, de monteur. Bram gaat mee. |
-| 7 | **Operatie Laatste Trein** | Mistige nacht | Bevrijd een piloot uit een goederenwagon en blaas de locomotief op, met Noor, Mira, Daan, Jens en Bram. |
+| 6 | **Operatie Lichtval** | Nacht | Vernietig twee jagers op een fel verlicht vliegveld met twee zoeklichttorens. Ruben zet het licht uit; er staat een mitrailleursnest. |
+| 7 | **Operatie Laatste Trein** | Mistige nacht | Bevrijd een piloot uit een goederenwagon en blaas de locomotief op, met Lotte, Mira, Ruben, Jens en Bram. Let op de officier. |
 
 ### Nieuwe terreinen
 
@@ -60,18 +60,18 @@ Doelen en het ophaalpunt zijn in elke modus zichtbaar.
 
 ## Het team
 
+Zes vaste teamleden. Iedereen heeft een eigen noodoplossing, dus niemand staat met lege handen.
+
 | | Rol | Vaardigheden |
 | --- | --- | --- |
-| **Bram** | Soldaat | Mes: een worsteling. Van achteren en gebukt kort en vrij stil (1 s), rechtop wat langer en luider, van voren 2,2 s, met hulpgeroep en kans op verwonding. Pistool met demper. Sleept lichamen het snelst. |
-| **Lotte** | Sluipschutter | Geweer met groot bereik en trefkans, steen gooien om bewakers af te leiden. |
-| **Jens** | Genist | Tijdbommen, hek doorknippen. |
-| **Noor** | Verkenner | Verrekijker: kijkt 7 seconden in een gebied tot 16 tegels ver, ook in het donker, en toont daar de kijkkegels. Lokroep: een vogelroep lokt precies één bewaker naar een plek, zonder argwaan. Loopt het snelst. |
-| **Mira** | Radiotelegrafiste | Storen (2×): 25 seconden geen radio, dus geen paraatheid na een gevonden lichaam, geen radiocontrole en alarm blijft lokaal. Valse order (3×): stuur een bewaker naar een plek waar hij even post. |
-| **Ruben** | Chauffeur | Rijden: stap in een vijandelijke vrachtwagen (`PROPS.trucks`) en rijd waar je wilt; bewakers kijken niet naar hun eigen wagen. Tot vier anderen verstoppen zich in de laadbak. Motor starten: 25 s lawaai als dekking, maar een bewaker komt kijken. |
-| **Sanne** | Marinier | Zwemmen (alleen van dichtbij te zien, geen voetstappen), duiken (10 s onzichtbaar), rubberboot besturen (`PROPS.boats`, drie passagiers). Mes: op het land een worsteling, vanuit het water trekt ze een bewaker onder water, zonder lichaam. |
-| **Daan** | Monteur | Licht uit: saboteer een lamp, het zoeklicht van een toren of een aggregaat (dan gaan alle lampen op dat net uit). Een bewaker in de buurt komt kijken. Struikeldraad (3×): een bewaker die erover loopt, valt stil uit. |
+| **Bram** | Soldaat | Mes: een worsteling. Van achteren en gebukt kort en vrij stil (1 s), rechtop wat langer en luider, van voren 2,2 s, met hulpgeroep en kans op verwonding. Pistool met demper, steen gooien. Klimt over hekken en via klimplekken (`CLIMB`) door rotsen (langzaam, uit het zicht). Draagt brandstofvaten naar een andere plek. Sleept lichamen het snelst. |
+| **Lotte** | Sluipschutter en verkenner | Geweer met groot bereik en trefkans. Verrekijker: kijkt 7 s in een gebied tot 16 tegels ver, ook in het donker. Verband (3×): lapt een gewond teamlid in 2 s weer op. |
+| **Jens** | Genist | Ladingen op afstand: plaats ze, loop weg en tik op Ontsteken. Granaat (2×, 7 tegels). Hek doorknippen. Struikeldraad (3×): een bewaker die erover loopt, valt buiten westen. |
+| **Sanne** | Marinier | Zwemmen (alleen van dichtbij te zien, geen voetstappen), duiken (10 s onzichtbaar), rubberboot besturen (`PROPS.boats`). Mes: vanuit het water trekt ze een bewaker onder water, zonder lichaam. Harpoen (3×, 6 tegels): bijna geruisloos. |
+| **Ruben** | Chauffeur en monteur | Rijden in vijandelijke vrachtwagens (`PROPS.trucks`), motor starten als lawaaidekking, licht uit (lamp, zoeklicht of aggregaat), verband (3×). Bemant mitrailleursnesten (`PROPS.mgs`): tik op een bewaker binnen 10 tegels; bijna altijd raak, maar heel luid. |
+| **Mira** | Infiltrant | Storen (2×): 25 s geen radio. Valse order (3×). Verkleden in een vijandelijk uniform. Afleiden (in uniform): houdt een bewaker 12 s aan de praat terwijl de rest langs sluipt. Spuit (3×): verdooft een bewaker; telt niet als gedood. |
 
-Elke missie kiest zijn eigen team. In de briefing staat wie er meegaat en wat ze kunnen.
+Oude missie-id's `noor` en `daan` worden automatisch vervangen door `lotte` en `ruben`.
 
 ## Spelregels in het kort
 
@@ -80,9 +80,9 @@ Elke missie kiest zijn eigen team. In de briefing staat wie er meegaat en wat ze
 - **Geluid:** een kring laat zien hoe ver een geluid draagt. Rechtop lopen op grind, weg of hout hoor je verder dan op gras. Een bewaker die iets hoorde, krijgt een oor-icoon.
 - **Dekking:** gebukt in bosjes, hoog gras of riet ben je verborgen (behalve van heel dichtbij). Langs al het water groeit automatisch een rietkraag; met `GRASS:[[x,y,r],...]` leg je extra plukken hoog gras.
 - **Sluiproutes:** elke missie is nagemeten op een route waarlangs je gebukt ongezien bij elk doel en bij het ophaalpunt komt. Je moet soms wel op je moment wachten, maar je hoeft niemand dood te maken. Er staan geen wachtposten meer pal op een doel.
-- **Verkleden** (alleen Noor en Mira): uniform van een uitgeschakelde bewaker of van een kledingrek (`PROPS.racks`, 2 uniformen per rek) aantrekken duurt 2 s. Rechtop en rustig lopend negeren bewakers je; binnen 1,7 tegel groeit langzaam argwaan. Bukken, rennen, slepen en taken (behalve de verrekijker) vallen op, honden laten zich niet foppen, en wie ontdekt wordt verliest de vermomming. Met een rek kun je vermomd spelen zonder iemand uit te schakelen.
+- **Verkleden** (alleen Mira): uniform van een uitgeschakelde bewaker of van een kledingrek (`PROPS.racks`, 2 uniformen per rek) aantrekken duurt 2 s. Rechtop en rustig lopend negeren bewakers je; binnen 1,7 tegel groeit langzaam argwaan. Bukken, rennen, slepen en taken (behalve de verrekijker) vallen op, honden laten zich niet foppen, en wie ontdekt wordt verliest de vermomming. Met een rek kun je vermomd spelen zonder iemand uit te schakelen.
 - **Brandstofvaten:** de rode vaten ontploffen (1,9 tegel) als je erop schiet of als er een explosie in de buurt is, en nemen andere vaten en doelen mee.
-- **Sterren:** per missie maximaal drie: gehaald, nooit ontdekt en niemand uitgeschakeld. Alle drie geeft de titel *Spook*. Het alarm na het opblazen van een doel telt niet als ontdekt. De beste score per missie staat in het menu (opgeslagen in de browser).
+- **Sterren:** per missie maximaal drie: gehaald, nooit ontdekt en niemand gedood. Verdoven (spuit, struikeldraad) telt niet als doden. Alle drie geeft de titel *Spook*. Het alarm na het opblazen van een doel telt niet als ontdekt. De beste score per missie staat in het menu (opgeslagen in de browser).
 - **Rennen:** dubbel tikken op dezelfde plek. Snel, maar overal goed te horen.
 - **Lawaai als dekking:** rond aggregaten en bronnen in `NOISE` (motor, molen, gemaal) hoort niemand je voetstappen.
 - **Bewakers horen:** stappen en gefluit van bewakers in de buurt klinken links of rechts; in Veteraan en Elite zie je een oor-kringetje waar je een onzichtbare bewaker hoort.
@@ -90,7 +90,9 @@ Elke missie kiest zijn eigen team. In de briefing staat wie er meegaat en wat ze
 - **Lichamen:** sleep ze weg en verstop ze in een bosje, in het donker of in de rivier.
 - **Radio:** standaard elke 45 seconden roept het hoofdkwartier de posten op. Wie niet antwoordt, krijgt bezoek.
 - **Schuilplaats:** het startpunt ligt onder een camouflagenet. Daaronder ziet en hoort niemand je, en ook lichamen blijven er onzichtbaar. Geen enkele patrouille loopt erdoorheen.
-- **Pistool:** in elke missie gaat iemand mee met een pistool (Bram).
+- **Versterking:** wie gezien wordt en alarm veroorzaakt, krijgt na zo'n 10 s een groepje van drie (zware missies: vier) bewakers op zich af, vanaf het eind van de weg. Eén keer per missie, in zware missies twee keer (`REINF`, eigen ingang met `REINF_AT`).
+- **Officieren** (`OFFICERS:[index]`): herkenbaar aan pet en rode band. Binnen 4 tegels prikken ze door een vermomming heen en ze laten zich niet afleiden.
+- **Contextknop:** de laatste knop wisselt tussen Slepen, Loslaten, Neerzetten, Ontsteken, Opstaan en Uniform. Tik op het geselecteerde teamlid zelf om te stoppen.
 - **Missie mislukt** zodra één teamlid sneuvelt.
 
 ## Starten
@@ -124,7 +126,8 @@ src/engine/
   effects.js            explosies
   update.js             spelstap per frame, einde missie
   mapkit.js             hulpjes voor kaartbouw (rechthoeken, splines)
-  specialists.js        vaardigheden van Noor, Mira en Daan, lampen als speltoestand, struikeldraden
+  specialists.js        verrekijker, storen, orders, licht uit, lampen als speltoestand, struikeldraden
+  gear.js               verband, granaat, afleiden, spuit, klimmen, vaten dragen, mitrailleursnesten, officieren, versterking
   vehicles.js           vrachtwagens en rubberboten: instappen, rijden en varen, motorlawaai
   disguise.js           verkleden: kledingrekken, uniform aan- en uittrekken, wanneer bewakers je doorhebben
   sound.js              geluidskringen, lawaai als dekking, bewakers horen (stereo), waakhonden
@@ -166,11 +169,13 @@ Een missie is één bestand in `src/missions/` dat een `MISSION`-object exportee
 | --- | --- |
 | `id`, `name`, `time`, `sub`, `BRIEF` | naam, tijdstip, korte omschrijving en briefing (HTML) |
 | `W`, `H`, `hard` | kaartgrootte in tegels (standaard 48×32) en of de missie onder *Zware missies* valt |
-| `COMMANDO_DEFS` | `team(starts, aanpassingen, ids)`: startposities, eventuele aanpassingen (`{jens:{bombs:3}}`) en wie meegaat (`['noor','bram','jens']`) |
+| `COMMANDO_DEFS` | `team(starts, aanpassingen, ids)`: startposities, eventuele aanpassingen (`{jens:{bombs:3}}`) en wie meegaat (`['lotte','bram','jens']`) |
 | `buildMap()` | vult `S.map`, `S.tanks` (doelen om op te blazen), `S.GD` (bewakers) en `S.LAY` (bruggen, wegen, steiger, `exfil`-tegels, boot) |
 | `WATER` | rivieren (`river`), horizontaal water (`hriver`) en vijvers (`pond`) |
 | `BUILDINGS`, `LAMPS`, `PROPS`, `YARDS`, `FIELDS` | gebouwen (daken `tiles`, `wood`, `metal`, `slate`, `arch`, met `turrets` en extra `doors`), lampen (met `grid` hangen ze aan een aggregaat), rekwisieten (trucks, poorten, kranen, boten, `wagons`, `gens`), erven (`kind:'concrete'`, `marks:'runway'`) en akkers |
 | `RADIO` | seconden tussen radiocontroles (standaard 45) |
+| `CLIMB` | klimplekken `[[x0,y0,x1,y1]]`: de rots op die lijn wordt een klimroute voor Bram |
+| `OFFICERS`, `REINF`, `REINF_AT` | welke bewakers officier zijn, hoe vaak versterking komt en waar vandaan |
 | `NOISE` | lawaaibronnen `{x,y,r}` die voetstappen overstemmen; aggregaten tellen automatisch mee |
 | `S.GD` met `dog:true` | een waakhond in plaats van een bewaker (`route` of `p`) |
 | `onGroupDone` | functie per doelgroep die draait als de hele groep vernietigd is (bijvoorbeeld de brug laten instorten) |
@@ -184,4 +189,4 @@ Een missie is één bestand in `src/missions/` dat een `MISSION`-object exportee
 ## Bediening
 
 - Tik op een teamlid of zijn kaartje om te selecteren, tik op de kaart om te lopen. Slepen = scrollen, knijpen = zoomen.
-- Toetsenbord: `1`–`7` kiezen, `C` bukken, `Q`/`W` vaardigheden, `E` slepen, `S` stop, spatie pauze, pijltjes scrollen.
+- Toetsenbord: `1`–`6` kiezen, `C` bukken, `Q`/`W`/`E`/`R` vaardigheden, `F` contextknop, `S` stop, spatie pauze, pijltjes scrollen.

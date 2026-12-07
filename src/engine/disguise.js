@@ -1,4 +1,4 @@
-// Verkleden: Noor en Mira kunnen een vijandelijk uniform aantrekken, van een uitgeschakelde
+// Verkleden: Mira kan een vijandelijk uniform aantrekken, van een uitgeschakelde
 // bewaker of van een kledingrek. Rechtop en rustig lopend laten bewakers hen met rust;
 // bukken, rennen, slepen of een taak uitvoeren valt wel op, en wie van dichtbij kijkt kan argwaan krijgen.
 import {S} from '../state.js';
@@ -15,8 +15,9 @@ function placeRacks(){
   if(spot){S.map[spot[1]][spot[0]]='U';S.racks.push({x:spot[0],y:spot[1],n:r.n||2});}}
 }
 // Wat valt op aan iemand in uniform?
-const suspicious=c=>c.crouch||c.run||!!c.drag||(c.task&&c.task.type!=='scope');
-const passes=(g,c)=>c.disguised&&!g.dog&&!suspicious(c);
+const suspicious=c=>c.crouch||c.run||!!c.drag||(c.task&&c.task.type!=='scope'&&c.task.type!=='distract');
+// Een officier kijkt beter: binnen 4 tegels prikt hij door de vermomming heen.
+const passes=(g,c)=>c.disguised&&!g.dog&&!suspicious(c)&&!(g.officer&&dist(g,c)<4*T);
 // Waar kan dit teamlid een uniform vandaan halen?
 function uniformSource(c){
  if(!c.disguise||c.disguised)return null;

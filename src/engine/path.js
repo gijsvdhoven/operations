@@ -2,8 +2,10 @@
 import {H,T,W,angDiff,inb,seeThrough,tileOf,walkable as walkLand} from '../core.js';
 import {S} from '../state.js';
 // Zwemmers (de marinier) mogen ook door water; pathWorld zet dit per aanroep.
-let SWIM=false,BOAT=false;
-const walkable=(x,y)=>BOAT?inb(x,y)&&'~B'.includes(S.map[y][x]):walkLand(x,y)||(SWIM&&inb(x,y)&&S.map[y][x]==='~');
+// Klimmers (Bram) mogen over hekken en via klimplekken ('q') de rotsen op.
+let SWIM=false,BOAT=false,CLIMB=false;
+const walkable=(x,y)=>BOAT?inb(x,y)&&'~B'.includes(S.map[y][x]):walkLand(x,y)||(SWIM&&inb(x,y)&&S.map[y][x]==='~')||(CLIMB&&inb(x,y)&&'fq'.includes(S.map[y][x]));
+const slow=(x,y)=>CLIMB&&'fq'.includes(S.map[y][x])?2.5:0;
 const walkW=(x,y)=>walkable(Math.floor(x/T),Math.floor(y/T));
 import {last} from '../main.js';
 
@@ -28,7 +30,7 @@ function astar(sx,sy,tx,ty){
   const x=i%W,y=(i/W)|0;
   for(const[dx,dy,c]of DIRS){const nx=x+dx,ny=y+dy;if(!walkable(nx,ny))continue;
    if(dx&&dy&&(!walkable(x+dx,y)||!walkable(x,y+dy)))continue;
-   const ni=ny*W+nx;if(closed[ni])continue;const ng=gS[i]+c;
+   const ni=ny*W+nx;if(closed[ni])continue;const ng=gS[i]+c+slow(nx,ny);
    if(ng<gS[ni]){gS[ni]=ng;came[ni]=i;push(ng+hf(nx,ny),ni);}}
  }
  if(came[t]===-1)return null;
@@ -40,7 +42,7 @@ function clearLine(a,b){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<1)r
  for(let i=1;i<=n;i++){const x=a.x+dx*i/n,y=a.y+dy*i/n;if(!walkW(x,y)||!walkW(x+px,y+py)||!walkW(x-px,y-py))return false;}
  return true;}
 function pathWorld(e,dest){
- SWIM=!!e.swim;BOAT=e.kind==='boat';try{return pathWorld0(e,dest);}finally{SWIM=BOAT=false;}
+ SWIM=!!e.swim;BOAT=e.kind==='boat';CLIMB=!!e.climb&&!e.carrying&&!e.drag;try{return pathWorld0(e,dest);}finally{SWIM=BOAT=CLIMB=false;}
 }
 function pathWorld0(e,dest){
  const[sx,sy]=tileOf(e),[tx,ty]=tileOf(dest);const exact=walkable(tx,ty);

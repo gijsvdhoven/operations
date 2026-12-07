@@ -72,7 +72,7 @@ export const MISSION={
  id:'zandstorm',name:'Operatie Zandstorm',time:'Middag',group:'Nieuwe terreinen',BIOME:'desert',W,H,
  sub:'Woestijn: steel de aanvalsplannen uit de commandotent en blaas het brandstofdepot op.',
  BRIEF:`<p>Midden in de woestijn ligt een vijandelijk kamp bij een oase, met een omheind brandstofdepot dat hun tanks rijdend houdt. Steel de aanvalsplannen uit de grote commandotent, blaas alle drie de brandstoftanks op en haal het ophaalpunt in het zuidoosten.</p>
-<p>Het is klaarlichte dag en het zand is open: bewakers zien je van ver. Dekking vind je achter de rotsplateaus, tussen de tenten, in de droge bedding van de wadi en bij de palmen van de oase. Ruben kan een van de vrachtwagens nemen, Mira kan een uniform van het rek bij de tenten halen, Lotte dekt van ver, Bram doet het stille werk en Jens heeft drie bommen.</p>`,
+<p>Het is klaarlichte dag en het zand is open: bewakers zien je van ver. Dekking vind je achter de rotsplateaus, tussen de tenten, in de droge bedding van de wadi en bij de palmen van de oase. Ruben kan een van de vrachtwagens nemen, Mira kan een uniform van het rek bij de tenten halen, Lotte dekt van ver, Bram doet het stille werk en Jens heeft drie ladingen.</p>`,
  COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['ruben','mira','bram','lotte','jens']),START_CAM:[8,6],
  POSTNAMES:['commandotent','tentenkamp','kamprand','piste','depotpoort noord','depotpoort zuid','depot','tussen de tanks','depotkantoor','oase','oasetent','zuidpiste','noordrots','rotspad','westpiste','oostrand'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,GUARD_FAR:8.5,
@@ -82,5 +82,6 @@ export const MISSION={
   {id:'brandstof',type:'destroy',text:'Blaas alle drie de brandstoftanks op',doneText:'Het depot staat in brand!'},
  ],
  EXFIL:{text:'Naar het ophaalpunt in het zuidoosten',icon:'flare',go:'Naar het ophaalpunt in het zuidoosten!',win:'Het depot brandt en de plannen zijn binnen. Hun tanks staan stil in het zand.'},
+ CLIMB:[[53,1,53,9]],
  buildMap,
 };

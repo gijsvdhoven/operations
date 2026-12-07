@@ -1,4 +1,4 @@
-// Missie 4: Operatie Spoorbrug — beide landhoofden van een spoorbrug opblazen, met Noor als verkenner
+// Missie 4: Operatie Spoorbrug — beide landhoofden van een spoorbrug opblazen, met Lottes verrekijker
 import {S} from '../state.js';
 import {PI,T} from '../core.js';
 import {team} from './team.js';
@@ -73,10 +73,10 @@ function buildMap(){
 
 export const MISSION={
  id:'spoorbrug',name:'Operatie Spoorbrug',time:'Schemering',
- sub:'Blaas beide landhoofden van de spoorbrug op. Nieuw: Noor, de verkenner.',
+ sub:'Blaas beide landhoofden van de spoorbrug op. Lotte kijkt vooruit met de verrekijker.',
  BRIEF:`<p>Over deze stalen spoorbrug rijden elke nacht treinen met munitie naar het front. Blaas beide landhoofden op, dan ligt de lijn wekenlang stil. Het ene landhoofd staat aan onze kant, het andere aan de overkant, vlak bij de wachttoren met het zoeklicht.</p>
-<p>Nieuw in het team is <b>Noor</b>, de verkenner. Met haar verrekijker kijkt ze ver over de rivier, en met een vogelroep lokt ze één bewaker weg zonder dat hij argwaan krijgt. Jens heeft drie bommen bij zich. Kom daarna terug naar de bosrand in het zuidwesten.</p>`,
- COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['noor','bram','jens']),START_CAM:[8,8],
+<p>Lotte gaat mee met haar verrekijker: daarmee kijkt ze ver over de rivier en ziet ze waar de bewakers kijken. Bram lokt bewakers weg met een steen en klimt over hekken. Jens heeft drie ladingen die hij laat knallen wanneer hij wil. Kom daarna terug naar de bosrand in het zuidwesten.</p>`,
+ COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['lotte','bram','jens']),START_CAM:[8,8],
  POSTNAMES:['westelijk landhoofd','oostelijk landhoofd','spoorlijn','wachttoren','oeverweg','seinhuis','voetbrug','kamp','kamppoort','zuidoever','akkers','loods','akkerpad'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,FIELDS,
  AMBIENT:{dark:'rgba(40,36,70,.34)',mini:'rgba(30,26,60,.2)',fog:0},

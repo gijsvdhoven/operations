@@ -72,8 +72,8 @@ export const MISSION={
  id:'bergpas',name:'Operatie Bergpas',time:'Ochtend, sneeuw',group:'Nieuwe terreinen',BIOME:'alpine',SNOWLINE:12,W,H,
  sub:'Bergen en sneeuw: blaas de radarpost op de top en de brug over de kloof op.',
  BRIEF:`<p>Hoog in de bergen ziet een radarpost elk vliegtuig dat over de pas komt. Blaas de radarmast in de omheinde post op de top op, en daarna beide landhoofden van de brug over de kloof. Dan is de pas voor hun bevoorrading dicht. Het ophaalpunt ligt in het dal ten zuidoosten van de brug.</p>
-<p>De rotsen zijn onbegaanbaar en ondoorzichtig: ze geven dekking, maar laten je ook maar een paar wegen over. Boven de sneeuwgrens is het open terrein. Noor kijkt met haar verrekijker over de kloof, Lotte heeft lange schootslijnen, Bram doet het stille werk en Jens heeft drie bommen. Er loopt een hond bij de post.</p>`,
- COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['noor','lotte','bram','jens']),START_CAM:[8,30],
+<p>De rotsen zijn onbegaanbaar en ondoorzichtig: ze geven dekking, maar laten je ook maar een paar wegen over. Boven de sneeuwgrens is het open terrein. Lotte kijkt met haar verrekijker over de kloof en heeft lange schootslijnen, Bram klimt waar anderen niet kunnen, Bram doet het stille werk en Jens heeft drie ladingen. Er loopt een hond bij de post.</p>`,
+ COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['lotte','bram','jens']),START_CAM:[8,30],
  POSTNAMES:['brug west','brug oost','radartoren','radarpost','postpoort','bergweg','haarspeld','berghut','chalet','meerpad','wagen','dalweg','pasweg','rotspad'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,GUARD_FAR:8,
  AMBIENT:{dark:'rgba(70,90,120,.12)',mini:'rgba(60,70,90,.1)',fog:.06,crickets:false},
@@ -83,5 +83,6 @@ export const MISSION={
  ],
  EXFIL:{text:'Naar het dal ten zuidoosten van de brug',icon:'flare',go:'Naar het dal ten zuidoosten van de brug!',win:'De radar is blind en de brug ligt in de kloof. De pas is dicht.'},
  onGroupDone:{brug:()=>{for(const b of S.LAY.bridges){b.broken=true;const mx=Math.floor((b.xl+b.xr)/2);for(let y=16;y<=17;y++)for(let x=mx-1;x<=mx;x++)if(S.map[y][x]==='B')S.map[y][x]='~';}}},
+ CLIMB:[[14,30,27,30]],
  buildMap,
 };

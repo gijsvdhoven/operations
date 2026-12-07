@@ -3,7 +3,7 @@
 import {S} from '../state.js';
 import {PI,T} from '../core.js';
 import {team} from './team.js';
-import {blob,boulders,clearGuardPaths,fenceRect,hedge,layRoads,newMap,paintWater,placeBridge,rect,setT,underRect,vegetate} from '../engine/mapkit.js';
+import {blob,boulders,clearGuardPaths,fenceRect,hedge,layRoads,newMap,paintWater,placeBridge,rect,setT,underRect,vegetate,massif} from '../engine/mapkit.js';
 
 const STARTS=[[3,26],[4,26],[5,26],[3,27],[4,27],[5,27],[3,28],[4,28]];
 const RIVIER={kind:'river',cx:y=>32.5+1.2*Math.sin(y*.2),hw:()=>1.5};
@@ -17,15 +17,17 @@ const LAMPS=[
  {x:40.5,y:11.5,r:2.8,grid:'depot'},{x:44.5,y:11.5,r:2.8,grid:'depot'},{x:39,y:8.6,r:2.4,grid:'depot'},
  {x:13.5,y:7.6,r:2.2},{x:42,y:23.4,r:2.2},
 ];
-const PROPS={trucks:[{x:9,y:15},{x:39,y:18}],gens:[{x:38,y:14,grid:'depot'}],racks:[{x:16,y:7},{x:45,y:19}],boats:[{x:32,y:20,face:PI/2}],gates:[]};
+const PROPS={mgs:[{x:22,y:19,a:0}],trucks:[{x:9,y:15},{x:39,y:18}],gens:[{x:38,y:14,grid:'depot'}],racks:[{x:16,y:7},{x:45,y:19}],boats:[{x:32,y:20,face:PI/2}],gates:[]};
 const YARDS=[{rect:[36.5,3.5,46.5,20.5],kind:'concrete'},{ell:[14,8,3.6,1.8]},{ell:[20,20,3.4,2.4]}];
-const FIELDS=[{rect:[20,25,28,30],crop:'wheat',dir:'h'},{rect:[18,3,27,8],crop:'green',dir:'v'}];
+const FIELDS=[{rect:[20,25,28,30],crop:'wheat',dir:'h'}];
 
 function buildMap(){
  newMap();
  vegetate(4242,(x,y)=>{if(x<=1||y>=30||y<=1)return .28;if(x>=36)return -1;if(x>11&&x<29&&y>9&&y<24)return -.7;return -.35;});
  blob(4,27,2.6,'.');
  boulders([[24,14,2],[6,4,2],[28,29,2]]);
+ // een rotsknobbel met een klimplek voor Bram
+ massif(22.5,5,3.6,2,9);
  underRect(36,3,47,21);
  paintWater(WATER);
  const brug=placeBridge(RIVIER,9);
@@ -72,10 +74,10 @@ function buildMap(){
 
 export const MISSION={
  id:'oefenterrein',name:'Oefenterrein',time:'Schemering',sandbox:true,
- sub:'Alles om mee te oefenen: alle acht specialisten, kogels en ladingen raken niet op, niemand sneuvelt.',
+ sub:'Alles om mee te oefenen: alle zes specialisten, kogels en ladingen raken niet op, niemand sneuvelt.',
  BRIEF:`<p>Een oefenterrein om alles uit te proberen. Kogels, bommen, stoorzenders, orders en struikeldraden raken niet op, en wie neergaat, staat meteen weer op.</p>
-<p>Wat je hier vindt: een rivier met een rubberboot en een bewaker aan de waterkant (voor Sanne), twee vrachtwagens (voor Ruben), kledingrekken (voor Noor en Mira), een kampvuur met brandstofvaten tussen drie bewakers, een fel verlicht depot met een aggregaat (voor Daan), een zoeklichttoren, een waakhond, hoog gras, bosjes en een hek. Als doelen staan er een brandstoftank, een zendmast, een gevangene in een ren en documenten bij het huisje. Het ophaalpunt ligt ten noorden van het depot.</p>`,
- COMMANDO_DEFS:team(STARTS,{},['bram','lotte','jens','noor','mira','daan','ruben','sanne']),START_CAM:[8,24],
+<p>Wat je hier vindt: een rivier met een rubberboot en een bewaker aan de waterkant (voor Sanne), twee vrachtwagens (voor Ruben), kledingrekken (voor Mira), een mitrailleursnest (voor Ruben), een klimplek in de rotsen (voor Bram), een kampvuur met brandstofvaten tussen drie bewakers, een fel verlicht depot met een aggregaat (voor Ruben), een zoeklichttoren, een waakhond, hoog gras, bosjes en een hek. Als doelen staan er een brandstoftank, een zendmast, een gevangene in een ren en documenten bij het huisje. Het ophaalpunt ligt ten noorden van het depot.</p>`,
+ COMMANDO_DEFS:team(STARTS,{},['bram','lotte','jens','sanne','ruben','mira']),START_CAM:[8,24],
  POSTNAMES:['kampvuur oost','kampvuur west','kampvuur noord','waterkant','akkerweg','huisje','brug','toren','depot','depotdeur','loods','renweg','ren'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,FIELDS,NOISE:[{x:25,y:5,r:3}],GRASS:[[16,27,2.6],[27,16,2.2]],
  AMBIENT:{dark:'rgba(40,36,70,.3)',mini:'rgba(30,26,60,.18)',fog:0},
@@ -86,5 +88,6 @@ export const MISSION={
   {id:'joost',type:'rescue',at:[42.5,26.5],face:PI/2,who:{id:'joost',name:'Joost',role:'Gevangene',icon:'stone',ring:[220,220,200],uni:[120,110,90],trim:[80,72,58],head:'bare',gun:'none',ab:['stone','none'],ammo:0,bombs:0,dragSpd:30,hp:2,desc:''},text:'Bevrijd de gevangene uit de ren',doneText:'Gevangene bevrijd!'},
  ],
  EXFIL:{text:'Naar het ophaalpunt ten noorden van het depot',icon:'flare',go:'Naar het ophaalpunt ten noorden van het depot!',win:'Oefening geslaagd. Alles werkt, nu het echte werk.'},
+ OFFICERS:[5],CLIMB:[[17,5,28,5]],
  buildMap,
 };

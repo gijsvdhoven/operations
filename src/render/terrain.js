@@ -45,7 +45,7 @@ function buildTerrain(){
   else{const[ex,ey,rx,ry]=yd.ell;for(let e=-6;e<=18;e+=3){m2.beginPath();for(let k=0;k<=40;k++){const a=k/40*TAU,rr=1+.12*Math.sin(3*a+1)+.08*Math.sin(5*a);const X=ex*T+Math.cos(a)*(rx*T*rr-e),Y=ey*T+Math.sin(a)*(ry*T*rr-e);k?m2.lineTo(X,Y):m2.moveTo(X,Y);}m2.fill();}}}
  const md2=m2.getImageData(0,0,w,h).data;
  const img=tc.createImageData(w,h),d=img.data,mat=new Uint8Array(W*H);
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){const t=S.map[y][x];mat[y*W+x]=(t==='E'||t==='r')?1:(t==='T')?4:(t==='Q')?3:0;}
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const t=S.map[y][x];mat[y*W+x]=(t==='E'||t==='r')?1:(t==='T')?4:(t==='Q'||t==='q')?3:0;}
  const fa=new Float32Array(5),fb=new Float32Array(5);
  function bil(wx,wy,out){out.fill(0);const fx=wx/T-.5,fy=wy/T-.5,x0=Math.floor(fx),y0=Math.floor(fy),ax=fx-x0,ay=fy-y0;
   const add=(x,y,wt)=>{x=x<0?0:x>=W?W-1:x;y=y<0?0:y>=H?H-1:y;out[mat[y*W+x]]+=wt;};

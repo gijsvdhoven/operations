@@ -76,7 +76,7 @@ export const MISSION={
  id:'stoorzender',name:'Operatie Stoorzender',time:'Nacht',
  sub:'Steel de codemachine uit het kasteel en blaas de zendmast op. Nieuw: Mira op de radio.',
  BRIEF:`<p>In dit kasteel zit een verbindingsstaf. Bij de westelijke zijdeur ligt een codemachine klaar voor transport, en in de oosttuin staat de zendmast waarmee ze het hele gebied besturen. Steel de machine, blaas de mast op en verlaat het park via de bosrand in het noordwesten.</p>
-<p>Het hoofdkwartier roept hier elke halve minuut de posten op. Daarom gaat <b>Mira</b> mee, onze radiotelegrafiste. Ze kan de radio storen, zodat niemand alarm slaat over de radio. En ze kan één bewaker met een valse order wegsturen. Jens heeft twee bommen. Er staat een hek om het hele park.</p>`,
+<p>Het hoofdkwartier roept hier elke halve minuut de posten op. Daarom gaat <b>Mira</b> mee, onze radiotelegrafiste. Ze kan de radio storen, zodat niemand alarm slaat over de radio. En ze kan één bewaker met een valse order wegsturen. Jens heeft twee ladingen. Er staat een hek om het hele park.</p>`,
  COMMANDO_DEFS:team(STARTS,{},['mira','bram','jens']),START_CAM:[8,24],
  POSTNAMES:['bordes','poort west','poort oost','oprijlaan','stallen','oosttuin','zendmast','mastomheining','zijdeur','vijver','tuinhuis','moestuin','haag','vijverpad'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,FIELDS,RADIO:30,

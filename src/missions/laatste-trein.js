@@ -18,7 +18,7 @@ const LAMPS=[
  {x:35.5,y:25.6,r:2.4},{x:10,y:9.5,r:2},
 ];
 // De goederentrein staat op het middelste spoor; de gemarkeerde wagon is die met de piloot.
-const PROPS={racks:[{x:12,y:9}],wagons:[{x:12,y:14,len:3,col:[112,70,46]},{x:16,y:14,len:3,col:[96,84,64]},{x:20,y:14,len:3,col:[118,62,44],mark:true},{x:24,y:14,len:3,col:[84,90,72]}],gens:[{x:31,y:9,grid:'perron'}],trucks:[{x:40,y:26}]};
+const PROPS={mgs:[{x:31,y:12,a:3.14}],racks:[{x:12,y:9}],wagons:[{x:12,y:14,len:3,col:[112,70,46]},{x:16,y:14,len:3,col:[96,84,64]},{x:20,y:14,len:3,col:[118,62,44],mark:true},{x:24,y:14,len:3,col:[84,90,72]}],gens:[{x:31,y:9,grid:'perron'}],trucks:[{x:40,y:26}]};
 const YARDS=[{rect:[8,9.4,40,10.6],kind:'concrete'},{rect:[7,16.4,21.5,17.4],kind:'concrete'},{rect:[30.5,20,41,27],kind:'concrete'},{ell:[10,10,3,1.6]}];
 const PILOOT={id:'kees',name:'Kees',role:'Piloot',icon:'plane',ring:[200,210,240],uni:[96,90,70],trim:[60,56,42],head:'bare',gun:'none',ab:['stone','none'],ammo:0,bombs:0,dragSpd:30,hp:2,
  desc:'Neergeschoten piloot. Gewond, maar kan nog lopen en een steen gooien.'};
@@ -78,8 +78,8 @@ export const MISSION={
  id:'laatste-trein',name:'Operatie Laatste Trein',time:'Mistige nacht',
  sub:'Bevrijd de piloot uit de goederentrein en blaas de locomotief op. Vijf man.',
  BRIEF:`<p>Vannacht is een van onze piloten neergeschoten. Ze hebben hem opgesloten in een goederenwagon (die met de gele streep) en bij het eerste licht vertrekt de trein. Haal hem eruit, blaas de locomotief op en verdwijn met z'n allen in het bos ten noorden van het station.</p>
-<p>Het is nacht en er hangt dichte mist over het emplacement, dus de bewakers zien minder ver, en jij ook. Noor kijkt vooruit, Mira houdt de radio stil, Daan legt het perronlicht plat via het aggregaat achter het station, Jens heeft twee bommen en Bram doet het stille werk met mes en pistool. De piloot is gewond en loopt langzaam.</p>`,
- COMMANDO_DEFS:team(STARTS,{},['noor','mira','daan','jens','bram']),START_CAM:[8,24],
+<p>Het is nacht en er hangt dichte mist over het emplacement, dus de bewakers zien minder ver, en jij ook. Lotte kijkt vooruit, Mira houdt de radio stil, Ruben legt het perronlicht plat via het aggregaat achter het station, Jens heeft twee ladingen en Bram doet het stille werk met mes en pistool. De piloot is gewond en loopt langzaam.</p>`,
+ COMMANDO_DEFS:team(STARTS,{},['lotte','mira','ruben','jens','bram']),START_CAM:[8,24],
  POSTNAMES:['wagon','middenspoor','zuidspoor','locomotief','seinpost','perron noord','stationsdeur','perron zuid','loods','loodserf','goederenkantoor','aggregaat','spoorberm','noordoost'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,GUARD_FAR:6,
  NOISE:[{x:29.5,y:14.5,r:3}],
@@ -89,5 +89,6 @@ export const MISSION={
   {id:'loco',type:'destroy',text:'Blaas de locomotief op',doneText:'De locomotief is een wrak!'},
  ],
  EXFIL:{text:'Naar het bos ten noorden van het station',icon:'flare',go:'Naar het bos ten noorden van het station!',win:'De piloot is vrij en de trein vertrekt nergens meer heen. Het hele team is veilig.'},
+ OFFICERS:[6],
  buildMap,
 };

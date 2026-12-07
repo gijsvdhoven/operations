@@ -10,6 +10,7 @@ import {mode} from './sight.js';
 import {jammed,updateOrdered} from './specialists.js';
 import {bark,dogHear,ring} from './sound.js';
 import {CLOSE,passes,unmask} from './disguise.js';
+import {callReinforcements,updateChat} from './gear.js';
 
 function mkGuard(d,i){
  const p=d.p||d.route[0],x=(p[0]+.5)*T,y=(p[1]+.5)*T;
@@ -17,12 +18,14 @@ function mkGuard(d,i){
   looks:d.looks||null,lookIdx:0,lookT:2+i*.37,route:d.route?d.route.map(q=>({x:(q[0]+.5)*T,y:(q[1]+.5)*T})):null,ri:1,
   path:[],pauseT:0,pauseFace:0,sus:0,susPos:null,susKind:null,susRef:null,suspT:0,invT:0,lastKnown:null,triedPath:false,
   searchT:0,shootT:.6,alive:true,dragged:false,discovered:false,missed:false,floating:false,sunk:false,alertMul:mode().alert,inspect:false,walk:0,
-  tower:!!d.tower,beamMid:d.beamMid||0,beamSpan:d.beamSpan||0,beamT:i,spot:{x:x-6*T,y},beamFocus:null,name:S.M.POSTNAMES[i]||'post '+(i+1),far:d.dog?4:d.far||S.M.GUARD_FAR||FAR,fov:d.dog?2.4:d.fov||FOV,dog:!!d.dog,spd:d.dog?1.45:1,biteT:0,barkT:0};
+  tower:!!d.tower,beamMid:d.beamMid||0,beamSpan:d.beamSpan||0,beamT:i,spot:{x:x-6*T,y},beamFocus:null,name:S.M.POSTNAMES[i]||'post '+(i+1),far:d.dog?4:d.far||S.M.GUARD_FAR||FAR,fov:d.dog?2.4:d.fov||FOV,dog:!!d.dog,officer:!!d.officer||!!(S.M.OFFICERS&&S.M.OFFICERS.includes(i)),spd:d.dog?1.45:1,biteT:0,barkT:0};
 }
 
-function killGuard(g){
- if(!g.alive)return;g.alive=false;g.path=[];S.stats.kills++;
- if(S.stats.kills===1&&!S.over)S.timers.push({t:1.4,fn:()=>toast("Eerste uitgeschakelde: geen ster voor 'niemand uitgeschakeld' deze keer",false,'star')});
+// sedate: verdoofd of struikeldraad. Telt als uitgeschakeld, niet als gedood (ster 'niemand gedood').
+function killGuard(g,sedate){
+ if(!g.alive)return;g.alive=false;g.path=[];g.chatWith=null;g.grappled=null;
+ if(sedate){g.sleeping=true;S.stats.knocked=(S.stats.knocked||0)+1;}
+ else{S.stats.kills++;if(S.stats.kills===1&&!S.over)S.timers.push({t:1.4,fn:()=>toast("Iemand gedood: geen ster voor 'niemand gedood' deze keer. Verdoven telt niet mee.",false,'star')});}
  for(const c of S.squad)if(c.task&&c.task.target===g&&(c.task.type==='knife'||c.task.type==='aim'))c.task=null;
 }
 const searchTime=()=>S.alertT>0?24:7;
@@ -38,9 +41,10 @@ function raiseAlarm(g,pos,target,kind){
   if(first)S.timers.push({t:1.2,fn:()=>toast('Verhoogde paraatheid: de bewakers zoeken het gebied af, kijken verder en reageren sneller.',true,'eye')});}
  goAlert(g,pos,target);
  for(const o of S.guards)if(o.alive&&o!==g&&dist(o,g)<(jam?4:body?13:9)*T&&o.state!=='alert')goAlert(o,pos,null);
- if(jam){if(body&&!S.jamNote){S.jamNote=1;toast('De radio is gestoord: hij kan het lichaam niet melden.',false,'jam');}}else alarm();
+ if(jam){if(body&&!S.jamNote){S.jamNote=1;toast('De radio is gestoord: hij kan het lichaam niet melden.',false,'jam');}}else alarm(pos);
 }
-function alarm(){if(jammed())return;if(S.alarmT<=0){S.stats.alarms++;sfx.alarm();}S.alarmT=4;}
+// Alarm met een plek erbij (iemand is gezien) laat ook versterking uitrukken.
+function alarm(pos){if(jammed())return;if(S.alarmT<=0){S.stats.alarms++;sfx.alarm();}S.alarmT=4;if(pos)callReinforcements(pos);}
 function startInvestigate(g,pos){
  g.sus=Math.max(g.sus,.35);
  if(g.tower){g.beamFocus={x:pos.x,y:pos.y,t:5};return;}
@@ -94,7 +98,7 @@ function updateGuard(g,dt){
  let close=null;
  for(const c of S.squad){if(!c.alive)continue;let z=seeCommando(g,c);
   // in uniform: alleen wie heel dichtbij staat wordt van top tot teen bekeken
-  if(z&&passes(g,c)){if(dist(g,c)<CLOSE*T&&g.state!=='alert'&&g.state!=='search')close=c;z=0;}
+  if(z&&passes(g,c)){if(dist(g,c)<CLOSE*T&&g.state!=='alert'&&g.state!=='search'&&g.chatWith!==c)close=c;z=0;}
   if(z>bz||(z&&z===bz&&dist(g,c)<dist(g,best))){best=c;bz=z;}}
  if(g.state==='alert'||g.state==='search'){
   if(best){g.lastKnown={x:best.x,y:best.y};g.triedPath=false;g.target=best;g.state='alert';g.searchT=searchTime();}
@@ -138,6 +142,7 @@ function updateGuard(g,dt){
    else{g.invT-=dt;g.face+=1.4*dt;if(g.invT<=0){g.sus=0;goReturn(g);}}
    break;
   case'ordered':updateOrdered(g,dt,moveAlong);break;
+  case'chat':updateChat(g,dt);break;
   case'return':
    if(g.path.length)moveAlong(g,38*g.spd,dt);
    else{g.state=g.base;if(g.base==='patrol'){g.ri=g.retIdx||0;g.pauseT=0;}else g.lookT=1.5;}

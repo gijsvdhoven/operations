@@ -28,9 +28,9 @@
     <button class="act" id="aCrouch"><span class="i" data-i="crouch"></span><span class="l">Bukken</span></button>
     <button class="act" id="aA1"><span class="i"></span><span class="l"></span></button>
     <button class="act" id="aA2"><span class="i"></span><span class="l"></span></button>
-    <button class="act" id="aDrag"><span class="i" data-i="drag"></span><span class="l">Slepen</span></button>
-    <button class="act" id="aDis" hidden><span class="i" data-i="uniform"></span><span class="l">Uniform</span></button>
-    <button class="act" id="aStop"><span class="i" data-i="stop"></span><span class="l">Stop</span></button>
+    <button class="act" id="aA3" hidden><span class="i"></span><span class="l"></span></button>
+    <button class="act" id="aA4" hidden><span class="i"></span><span class="l"></span></button>
+    <button class="act ctx" id="aCtx"><span class="i" data-i="drag"></span><span class="l">Slepen</span></button>
   </div>
   <div id="squad"></div>
 </div>
@@ -63,7 +63,8 @@
   <h1>Uitleg</h1>
   <h2>Regels</h2>
   <ul>
-    <li>Tik op een teamlid of zijn kaartje onderin en tik op de kaart om te lopen. Nog eens op het kaartje tikken centreert de camera.</li>
+    <li>Tik op een teamlid of zijn kaartje onderin en tik op de kaart om te lopen. Nog eens op het kaartje tikken centreert de camera. Tik op het geselecteerde teamlid zelf om te stoppen.</li>
+    <li><b>De laatste knop</b> verandert mee met wat er kan: Slepen, Loslaten, Neerzetten, Ontsteken, Opstaan of Uniform.</li>
     <li>Sleep om de kaart te verschuiven, knijp om te zoomen.</li>
     <li><b>Schuilplaats</b> <span class="ii" data-i="shelter"></span>: het startpunt ligt onder een camouflagenet. Daaronder ziet en hoort niemand je, en ook lichamen die je erheen sleept blijven onzichtbaar.</li>
     <li><b>Wat je ziet:</b> tik op een bewaker om zijn kijkkegel te zien. In Veteraan is onverkend gebied donker, en wat je eenmaal ontdekt hebt blijft zichtbaar. In Elite zie je bewakers alleen zolang je team ze ziet, en blijft er even een merkteken staan als ze uit beeld raken.</li>
@@ -71,20 +72,24 @@
     <li><b>Zoeklicht</b> op de wachttoren: in de lichtbundel word je altijd gezien, behalve gebukt in een bosje.</li>
     <li><b>Geluid:</b> een kring laat zien hoe ver een geluid draagt. Rechtop lopen op grind, weg of hout hoor je verder dan op gras. Gebukt op gras ben je stil. Een bewaker die iets hoorde krijgt een oor <span class="ii" data-i="ear"></span> en komt kijken.</li>
     <li><b>Dekking:</b> gebukt in een bosje, in hoog gras of in het riet langs het water ben je verborgen, behalve voor wie vlak naast je staat. Kratten, muren en gebouwen blokkeren het zicht.</li>
-    <li><b>Verkleden</b> <span class="ii" data-i="uniform"></span> (Noor en Mira): ga naast een uitgeschakelde bewaker of een kledingrek staan en tik op Uniform. Rechtop en rustig lopend laten bewakers je met rust. Bukken, rennen, slepen of een taak uitvoeren valt op, en wie je van dichtbij bekijkt kan argwaan krijgen. Honden ruiken het verschil. Word je ontdekt, dan ben je je vermomming kwijt.</li>
+    <li><b>Verkleden</b> <span class="ii" data-i="uniform"></span> (alleen Mira): ga naast een uitgeschakelde bewaker of een kledingrek staan en tik op Uniform. Rechtop en rustig lopend laten bewakers je met rust. Bukken, rennen, slepen of een taak uitvoeren valt op, en wie je van dichtbij bekijkt kan argwaan krijgen. Honden ruiken het verschil. Word je ontdekt, dan ben je je vermomming kwijt.</li>
     <li><b>Voertuigen</b> <span class="ii" data-i="truck"></span>: Ruben rijdt vrachtwagens, Sanne bestuurt rubberboten. Tik met een ander teamlid op een wagen of boot om in te stappen; tik ergens anders om uit te stappen. In een vrachtwagen ben je onzichtbaar; in een boot zie je je alleen van dichtbij of in het licht.</li>
     <li><b>Brandstofvaten</b> <span class="ii" data-i="drum"></span>: rode vaten ontploffen als je erop schiet of als er een explosie vlakbij is. Handig om een groep bewakers of een doel te raken, maar het maakt veel lawaai.</li>
-    <li><b>Sterren</b> <span class="ii" data-i="star"></span>: één voor de missie, één als je nooit ontdekt wordt en één als je niemand uitschakelt. Alle drie geeft de titel <b>Spook</b>. Het alarm na het opblazen van een doel telt niet mee.</li>
+    <li><b>Sterren</b> <span class="ii" data-i="star"></span>: één voor de missie, één als je nooit ontdekt wordt en één als je niemand doodt. Verdoven (Mira's spuit) en een struikeldraad tellen niet als doden. Alle drie geeft de titel <b>Spook</b>. Het alarm na het opblazen van een doel telt niet mee.</li>
     <li><b>Rennen</b> <span class="ii" data-i="run"></span>: tik twee keer snel op dezelfde plek. Je bent veel sneller, maar overal goed te horen.</li>
-    <li><b>Lawaai als dekking:</b> rond een draaiend aggregaat, een motor of een molen (de blauwe kringen) hoort niemand je voetstappen. Zet Daan het aggregaat uit, dan is het licht weg maar ook die dekking.</li>
+    <li><b>Lawaai als dekking:</b> rond een draaiend aggregaat, een motor of een molen (de blauwe kringen) hoort niemand je voetstappen. Zet Ruben het aggregaat uit, dan is het licht weg maar ook die dekking.</li>
     <li><b>Bewakers horen:</b> stappen en gefluit van bewakers in de buurt hoor je links of rechts. In Veteraan en Elite verschijnt een paars oor-kringetje waar je een bewaker hoort die je niet ziet.</li>
     <li><b>Waakhonden</b> <span class="ii" data-i="dog"></span> (zware missies): ze ruiken je van dichtbij, ook gebukt in een bosje, horen je twee keer zo ver en vinden lichamen sneller. Een blaffende hond trekt bewakers aan, en een hond die je te pakken krijgt bijt. Honden luisteren niet naar de radio.</li>
     <li><b>Lichamen:</b> tik op een lichaam (of <span class="ii" data-i="drag"></span> Slepen) om het weg te slepen. Verstop het in een bosje, laat het in het donker liggen (alleen van dichtbij te zien) of laat het in de rivier glijden.</li>
+    <li><b>Versterking:</b> slaat een bewaker alarm omdat hij je ziet, dan rijdt er even later een groepje versterking aan vanaf de weg. Dat gebeurt één keer per missie (twee keer in de zware missies).</li>
+    <li><b>Officieren</b> <span class="ii" data-i="order"></span> (met pet): die kijken beter. Van dichtbij prikken ze door een vermomming heen en ze laten zich niet aan de praat houden.</li>
+    <li><b>Klimmen</b> <span class="ii" data-i="climb"></span>: Bram klimt over hekken en via klimplekken (rotsen met een touw) een bergwand op. Dat gaat langzaam.</li>
+    <li><b>Mitrailleursnest</b> <span class="ii" data-i="mg"></span>: Ruben kan in een nest gaan zitten. Tik dan op een bewaker binnen bereik om te vuren: bijna altijd raak, maar het hele kamp hoort het.</li>
     <li><b>Radio:</b> het hoofdkwartier roept elke 45 seconden de posten op. Wie niet antwoordt, krijgt bezoek.</li>
     <li><b>Lichaam gevonden:</b> dan geldt anderhalve minuut verhoogde paraatheid. Bewakers kammen het gebied uit, kijken verder, reageren sneller en de radio controleert vaker.</li>
     <li>Gewond loop je langzamer. Met <span class="ii" data-i="pause"></span> pauzeer je, en dan kun je rustig bevelen geven.</li>
   </ul>
-  <p class="note">Toetsenbord: 1-7 kiezen, C bukken, Q/W vaardigheden, E slepen, S stop, spatie pauze, pijltjes scrollen, rechtermuisknop annuleert.</p>
+  <p class="note">Toetsenbord: 1-6 kiezen, C bukken, Q/W/E/R vaardigheden, F de laatste knop, S stop, spatie pauze, pijltjes scrollen, rechtermuisknop annuleert.</p>
   <h2>Specialisten</h2>
   <div class="team" id="helpTeam"></div>
   <button class="big" id="bHelpClose">Terug</button>

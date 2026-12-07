@@ -1,4 +1,4 @@
-// Vaardigheden van de specialisten: Noor (verkenner), Mira (radio) en Daan (monteur).
+// Vaardigheden van de specialisten: Lotte (verkenner), Mira (radio), Ruben (licht) en Jens (draad).
 import {S} from '../state.js';
 import {sfx} from '../audio.js';
 import {T,angTo,dist,inb,tileOf,walkable} from '../core.js';
@@ -35,11 +35,11 @@ function standNear(c,p,r=1.7){
  return best;
 }
 
-// ---- Noor ----
+// ---- Lotte ----
 function startScope(c,wp){
- if(!los(c.x,c.y,wp.x,wp.y)){toast('Noor heeft daar geen zicht op',true);return false;}
+ if(!los(c.x,c.y,wp.x,wp.y)){toast('Lotte heeft daar geen zicht op',true);return false;}
  c.path=[];c.face=angTo(c,wp);c.task={type:'scope',at:{x:wp.x,y:wp.y},t:SCOPE_T};sfx.click();
- toast('Noor kijkt door de verrekijker',false,'scope');return true;
+ toast('Lotte kijkt door de verrekijker',false,'scope');return true;
 }
 function birdCall(c,wp){
  const[tx,ty]=tileOf(wp);if(!walkable(tx,ty)){toast('Kies een plek waar een bewaker kan komen',true);return false;}
@@ -66,10 +66,10 @@ function issueOrder(g,wp){
  toast(`Valse order: post ${g.name} gaat naar de nieuwe plek. Nog ${c.orders}.`,false,'order');updateUI();return true;
 }
 
-// ---- Daan ----
+// ---- Ruben ----
 function startLights(c,tgt){
  const path=tgt.kind==='lamp'||tgt.kind==='gen'?standNear(c,tgt):standNear(c,tgt,1.6);
- if(!path){toast('Daan kan daar niet bij',true);return false;}
+ if(!path){toast('Ruben kan daar niet bij',true);return false;}
  c.path=path;c.task={type:'lights',tgt,prog:0};return true;
 }
 function sabotage(c,tgt){
@@ -91,9 +91,9 @@ function placeTrap(c){
 function updateTraps(){
  for(let i=S.traps.length-1;i>=0;i--){const tr=S.traps[i];
   for(const g of S.guards){if(!g.alive||g.tower||dist(g,tr)>.5*T)continue;
-   killGuard(g);S.traps.splice(i,1);sfx.knife();
+   killGuard(g,true);S.traps.splice(i,1);sfx.knife();
    for(let k=0;k<5;k++)S.particles.push({x:g.x,y:g.y,vx:(Math.random()-.5)*40,vy:(Math.random()-.5)*40,life:.4,max:.4,size:3,type:'dust'});
-   makeNoise(tr.x,tr.y,1.6,'cut');toast('Struikeldraad: een bewaker is stil uitgeschakeld');break;}}
+   makeNoise(tr.x,tr.y,1.6,'cut');toast('Struikeldraad: een bewaker valt en ligt buiten westen');break;}}
 }
 
 // Taken per frame. Geeft true terug als de taak is afgehandeld.
@@ -124,7 +124,7 @@ function updateOrdered(g,dt,moveAlong){
  g.ordT-=dt;g.face+=.5*dt*Math.sin(g.ordT*.8);
  if(g.ordT<=0)goReturn(g);
 }
-// Zicht door de verrekijker: stralen vanaf de plek waar Noor naar kijkt.
+// Zicht door de verrekijker: stralen vanaf de plek waar Lotte naar kijkt.
 function scopeSpots(){const L=[];for(const c of S.squad||[])if(c.alive&&c.task&&c.task.type==='scope')L.push(c.task.at);return L;}
 function inScope(p){for(const a of scopeSpots())if(dist(a,p)<SCOPE_R*T&&los(a.x,a.y,p.x,p.y))return true;return false;}
 

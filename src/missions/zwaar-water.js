@@ -23,7 +23,7 @@ const LAMPS=[
  {x:36,y:27,r:2.8,grid:'zuid'},{x:42,y:31,r:2.8,grid:'zuid'},{x:46.4,y:26.5,r:2.4,grid:'zuid'},{x:26,y:32.6,r:2.4,grid:'zuid'},{x:31,y:27,r:2.6,grid:'zuid'},
  {x:20.6,y:22.6,r:2.6},{x:52,y:22.6,r:2.6},{x:22,y:6.6,r:2.2},{x:57.4,y:12.6,r:2.2},
 ];
-const PROPS={racks:[{x:24,y:6}],trucks:[{x:44,y:21},{x:30,y:34}],gens:[{x:35,y:10,grid:'noord'},{x:46,y:34,grid:'zuid'}],gates:[{x:20.8,y:22.6},{x:51.4,y:22.6}],
+const PROPS={mgs:[{x:19,y:25,a:3.14},{x:54,y:25,a:0}],racks:[{x:24,y:6}],trucks:[{x:44,y:21},{x:30,y:34}],gens:[{x:35,y:10,grid:'noord'},{x:46,y:34,grid:'zuid'}],gates:[{x:20.8,y:22.6},{x:51.4,y:22.6}],
  wagons:[{x:31,y:38,len:3,col:[96,84,64]},{x:35,y:38,len:3,col:[112,70,46]}],moored:[{x:62,y:5,len:2.6,a:.4,col:'#4d3a2a'}]};
 const YARDS=[{rect:[21.5,9.5,51.5,35.5],kind:'concrete'},{ell:[22,6.6,3.4,1.8]},{ell:[55.6,11,3,2.2]}];
 const HANNA={id:'hanna',name:'Hanna',role:'Scheikundige',icon:'docs',ring:[200,230,250],uni:[150,150,140],trim:[90,90,84],head:'bare',gun:'none',ab:['stone','none'],ammo:0,bombs:0,dragSpd:30,hp:2,
@@ -105,8 +105,8 @@ export const MISSION={
  id:'zwaar-water',name:'Operatie Zwaar Water',time:'Nacht',hard:true,W,H,
  sub:'Finale: bevrijd de scheikundige, steel de formules en blaas de tanks op. Het hele team van zes.',
  BRIEF:`<p>Dit is de grootste opdracht tot nu toe. In dit fabriekscomplex werkt de vijand aan iets waarvan het einde van de oorlog kan afhangen. Ze dwingen scheikundige Hanna om voor hen te werken. Haal haar uit de werkplaats aan de oostkant, steel de formules uit het hoofdgebouw en blaas alle drie de tanks met zwaar water op. Een boot wacht aan de steiger bij het meer in het noordoosten.</p>
-<p>Het terrein is omheind en vier torens houden het met zoeklichten in de gaten. De schijnwerpers hangen aan twee aggregaten, één in het noorden en één in het zuiden. Je hebt het hele team: Bram, Lotte, Jens, Noor, Mira en Daan. Jens heeft vier bommen.</p>`,
- COMMANDO_DEFS:team(STARTS,{jens:{bombs:4}},['bram','lotte','jens','noor','mira','daan']),START_CAM:[8,38],
+<p>Het terrein is omheind en vier torens houden het met zoeklichten in de gaten. De schijnwerpers hangen aan twee aggregaten, één in het noorden en één in het zuiden. Je hebt het hele team: Bram, Lotte, Jens, Sanne, Ruben en Mira. Jens heeft vier ladingen.</p>`,
+ COMMANDO_DEFS:team(STARTS,{jens:{bombs:4}},['bram','lotte','jens','mira','ruben','sanne']),START_CAM:[8,38],
  POSTNAMES:['westpoort noord','westpoort zuid','oostpoort noord','oostpoort zuid','toren noordwest','toren noordoost','toren zuidwest','toren zuidoost','hallen','hoofdplein','hoofdgebouw','werkplaats','tankput','tussen de tanks','zuidhallen','aggregaat noord','aggregaat zuid','noordkant','noordoosthoek','brug west','brug oost','spoorbrug','westoever','zuidwestpad','directiehuis','meerpad','oostveld','zuidspoor','zuidweg','westbos','oostwacht','noordweg'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,GUARD_FAR:7.5,RADIO:30,
  NOISE:[{x:28.5,y:14,r:4.2},{x:28.5,y:22,r:4.2}],
@@ -117,5 +117,6 @@ export const MISSION={
   {id:'water',type:'destroy',text:'Blaas alle drie de tanks met zwaar water op',doneText:'De tanks zijn vernietigd!'},
  ],
  EXFIL:{text:'Naar de boot aan het meer',icon:'boat',go:'Iedereen naar de boot aan het meer!',win:'Hanna is veilig, de formules zijn binnen en de tanks zijn leeg. Missie volbracht.'},
+ OFFICERS:[24],
  buildMap,
 };
