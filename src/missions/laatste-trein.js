@@ -18,7 +18,7 @@ const LAMPS=[
  {x:35.5,y:25.6,r:2.4},{x:10,y:9.5,r:2},
 ];
 // De goederentrein staat op het middelste spoor; de gemarkeerde wagon is die met de piloot.
-const PROPS={wagons:[{x:12,y:14,len:3,col:[112,70,46]},{x:16,y:14,len:3,col:[96,84,64]},{x:20,y:14,len:3,col:[118,62,44],mark:true},{x:24,y:14,len:3,col:[84,90,72]}],gens:[{x:31,y:9,grid:'perron'}],trucks:[{x:40,y:26}]};
+const PROPS={racks:[{x:12,y:9}],wagons:[{x:12,y:14,len:3,col:[112,70,46]},{x:16,y:14,len:3,col:[96,84,64]},{x:20,y:14,len:3,col:[118,62,44],mark:true},{x:24,y:14,len:3,col:[84,90,72]}],gens:[{x:31,y:9,grid:'perron'}],trucks:[{x:40,y:26}]};
 const YARDS=[{rect:[8,9.4,40,10.6],kind:'concrete'},{rect:[7,16.4,21.5,17.4],kind:'concrete'},{rect:[30.5,20,41,27],kind:'concrete'},{ell:[10,10,3,1.6]}];
 const PILOOT={id:'kees',name:'Kees',role:'Piloot',icon:'plane',ring:[200,210,240],uni:[96,90,70],trim:[60,56,42],head:'bare',gun:'none',ab:['stone','none'],ammo:0,bombs:0,dragSpd:30,hp:2,
  desc:'Neergeschoten piloot. Gewond, maar kan nog lopen en een steen gooien.'};

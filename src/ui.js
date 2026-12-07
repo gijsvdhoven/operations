@@ -4,6 +4,7 @@ import {initAudio,sfx} from './audio.js';
 import {$,css,inBush,shC} from './core.js';
 import {AB,dropBody} from './engine/squad.js';
 import {startJam} from './engine/specialists.js';
+import {startDress,undress,uniformSource} from './engine/disguise.js';
 import {inSafe,isLit} from './engine/vision.js';
 import {init} from './main.js';
 import {svg} from './icons.js';
@@ -29,7 +30,7 @@ function abLabel(c,a){
  if(a==='scope'&&c.cool.scope>0)return[AB.scope.icon,'Kijker…'];
  return[AB[a].icon,AB[a].label];}
 function abDisabled(c,a){return!c.alive||a==='none'||((a==='rifle'||a==='pistol')&&c.ammo<=0)||(a==='bomb'&&c.bombs<=0)||(a==='jam'&&(c.jams<=0||S.jamT>0))||(a==='order'&&c.orders<=0)||(a==='trap'&&c.traps<=0)||((a==='scope'||a==='call')&&(c.cool[a]||0)>0);}
-function statusIcon(c){if(!c.alive)return['dead',''];if(c.task&&c.task.type==='aim')return['rifle','aim'];if(c.task&&c.task.type==='scope')return['scope','aim'];if(c.task&&c.task.type==='jam')return['jam','aim'];if(c.task&&c.task.type==='struggle')return['knife','aim'];if(c.drag)return['drag',''];if(c.run)return['run','lit'];if(inSafe(c))return['shelter','hid'];if(c.crouch&&inBush(c))return['bush','hid'];if(isLit(c))return['lamp','lit'];if(c.crouch)return['crouch',''];return['',''];}
+function statusIcon(c){if(!c.alive)return['dead',''];if(c.task&&c.task.type==='aim')return['rifle','aim'];if(c.task&&c.task.type==='scope')return['scope','aim'];if(c.task&&c.task.type==='jam')return['jam','aim'];if(c.task&&c.task.type==='struggle')return['knife','aim'];if(c.disguised)return['uniform','hid'];if(c.drag)return['drag',''];if(c.run)return['run','lit'];if(inSafe(c))return['shelter','hid'];if(c.crouch&&inBush(c))return['bush','hid'];if(isLit(c))return['lamp','lit'];if(c.crouch)return['crouch',''];return['',''];}
 function setIcon(el,name){if(el.dataset.i!==name){el.dataset.i=name;el.innerHTML=svg(name);}}
 function updateUI(){
  if(!S.squad)return;
@@ -41,6 +42,7 @@ function updateUI(){
  [['aA1',0],['aA2',1]].forEach(([id,i])=>{const a=c.ab[i],b=$(id),[ic,l]=abLabel(c,a);setIcon(b.querySelector('.i'),ic);b.querySelector('.l').textContent=l;b.classList.toggle('on',S.mode===a);b.disabled=abDisabled(c,a);});
  const dg=$('aDrag');setIcon(dg.querySelector('.i'),c.drag?'drop':'drag');dg.querySelector('.l').textContent=c.drag?'Loslaten':'Slepen';dg.classList.toggle('on',S.mode==='drag'||!!c.drag);dg.disabled=!c.alive;
  $('aStop').disabled=!c.alive;
+ const ds=$('aDis');ds.hidden=!c.disguise;if(c.disguise){ds.querySelector('.l').textContent=c.disguised?'Uittrekken':'Uniform';ds.classList.toggle('on',!!c.disguised||(c.task&&c.task.type==='dress'));ds.disabled=!c.alive||(!c.disguised&&!uniformSource(c));}
 }
 function toggleCrouch(){const c=S.selected;if(!c||!c.alive||c.drag)return;c.crouch=!c.crouch;c.run=false;sfx.click();updateUI();}
 function useAbility(i){const c=S.selected;if(!c||!c.alive)return;const a=c.ab[i];if(abDisabled(c,a))return;if(AB[a].instant){setMode(null);if(a==='jam')startJam(c);updateUI();return;}setMode(S.mode===a?null:a);sfx.click();}
@@ -48,6 +50,7 @@ function dragButton(){const c=S.selected;if(!c||!c.alive)return;if(c.drag){dropB
 function stopUnit(){const c=S.selected;if(!c)return;c.path=[];c.task=null;setMode(null);}
 function togglePause(){if(!S.started||S.over)return;S.paused=!S.paused;$('paused').style.display=S.paused?'block':'none';setIcon($('bPause'),S.paused?'play':'pause');}
 $('aCrouch').onclick=toggleCrouch;$('aA1').onclick=()=>useAbility(0);$('aA2').onclick=()=>useAbility(1);$('aDrag').onclick=dragButton;$('aStop').onclick=stopUnit;
+$('aDis').onclick=()=>{const c=S.selected;if(!c||!c.alive)return;if(c.disguised)undress(c);else if(!startDress(c))toast('Ga naast een uitgeschakelde bewaker of een kledingrek staan',true);updateUI();};
 $('hintX').onclick=()=>setMode(null);
 $('bPause').onclick=togglePause;
 $('bEye').onclick=()=>{S.showCones=!S.showCones;$('bEye').classList.toggle('on',S.showCones);toast(S.showCones?'Alle kijkkegels zichtbaar':'Kijkkegels uit: tik op een bewaker om de zijne te zien');};

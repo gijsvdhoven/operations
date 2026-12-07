@@ -7,6 +7,7 @@ import {inExfil,updateObjectives} from './objectives.js';
 import {bestStars,markDone,saveStars} from '../progress.js';
 import {svg} from '../icons.js';
 import {explode} from './effects.js';
+import {renderObjects} from '../render/objects.js';
 import {makeNoise,radioCheck,updateGuard} from './guards.js';
 import {updateCommando} from './squad.js';
 import {updateTraps} from './specialists.js';
@@ -17,6 +18,7 @@ function update(dt){
  for(const c of S.squad)updateCommando(c,dt);
  for(const g of S.guards){updateGuard(g,dt);updateGuardSounds(g,dt);}
  updateRings(dt);
+ if(S.redrawObjects){S.redrawObjects=false;renderObjects();}
  if(S.jamT>0){S.jamT-=dt;if(S.jamT<=0){S.jamT=0;S.jamNote=0;toast('De radio werkt weer',false,'radio');}}
  else S.radioT-=dt;
  updateTraps();

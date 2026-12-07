@@ -14,7 +14,7 @@ const BUILDINGS=[
  {x0:44,y0:9,x1:46,y1:11,roof:'tiles',ridge:'v',antenna:true,door:{x:44,y:10.5,s:'w'}},
 ];
 const LAMPS=[{x:19.4,y:12.4,r:2.2},{x:40.6,y:7.4,r:2.4},{x:42,y:23.4,r:2.2},{x:43.6,y:10.6,r:2}];
-const PROPS={trucks:[{x:38,y:16}],gates:[]};
+const PROPS={racks:[{x:42,y:7}],trucks:[{x:38,y:16}],gates:[]};
 const YARDS=[{ell:[19.6,12.4,3.4,2]},{rect:[36.5,3,45.5,8.6]},{ell:[42.4,22.6,3.6,2.2]},{ell:[42,11,3.4,2.6]}];
 const FIELDS=[
  {rect:[6,17.5,15.5,22.5],crop:'wheat',dir:'h'},

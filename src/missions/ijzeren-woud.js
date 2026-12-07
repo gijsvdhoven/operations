@@ -22,7 +22,7 @@ const LAMPS=[
  {x:41.5,y:27.6,r:2.6,grid:'depot'},{x:48,y:27.6,r:2.6,grid:'depot'},{x:35.6,y:22,r:2.4,grid:'depot'},
  {x:12,y:9.6,r:2.4},{x:14,y:12.6,r:2.2},{x:29.5,y:23.6,r:2.2},{x:61,y:6.6,r:2.2},{x:56.5,y:34.6,r:2},
 ];
-const PROPS={trucks:[{x:46,y:21},{x:25,y:24}],gens:[{x:37,y:28,grid:'depot'}],gates:[]};
+const PROPS={racks:[{x:31,y:23}],trucks:[{x:46,y:21},{x:25,y:24}],gens:[{x:37,y:28,grid:'depot'}],gates:[]};
 const YARDS=[{rect:[34.5,14.5,52.5,29.5]},{rect:[8.5,4.5,20.5,12.5]},{ell:[29.6,23.4,3.6,2]},{rect:[56.5,3.5,64.5,9.5]},{ell:[56.6,34.6,3,1.8]}];
 const PILOOT={id:'wim',name:'Wim',role:'Verzetsman',icon:'stone',ring:[220,200,160],uni:[100,86,66],trim:[64,54,40],head:'bare',gun:'none',ab:['stone','none'],ammo:0,bombs:0,dragSpd:34,hp:2,
  desc:'Opgepakte verzetsman. Gewond, maar kan nog lopen en een steen gooien.'};

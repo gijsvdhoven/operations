@@ -104,7 +104,7 @@ function render(){
   if(o.type==='pickup'){const p=.5+.5*Math.sin(now*3);ctx.fillStyle=`rgba(216,191,98,${.15+.15*p})`;circ(ctx,ox,oy,12+p*4);icon2(ctx,o.icon||'docs',ox,oy,14,'#f3dc8a');}
   else if(o.type==='rescue')drawTrooper(ox,oy,o.face??PI/2,{uni:o.who.uni,trim:o.who.trim,head:o.who.head,gun:'none',kneel:true});}
  // lichamen
- for(const g of S.guards)if(!g.alive&&!g.sunk&&!g.dragged&&!g.tower&&bodyVisible(g))drawCorpse(g,[116,122,110],'guard');
+ for(const g of S.guards)if(!g.alive&&!g.sunk&&!g.dragged&&!g.tower&&bodyVisible(g))drawCorpse(g,g.stripped?[176,168,148]:[116,122,110],g.stripped?'bare':'guard');
  for(const c of S.squad)if(!c.alive)drawCorpse(c,c.uni,c.head);
  // bommen
  for(const b of S.bombs){ctx.fillStyle='#2a2a22';rrect(ctx,b.x-5,b.y-4,10,8,2);ctx.fill();ctx.fillStyle='#5c4a2a';ctx.fillRect(b.x-5,b.y-1,10,2);}
@@ -127,9 +127,10 @@ function render(){
   ctx.strokeStyle=css(c.ring,.75);ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(c.x,c.y+2,12.5,9.5,0,0,TAU);ctx.stroke();
   if(c.drag)drawCorpse(c.drag,[116,122,110],'guard');
   const hid=c.crouch&&inBush(c)||inSafe(c);if(hid)ctx.globalAlpha=.55;
-  const kneel=c.task&&!c.path.length&&['bomb','cut','jam','lights','trap'].includes(c.task.type);
+  const kneel=c.task&&!c.path.length&&['bomb','cut','jam','lights','trap','dress'].includes(c.task.type);
   const sj=c.task&&c.task.type==='struggle'?(Math.random()-.5)*4:0;
-  drawTrooper(c.x+sj,c.y-sj,c.face,{uni:c.hurt>0&&Math.sin(now*40)>0?[200,60,50]:c.uni,trim:c.trim,head:c.head,gun:c.gun,pack:true,packCol:c.packCol||null,antenna:c.antenna,moving:c.moving,walk:c.walk,crouch:c.crouch,kneel});
+  const dz=c.disguised;
+  drawTrooper(c.x+sj,c.y-sj,c.face,{uni:c.hurt>0&&Math.sin(now*40)>0?[200,60,50]:dz?[116,122,110]:c.uni,trim:dz?[62,66,56]:c.trim,head:dz?'guard':c.head,gun:c.gun,pack:true,packCol:dz?[86,90,80]:c.packCol||null,antenna:c.antenna,moving:c.moving,walk:c.walk,crouch:c.crouch,kneel});
   ctx.globalAlpha=1;}
  // stenen, tracers
  for(const s of S.stones){const k=s.t/s.dur,x=s.sx+(s.tx-s.sx)*k,y=s.sy+(s.ty-s.sy)*k-Math.sin(k*PI)*40;
@@ -207,7 +208,7 @@ function render(){
  for(const c of S.squad){if(!c.alive||!c.task)continue;const t=c.task;
   if(t.type==='aim'){const g=t.target,k=1-t.t/t.dur;ctx.strokeStyle='rgba(255,90,70,.9)';ctx.lineWidth=1.3;const r=6+k*14;ctx.beginPath();ctx.arc(g.x,g.y,r,0,TAU);ctx.moveTo(g.x-r-4,g.y);ctx.lineTo(g.x-r+3,g.y);ctx.moveTo(g.x+r+4,g.y);ctx.lineTo(g.x+r-3,g.y);ctx.moveTo(g.x,g.y-r-4);ctx.lineTo(g.x,g.y-r+3);ctx.moveTo(g.x,g.y+r+4);ctx.lineTo(g.x,g.y+r-3);ctx.stroke();}
   else if(t.type==='struggle'){const k=Math.min(1,t.t/t.dur);ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(c.x-14,c.y-23,28,5);ctx.fillStyle=t.front?'#ff6a55':'#d8bf62';ctx.fillRect(c.x-14,c.y-23,28*k,5);}
-  else if(['cut','bomb','jam','lights','trap'].includes(t.type)&&!c.path.length){const k=Math.min(1,(t.prog||0)/({cut:1.8,bomb:1.1,jam:1.5,lights:1.6,trap:1.2}[t.type]));ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(c.x-14,c.y-23,28,5);ctx.fillStyle='#d8bf62';ctx.fillRect(c.x-14,c.y-23,28*k,5);}}
+  else if(['cut','bomb','jam','lights','trap','dress'].includes(t.type)&&!c.path.length){const k=Math.min(1,(t.prog||0)/({cut:1.8,bomb:1.1,jam:1.5,lights:1.6,trap:1.2,dress:2}[t.type]));ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(c.x-14,c.y-23,28,5);ctx.fillStyle='#d8bf62';ctx.fillRect(c.x-14,c.y-23,28*k,5);}}
  // statusiconen
  ctx.textAlign='center';ctx.font='bold 17px system-ui';ctx.lineWidth=3.5;
  for(const g of S.guards){if(!g.alive||!visibleToTeam(g))continue;let s='',col='';

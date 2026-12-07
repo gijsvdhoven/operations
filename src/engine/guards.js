@@ -9,6 +9,7 @@ import {toast} from '../ui.js';
 import {mode} from './sight.js';
 import {jammed,updateOrdered} from './specialists.js';
 import {bark,dogHear,ring} from './sound.js';
+import {CLOSE,passes,unmask} from './disguise.js';
 
 function mkGuard(d,i){
  const p=d.p||d.route[0],x=(p[0]+.5)*T,y=(p[1]+.5)*T;
@@ -31,6 +32,7 @@ function goAlert(g,pos,target){g.state='alert';g.sus=1;g.lastKnown={x:pos.x,y:po
 function spotted(){S.stats.spotted++;if(S.stats.spotted===1)S.timers.push({t:1.6,fn:()=>toast("Je bent ontdekt: geen ster voor 'nooit ontdekt' deze keer",false,'star')});}
 function raiseAlarm(g,pos,target,kind){
  spotted();
+ if(target)unmask(target);
  const body=kind==='body',jam=jammed();
  if(body&&!jam){const first=S.alertT<=0;S.alertT=Math.max(S.alertT,90);S.radioT=Math.min(S.radioT,10);
   if(first)S.timers.push({t:1.2,fn:()=>toast('Verhoogde paraatheid: de bewakers zoeken het gebied af, kijken verder en reageren sneller.',true,'eye')});}
@@ -89,7 +91,11 @@ function updateGuard(g,dt){
  if(g.grappled){if(!g.grappled.alive)g.grappled=null;else{g.face=angTo(g,g.grappled);return;}}
  if(g.tower)updateTowerBeam(g,dt);
  let best=null,bz=0;
- for(const c of S.squad){if(!c.alive)continue;const z=seeCommando(g,c);if(z>bz||(z&&z===bz&&dist(g,c)<dist(g,best))){best=c;bz=z;}}
+ let close=null;
+ for(const c of S.squad){if(!c.alive)continue;let z=seeCommando(g,c);
+  // in uniform: alleen wie heel dichtbij staat wordt van top tot teen bekeken
+  if(z&&passes(g,c)){if(dist(g,c)<CLOSE*T&&g.state!=='alert'&&g.state!=='search')close=c;z=0;}
+  if(z>bz||(z&&z===bz&&dist(g,c)<dist(g,best))){best=c;bz=z;}}
  if(g.state==='alert'||g.state==='search'){
   if(best){g.lastKnown={x:best.x,y:best.y};g.triedPath=false;g.target=best;g.state='alert';g.searchT=searchTime();}
   handleAlert(g,dt,best);return;
@@ -100,6 +106,7 @@ function updateGuard(g,dt){
  if(!best)for(const o of S.guards){if(o.alive||o.dragged||o.discovered||o.floating)continue;if(seeBody(g,o)){body=o;break;}}
  const am=g.alertMul*(S.alertT>0?1.4:1);
  if(best){g.sus+=(bz===2?3:1.15)*am*dt;g.susPos={x:best.x,y:best.y};g.susKind='enemy';g.susRef=best;}
+ else if(close){g.sus+=.3*am*dt;g.susPos={x:close.x,y:close.y};g.susKind='enemy';g.susRef=close;if(g.sus>.25)turnTo(g,angTo(g,close),dt,2);}
  else if(body){g.sus+=.9*am*dt;g.susPos={x:body.x,y:body.y};g.susKind='body';g.susRef=body;}
  else if(heard){g.sus=Math.max(g.sus,.45);g.susPos={x:heard.x,y:heard.y};g.susKind='noise';}
  else g.sus=Math.max(0,g.sus-.22*dt);

@@ -23,7 +23,7 @@ const LAMPS=[
  {x:36,y:27,r:2.8,grid:'zuid'},{x:42,y:31,r:2.8,grid:'zuid'},{x:46.4,y:26.5,r:2.4,grid:'zuid'},{x:26,y:32.6,r:2.4,grid:'zuid'},{x:31,y:27,r:2.6,grid:'zuid'},
  {x:20.6,y:22.6,r:2.6},{x:52,y:22.6,r:2.6},{x:22,y:6.6,r:2.2},{x:57.4,y:12.6,r:2.2},
 ];
-const PROPS={trucks:[{x:44,y:21},{x:30,y:34}],gens:[{x:35,y:10,grid:'noord'},{x:46,y:34,grid:'zuid'}],gates:[{x:20.8,y:22.6},{x:51.4,y:22.6}],
+const PROPS={racks:[{x:24,y:6}],trucks:[{x:44,y:21},{x:30,y:34}],gens:[{x:35,y:10,grid:'noord'},{x:46,y:34,grid:'zuid'}],gates:[{x:20.8,y:22.6},{x:51.4,y:22.6}],
  wagons:[{x:31,y:38,len:3,col:[96,84,64]},{x:35,y:38,len:3,col:[112,70,46]}],moored:[{x:62,y:5,len:2.6,a:.4,col:'#4d3a2a'}]};
 const YARDS=[{rect:[21.5,9.5,51.5,35.5],kind:'concrete'},{ell:[22,6.6,3.4,1.8]},{ell:[55.6,11,3,2.2]}];
 const HANNA={id:'hanna',name:'Hanna',role:'Scheikundige',icon:'docs',ring:[200,230,250],uni:[150,150,140],trim:[90,90,84],head:'bare',gun:'none',ab:['stone','none'],ammo:0,bombs:0,dragSpd:30,hp:2,

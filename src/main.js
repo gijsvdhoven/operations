@@ -6,6 +6,7 @@ import {update} from './engine/update.js';
 import {initObjectives} from './engine/objectives.js';
 import {initLights} from './engine/specialists.js';
 import {grass,makeShelter,reedBelts} from './engine/mapkit.js';
+import {placeRacks} from './engine/disguise.js';
 import {MISSIONS} from './missions/index.js';
 import {cam,clampCam,defaultZoom,resize,updateCam} from './render/camera.js';
 import {renderObjects} from './render/objects.js';
@@ -20,9 +21,9 @@ try{S.diff=localStorage.getItem('operations.mode')||'normal';}catch(e){}
 hydrateIcons();
 
 function init(){
- S.M.buildMap();reedBelts(S.mi*7+3);for(const g of S.M.GRASS||[])grass(...g);S.safe=makeShelter(S.M.COMMANDO_DEFS.map(d=>d.start));if(!S.terrainReady)buildTerrain();renderObjects();
+ S.M.buildMap();reedBelts(S.mi*7+3);for(const g of S.M.GRASS||[])grass(...g);placeRacks();S.safe=makeShelter(S.M.COMMANDO_DEFS.map(d=>d.start));if(!S.terrainReady)buildTerrain();renderObjects();
  S.squad=S.M.COMMANDO_DEFS.map(d=>({...d,x:(d.start[0]+.5)*T,y:(d.start[1]+.5)*T,hp:d.hp||3,crouch:false,path:[],face:-PI/2,alive:true,
-  task:null,drag:null,bombs:d.bombs||0,jams:d.jams||0,orders:d.orders||0,traps:d.traps||0,cool:{},cd:0,hurt:0,moving:false,walk:0,dragAcc:0}));
+  task:null,drag:null,bombs:d.bombs||0,jams:d.jams||0,orders:d.orders||0,traps:d.traps||0,disguised:false,cool:{},cd:0,hurt:0,moving:false,walk:0,dragAcc:0}));
  S.guards=S.GD.map(mkGuard);initLights();
  S.bombs=[];S.stones=[];S.rings=[];S.lastTap=null;S.tracers=[];S.particles=[];S.decals=[];S.timers=[];S.flashes=[];
  S.selected=S.squad[0];S.mode=null;S.paused=false;S.over=false;S.endTimer=-1;

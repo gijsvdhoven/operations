@@ -18,7 +18,7 @@ const BUILDINGS=[
  {x0:50,y0:36,x1:53,y1:38,roof:'wood',ridge:'v',door:{x:50,y:37,s:'w'}},
 ];
 const LAMPS=[{x:30,y:21,r:2.6},{x:30,y:23.4,r:2.6},{x:42.6,y:21,r:2.6},{x:42.6,y:23.4,r:2.6},{x:24.5,y:20.6,r:2.2},{x:46,y:21.6,r:2.4},{x:54,y:23.4,r:2.2},{x:59,y:11.6,r:2},{x:9.5,y:15.6,r:2}];
-const PROPS={trucks:[{x:18,y:23},{x:49,y:23}],gates:[{x:28.6,y:22.2},{x:44.4,y:22.2}]};
+const PROPS={racks:[{x:26,y:20}],trucks:[{x:18,y:23},{x:49,y:23}],gates:[{x:28.6,y:22.2},{x:44.4,y:22.2}]};
 const YARDS=[{ell:[25,21.6,5,2.2]},{ell:[47,22.4,5,2]},{rect:[50.5,22.5,58.5,29.5]},{rect:[55.5,6.5,63.5,13.5]},{ell:[9.6,16,3,1.6]}];
 const FIELDS=[{rect:[4,18,14,24],crop:'wheat',dir:'h'},{rect:[14,34,26,41],crop:'plough',dir:'v'},{rect:[46,30,56,34.5],crop:'green',dir:'h'},{rect:[16,4,26,10],crop:'green',dir:'v'}];
 

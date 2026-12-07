@@ -25,7 +25,7 @@ const LAMPS=[
  {x:46,y:22,r:2.8,grid:'olie'},{x:52,y:22,r:2.8,grid:'olie'},{x:46,y:29.2,r:2.8,grid:'olie'},{x:52,y:29.2,r:2.8,grid:'olie'},{x:57.6,y:25.6,r:2.4,grid:'olie'},
  {x:25.5,y:12.6,r:2.4},{x:43,y:10.6,r:2.4},{x:9.5,y:29.6,r:2.2},{x:19.5,y:29.6,r:2.2},{x:27,y:21.6,r:2},{x:30.6,y:20,r:2.2},{x:36.6,y:20,r:2.2},
 ];
-const PROPS={
+const PROPS={racks:[{x:43,y:18}],
  cranes:[{x:8,y:34,a:PI/2,len:2.8},{x:22,y:34,a:PI/2+.2,len:2.6},{x:39,y:34,a:PI/2-.15,len:2.6}],
  moored:[{x:14.5,y:37.2,len:3.4,a:.04,col:'#3e4b52'},{x:29,y:37.4,len:3,a:-.06,col:'#4d3a2a'},{x:47,y:37.4,len:4,a:.03,col:'#3a4248'},{x:33.6,y:24,len:3,a:PI/2,col:'#5b4632'}],
  trucks:[{x:30,y:14},{x:37,y:22}],gens:[{x:45,y:26,grid:'olie'}],gates:[{x:43.6,y:19.6}],

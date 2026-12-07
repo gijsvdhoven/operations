@@ -102,4 +102,14 @@ function paintShelter(g,b){
  for(const[px,py]of[[x+4,y+4],[x+w-4,y+4],[x+4,y+h-4],[x+w-4,y+h-4]]){g.fillStyle='rgba(0,0,0,.4)';circ(g,px+2,py+2,3);g.fillStyle='#5a4128';circ(g,px,py,2.6);}
 }
 
-export {paintShelter,paintPier,paintPlane,paintLoco,paintWagon,paintGen,paintSteelBridge};
+// Kledingrek met uniformen (het aantal dat er nog hangt).
+function paintRack(g,r){
+ const x=r.x*T+3,y=r.y*T+8,w=T-6;
+ g.strokeStyle='#4a3524';g.lineWidth=2.2;g.beginPath();g.moveTo(x,y+14);g.lineTo(x,y);g.lineTo(x+w,y);g.lineTo(x+w,y+14);g.stroke();
+ for(let i=0;i<r.n;i++){const cx=x+7+i*12;g.fillStyle='rgba(0,0,0,.3)';g.fillRect(cx-3,y+3,9,13);
+  const gr=g.createLinearGradient(0,y,0,y+14);gr.addColorStop(0,'#7c8274');gr.addColorStop(1,'#4c5246');g.fillStyle=gr;
+  g.beginPath();g.moveTo(cx-5,y+1);g.lineTo(cx+5,y+1);g.lineTo(cx+6,y+5);g.lineTo(cx+3.6,y+5);g.lineTo(cx+3.6,y+14);g.lineTo(cx-3.6,y+14);g.lineTo(cx-3.6,y+5);g.lineTo(cx-6,y+5);g.closePath();g.fill();
+  g.fillStyle='#3a3e34';g.fillRect(cx-.4,y+2,.8,12);g.fillStyle='#c8b060';circ(g,cx+2,y+6,.8);}
+}
+
+export {paintRack,paintShelter,paintPier,paintPlane,paintLoco,paintWagon,paintGen,paintSteelBridge};

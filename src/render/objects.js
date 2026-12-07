@@ -2,7 +2,7 @@
 import {S} from '../state.js';
 import {H,PI,SS,T,TAU,W,tc,circ,clamp,css,ell,hash,inb,mixC,rrect,shC} from '../core.js';
 import {miniStat,objC,shadC,terrainC} from './terrain.js';
-import {paintShelter,paintGen,paintLoco,paintPier,paintPlane,paintSteelBridge,paintWagon} from './objects2.js';
+import {paintRack,paintShelter,paintGen,paintLoco,paintPier,paintPlane,paintSteelBridge,paintWagon} from './objects2.js';
 
 function collectObjs(){
  const L=[],isWt=(x,y)=>inb(x,y)&&S.map[y][x]==='~';
@@ -37,6 +37,7 @@ function collectObjs(){
  if(S.LAY.dock&&S.LAY.dock.length)L.push({k:'dock',x:0,y:-50,z:0});
  if(S.LAY.flare)L.push({k:'flare',x:S.LAY.flare[0]*T,y:S.LAY.flare[1]*T,z:2});
  for(const b of S.LAY.bridges){const xl=b.xl*T-12,xr=b.xr*T+12;L.push({k:'bridge',x:b.vert?b.yc*T:(xl+xr)/2,y:b.vert?(xl+xr)/2:b.yc*T,yc:b.yc*T,xl,xr,vert:!!b.vert,steel:b.style==='steel',broken:b.broken,z:1});}
+ for(const r of S.racks||[])L.push({k:'rack',r,x:(r.x+.5)*T,y:(r.y+.5)*T,z:3});
  if(S.safe)L.push({k:'shelter',b:S.safe,x:0,y:-60,z:0});
  for(const l of S.M.LAMPS)L.push({k:'lamp',x:l.x*T,y:l.y*T,z:2});
  L.sort((a,b)=>a.z-b.z||a.y-b.y);
@@ -64,6 +65,7 @@ function shadowOf(s,o){
   case'gate':s.fillRect(x-3+3,y-1.3*T+3,7,7);s.fillRect(x-3+3,y+1.3*T-4+3,7,7);break;
   case'boat':ell(s,x+4,y+5,22,40);break;
   case'boulder':ell(s,x+6,y+7,14,11);break;
+  case'rack':s.fillRect(o.r.x*T+6,o.r.y*T+12,T-6,8);break;
   case'shelter':{const b=o.b;s.fillRect(b.x0*T+8,b.y0*T+10,(b.x1-b.x0+1)*T,(b.y1-b.y0+1)*T);break;}
   case'lamp':s.save();s.strokeStyle='#000';s.lineWidth=2;s.beginPath();s.moveTo(x,y);s.lineTo(x+16,y+18);s.stroke();s.restore();break;
   case'rock':ell(s,x+2,y+2,4,3);break;
@@ -138,6 +140,7 @@ function paintObj(g,o){
    g.strokeStyle='#3e2e1e';g.lineWidth=2.5;g.strokeRect(x-s+2,y-s+2,2*s-4,2*s-4);g.strokeStyle='rgba(255,230,190,.18)';g.lineWidth=1;g.strokeRect(x-s+4,y-s+4,2*s-8,2*s-8);break;}
   case'wagon':paintWagon(g,o.wg);break;
   case'shelter':paintShelter(g,o.b);break;
+  case'rack':paintRack(g,o.r);break;
   case'gen':paintGen(g,o.gn);break;
   case'bridge':if(o.vert){g.save();g.transform(0,1,1,0,0,0);paintObj(g,{...o,vert:false});g.restore();break;}
    if(o.steel){paintSteelBridge(g,o);break;}{const yc=o.yc,hd=27,xl=o.xl,xr=o.xr;
