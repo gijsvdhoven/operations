@@ -3,7 +3,7 @@ import {S} from '../state.js';
 import {drawIcon} from '../icons.js';
 import {H,NEAR,tc,NEAR_ALERT,PI,T,TAU,W,angTo,circ,clamp,css,ctx,darkC,dist,ell,hash,inBush,mctx,mini,rrect,seeThrough,shC} from '../core.js';
 import {los} from '../engine/path.js';
-import {effFar} from '../engine/vision.js';
+import {effFar,inSafe} from '../engine/vision.js';
 import {bodyVisible,mode,visibleToTeam} from '../engine/sight.js';
 const fogC=document.createElement('canvas');fogC.width=W;fogC.height=H;const fogX=fogC.getContext('2d');let fogI=fogX.createImageData(W,H);
 import {AB,hitChance} from '../engine/squad.js';
@@ -107,7 +107,7 @@ function render(){
  for(const c of S.squad){if(!c.alive)continue;
   ctx.strokeStyle=css(c.ring,.75);ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(c.x,c.y+2,12.5,9.5,0,0,TAU);ctx.stroke();
   if(c.drag)drawCorpse(c.drag,[116,122,110],'guard');
-  const hid=c.crouch&&inBush(c);if(hid)ctx.globalAlpha=.55;
+  const hid=c.crouch&&inBush(c)||inSafe(c);if(hid)ctx.globalAlpha=.55;
   const kneel=c.task&&!c.path.length&&['bomb','cut','jam','lights','trap'].includes(c.task.type);
   drawTrooper(c.x,c.y,c.face,{uni:c.hurt>0&&Math.sin(now*40)>0?[200,60,50]:c.uni,trim:c.trim,head:c.head,gun:c.gun,pack:true,packCol:c.packCol||null,antenna:c.antenna,moving:c.moving,walk:c.walk,crouch:c.crouch,kneel});
   ctx.globalAlpha=1;}

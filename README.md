@@ -15,8 +15,8 @@ Kies een missie in het menu. Gehaalde missies krijgen een vinkje (opgeslagen in 
 | 3 | **Operatie Witte Molen** | Ochtendmist | Steel het codeboek uit de boerderij, blaas de radiomast op en verdwijn in het bos. Een uitkijkpost in de molen kijkt met een verrekijker heel ver over de akkers. |
 | 4 | **Operatie Spoorbrug** | Schemering | Blaas beide landhoofden van een stalen spoorbrug op, één aan elke oever. Introduceert **Noor**, de verkenner. |
 | 5 | **Operatie Stoorzender** | Nacht | Steel een codemachine uit een kasteel en blaas de zendmast in de tuin op. De radio controleert hier elke 30 seconden. Introduceert **Mira** als radiotelegrafiste. |
-| 6 | **Operatie Lichtval** | Nacht | Vernietig twee jagers op een fel verlicht vliegveld met twee zoeklichttorens. Introduceert **Daan**, de monteur. |
-| 7 | **Operatie Laatste Trein** | Mistige nacht | Bevrijd een piloot uit een goederenwagon en blaas de locomotief op, met Noor, Mira, Daan en Jens. |
+| 6 | **Operatie Lichtval** | Nacht | Vernietig twee jagers op een fel verlicht vliegveld met twee zoeklichttorens. Introduceert **Daan**, de monteur. Bram gaat mee. |
+| 7 | **Operatie Laatste Trein** | Mistige nacht | Bevrijd een piloot uit een goederenwagon en blaas de locomotief op, met Noor, Mira, Daan, Jens en Bram. |
 
 ### Zware missies
 
@@ -64,6 +64,8 @@ Elke missie kiest zijn eigen team. In de briefing staat wie er meegaat en wat ze
 - **Geluid:** rechtop lopen op grind, weg of hout hoor je verder dan op gras.
 - **Lichamen:** sleep ze weg en verstop ze in een bosje, in het donker of in de rivier.
 - **Radio:** standaard elke 45 seconden roept het hoofdkwartier de posten op. Wie niet antwoordt, krijgt bezoek.
+- **Schuilplaats:** het startpunt ligt onder een camouflagenet. Daaronder ziet en hoort niemand je, en ook lichamen blijven er onzichtbaar. Geen enkele patrouille loopt erdoorheen.
+- **Pistool:** in elke missie gaat iemand mee met een pistool (Bram).
 - **Missie mislukt** zodra één teamlid sneuvelt.
 
 ## Starten

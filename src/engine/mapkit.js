@@ -89,6 +89,15 @@ function fenceRect(x0,y0,x1,y1){
  for(let y=y0;y<=y1;y++){fz(x0,y);fz(x1,y);}
 }
 
+// ---- schuilplaats ----
+// Een camouflagenet rond de startposities: wie eronder staat, is onzichtbaar en onhoorbaar.
+function makeShelter(starts){
+ const xs=starts.map(s=>s[0]),ys=starts.map(s=>s[1]);
+ const b={x0:Math.max(0,Math.min(...xs)-1),y0:Math.max(0,Math.min(...ys)-1),x1:Math.min(W-1,Math.max(...xs)+1),y1:Math.min(H-1,Math.max(...ys)+1)};
+ for(let y=b.y0;y<=b.y1;y++)for(let x=b.x0;x<=b.x1;x++)if('TbRhcoK'.includes(S.map[y][x]))S.map[y][x]='.';
+ return b;
+}
+
 // ---- bewakers ----
 // Maakt posten en patrouilleroutes vrij van bomen, bosjes en rotsen.
 function clearGuardPaths(GD,starts){
@@ -102,4 +111,4 @@ function clearGuardPaths(GD,starts){
 function newMap(){S.map=Array.from({length:H},()=>Array(W).fill('.'));S.under=Array.from({length:H},()=>Array(W).fill('g'));}
 function underRect(x0,y0,x1,y1){for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(inb(x,y))S.under[y][x]='d';}
 
-export {rect,setT,catmull,distPL,pondR,inWater,waterPoly,paintWater,bridgeSpan,placeBridge,placeVBridge,vegetate,blob,boulders,hedge,layRoads,fenceRect,clearGuardPaths,newMap,underRect};
+export {makeShelter,rect,setT,catmull,distPL,pondR,inWater,waterPoly,paintWater,bridgeSpan,placeBridge,placeVBridge,vegetate,blob,boulders,hedge,layRoads,fenceRect,clearGuardPaths,newMap,underRect};

@@ -23,18 +23,20 @@ function visZone(g,x,y,low,hidden,lit){
  return los(g.x,g.y,x,y)?zone:0;
 }
 function inSpot(g,c){return g.tower&&g.alive&&!g.lightOff&&dist(c,g.spot)<1.35*T&&!(c.crouch&&inBush(c))&&los(g.x,g.y,c.x,c.y);}
-function seeCommando(g,c){let z=visZone(g,c.x,c.y,c.crouch&&!c.drag,inBush(c),isLit(c));if(!z&&inSpot(g,c))z=2;return z;}
+// In de schuilplaats bij het startpunt ziet en hoort niemand je (ook lichamen niet).
+const inSafe=p=>!!S.safe&&p.x>=S.safe.x0*T&&p.x<(S.safe.x1+1)*T&&p.y>=S.safe.y0*T&&p.y<(S.safe.y1+1)*T;
+function seeCommando(g,c){if(inSafe(c))return 0;let z=visZone(g,c.x,c.y,c.crouch&&!c.drag,inBush(c),isLit(c));if(!z&&inSpot(g,c))z=2;return z;}
 function seeBody(g,o){
- if(o.tower||o.floating||o.dragged)return false;
+ if(o.tower||o.floating||o.dragged||inSafe(o))return false;
  if(inBush(o)&&dist(g,o)>T*1.4)return false;
  if(visZone(g,o.x,o.y,true,false,isLit(o))>0)return true;
  return g.tower&&g.alive&&!g.lightOff&&dist(o,g.spot)<1.35*T&&!inBush(o)&&los(g.x,g.y,o.x,o.y);
 }
 function footR(c){
- if(!c.moving)return 0;
+ if(!c.moving||inSafe(c))return 0;
  const t=tAt(c),[x,y]=tileOf(c),hard='=,BE'.includes(t)||(inb(x,y)&&S.under[y][x]==='d');
  if(c.crouch)return hard?.9:0;
  return(hard?2.5:1.7)*(c.drag?1.2:1);
 }
 
-export {effFar,isLit,visZone,inSpot,seeCommando,seeBody,footR};
+export {inSafe,effFar,isLit,visZone,inSpot,seeCommando,seeBody,footR};

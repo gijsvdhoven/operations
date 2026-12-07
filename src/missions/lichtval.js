@@ -4,7 +4,7 @@ import {PI,T} from '../core.js';
 import {team} from './team.js';
 import {blob,boulders,clearGuardPaths,fenceRect,hedge,layRoads,newMap,paintWater,rect,setT,underRect,vegetate} from '../engine/mapkit.js';
 
-const STARTS=[[5,29],[4,30],[6,30]];
+const STARTS=[[5,29],[4,30],[6,30],[5,31]];
 const WATER=[{kind:'pond',x:44.5,y:29,r:1.4,s:.3}];
 const BUILDINGS=[
  {x0:26,y0:3,x1:31,y1:6,roof:'arch',ridge:'h'},
@@ -79,8 +79,8 @@ export const MISSION={
  id:'lichtval',name:'Operatie Lichtval',time:'Nacht',
  sub:'Vernietig twee jagers op een fel verlicht vliegveld. Nieuw: Daan, de monteur.',
  BRIEF:`<p>Op dit vliegveld staan twee jagers klaar voor een aanval bij zonsopgang. Het platform baadt in het licht van schijnwerpers, en op twee wachttorens draaien zoeklichten. Zonder het licht uit te schakelen kom je er niet ongezien bij.</p>
-<p>Daarom gaat <b>Daan</b> mee, onze monteur. Hij kan lampen en zoeklichten saboteren, en het aggregaat naast de verkeerstoren voedt alle schijnwerpers op het platform tegelijk. Wees wel snel: als het licht uitvalt, komt er iemand kijken. Daan heeft ook drie struikeldraden. Jens heeft drie bommen. Ontsnap daarna via het bos in het noordwesten.</p>`,
- COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['daan','lotte','jens']),START_CAM:[10,26],
+<p>Daarom gaat <b>Daan</b> mee, onze monteur. Hij kan lampen en zoeklichten saboteren, en het aggregaat naast de verkeerstoren voedt alle schijnwerpers op het platform tegelijk. Wees wel snel: als het licht uitvalt, komt er iemand kijken. Daan heeft ook drie struikeldraden, Jens heeft drie bommen en Bram gaat mee met mes en pistool. Ontsnap daarna via het bos in het noordwesten.</p>`,
+ COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['daan','lotte','jens','bram']),START_CAM:[10,26],
  POSTNAMES:['hoofdpoort','toren zuid','toren oost','platform','tussen de jagers','verkeerstoren','startbaan','loodsen','barak','aggregaat','hangar oost','westveld','hangars','noordhek'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,FIELDS,
  AMBIENT:{dark:'rgba(6,10,30,.66)',mini:'rgba(10,14,36,.32)',fog:0},

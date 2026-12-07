@@ -88,4 +88,18 @@ function paintSteelBridge(g,o){
   g.strokeStyle='#3a3b38';g.lineWidth=3;g.beginPath();g.moveTo(mx-14,yc-hd);g.lineTo(mx-6,yc-hd+8);g.moveTo(mx+14,yc+hd);g.lineTo(mx+5,yc+hd-6);g.stroke();}
 }
 
-export {paintPier,paintPlane,paintLoco,paintWagon,paintGen,paintSteelBridge};
+// Schuilplaats: een camouflagenet op palen met loofvlekken, net doorzichtig genoeg om eronder te kijken.
+function paintShelter(g,b){
+ const x=b.x0*T+3,y=b.y0*T+3,w=(b.x1-b.x0+1)*T-6,h=(b.y1-b.y0+1)*T-6;
+ g.save();rrect(g,x,y,w,h,10);g.clip();
+ g.fillStyle='rgba(58,70,40,.55)';g.fillRect(x,y,w,h);
+ for(let i=0;i<Math.round(w*h/90);i++){const px=x+hash(b.x0*7+i,b.y0,1)*w,py=y+hash(b.y0*5+i,b.x0,2)*h,r=4+hash(i,b.x1,3)*7;
+  g.fillStyle=['rgba(40,52,26,.7)','rgba(86,98,52,.65)','rgba(110,96,62,.55)','rgba(30,40,22,.6)'][i%4];ell(g,px,py,r,r*.7,hash(i,2,9)*3);}
+ g.strokeStyle='rgba(20,24,14,.35)';g.lineWidth=.7;g.beginPath();
+ for(let k=-h;k<w;k+=7){g.moveTo(x+k,y);g.lineTo(x+k+h,y+h);g.moveTo(x+k+h,y);g.lineTo(x+k,y+h);}g.stroke();
+ g.restore();
+ g.strokeStyle='rgba(150,190,110,.55)';g.lineWidth=1.6;g.setLineDash([5,5]);rrect(g,x,y,w,h,10);g.stroke();g.setLineDash([]);
+ for(const[px,py]of[[x+4,y+4],[x+w-4,y+4],[x+4,y+h-4],[x+w-4,y+h-4]]){g.fillStyle='rgba(0,0,0,.4)';circ(g,px+2,py+2,3);g.fillStyle='#5a4128';circ(g,px,py,2.6);}
+}
+
+export {paintShelter,paintPier,paintPlane,paintLoco,paintWagon,paintGen,paintSteelBridge};

@@ -4,7 +4,7 @@ import {PI,T} from '../core.js';
 import {team} from './team.js';
 import {blob,boulders,clearGuardPaths,fenceRect,hedge,layRoads,newMap,paintWater,placeBridge,rect,setT,underRect,vegetate} from '../engine/mapkit.js';
 
-const STARTS=[[3,28],[2,29],[4,29],[3,30]];
+const STARTS=[[3,28],[2,29],[4,29],[3,30],[4,27]];
 const WATER=[{kind:'river',cx:y=>45.6+.5*Math.sin(y*.3),hw:()=>.9}];
 const BUILDINGS=[
  {x0:18,y0:6,x1:25,y1:8,roof:'tiles',ridge:'h',chimney:true,door:{x:21.5,y:9,s:'s'}},
@@ -76,10 +76,10 @@ function buildMap(){
 
 export const MISSION={
  id:'laatste-trein',name:'Operatie Laatste Trein',time:'Mistige nacht',
- sub:'Bevrijd de piloot uit de goederentrein en blaas de locomotief op. Het hele specialistenteam gaat mee.',
+ sub:'Bevrijd de piloot uit de goederentrein en blaas de locomotief op. Vijf man.',
  BRIEF:`<p>Vannacht is een van onze piloten neergeschoten. Ze hebben hem opgesloten in een goederenwagon (die met de gele streep) en bij het eerste licht vertrekt de trein. Haal hem eruit, blaas de locomotief op en verdwijn met z'n allen in het bos ten noorden van het station.</p>
-<p>Het is nacht en er hangt dichte mist over het emplacement, dus de bewakers zien minder ver, en jij ook. Noor kijkt vooruit, Mira houdt de radio stil, Daan legt het perronlicht plat via het aggregaat achter het station, en Jens heeft twee bommen. De piloot is gewond en loopt langzaam.</p>`,
- COMMANDO_DEFS:team(STARTS,{},['noor','mira','daan','jens']),START_CAM:[8,24],
+<p>Het is nacht en er hangt dichte mist over het emplacement, dus de bewakers zien minder ver, en jij ook. Noor kijkt vooruit, Mira houdt de radio stil, Daan legt het perronlicht plat via het aggregaat achter het station, Jens heeft twee bommen en Bram doet het stille werk met mes en pistool. De piloot is gewond en loopt langzaam.</p>`,
+ COMMANDO_DEFS:team(STARTS,{},['noor','mira','daan','jens','bram']),START_CAM:[8,24],
  POSTNAMES:['wagon','middenspoor','zuidspoor','locomotief','seinpost','perron noord','stationsdeur','perron zuid','loods','loodserf','goederenkantoor','aggregaat','spoorberm','noordoost'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,GUARD_FAR:6,
  AMBIENT:{dark:'rgba(18,26,46,.5)',mini:'rgba(30,38,60,.22)',fog:.13,crickets:false},

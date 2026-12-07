@@ -5,6 +5,7 @@ import {mkGuard} from './engine/guards.js';
 import {update} from './engine/update.js';
 import {initObjectives} from './engine/objectives.js';
 import {initLights} from './engine/specialists.js';
+import {makeShelter} from './engine/mapkit.js';
 import {MISSIONS} from './missions/index.js';
 import {cam,clampCam,defaultZoom,resize,updateCam} from './render/camera.js';
 import {renderObjects} from './render/objects.js';
@@ -19,7 +20,7 @@ try{S.diff=localStorage.getItem('operations.mode')||'normal';}catch(e){}
 hydrateIcons();
 
 function init(){
- S.M.buildMap();if(!S.terrainReady)buildTerrain();renderObjects();
+ S.M.buildMap();S.safe=makeShelter(S.M.COMMANDO_DEFS.map(d=>d.start));if(!S.terrainReady)buildTerrain();renderObjects();
  S.squad=S.M.COMMANDO_DEFS.map(d=>({...d,x:(d.start[0]+.5)*T,y:(d.start[1]+.5)*T,hp:d.hp||3,crouch:false,path:[],face:-PI/2,alive:true,
   task:null,drag:null,bombs:d.bombs||0,jams:d.jams||0,orders:d.orders||0,traps:d.traps||0,cool:{},cd:0,hurt:0,moving:false,walk:0,dragAcc:0}));
  S.guards=S.GD.map(mkGuard);initLights();

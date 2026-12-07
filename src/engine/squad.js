@@ -5,7 +5,7 @@ import {FOV,PI,T,angDiff,angTo,clamp,dist,inBush,inb,tAt,tileOf} from '../core.j
 import {spark} from './effects.js';
 import {alarm,goAlert,killGuard,makeNoise} from './guards.js';
 import {los,moveAlong,pathWorld} from './path.js';
-import {isLit} from './vision.js';
+import {inSafe,isLit} from './vision.js';
 import {updateSpecialTask} from './specialists.js';
 import {renderObjects} from '../render/objects.js';
 import {toast,updateUI} from '../ui.js';
@@ -111,6 +111,7 @@ function dropBody(c,silent){
  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=tx+dx,y=ty+dy;if(inb(x,y)&&S.map[y][x]==='~'){const d=Math.hypot((x+.5)*T-b.x,(y+.5)*T-b.y);if(d<bd){bd=d;water={x:(x+.5)*T,y:(y+.5)*T};}}}
  if(!silent){
   if(water){b.floating=true;b.ft=0;b.fx=water.x;b.fy=water.y;sfx.splash();toast('Het lichaam glijdt de rivier in en drijft weg');}
+  else if(inSafe(b))toast('Lichaam verstopt in de schuilplaats');
   else if(inBush(b))toast('Lichaam verstopt in de bosjes');
   else if(isLit(b))toast('Lichaam ligt in het licht. Dat wordt snel gevonden!',true);
   else toast('Lichaam ligt in het donker: alleen van dichtbij te zien');
