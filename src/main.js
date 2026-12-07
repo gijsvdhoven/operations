@@ -4,7 +4,7 @@ import {$,PI,T} from './core.js';
 import {mkGuard} from './engine/guards.js';
 import {update} from './engine/update.js';
 import {MISSION} from './missions/zwarte-rivier.js';
-import {cam,clampCam,defaultZoom,resize} from './render/camera.js';
+import {cam,clampCam,defaultZoom,resize,updateCam} from './render/camera.js';
 import {renderObjects} from './render/objects.js';
 import {render} from './render/scene.js';
 import {buildTerrain} from './render/terrain.js';
@@ -31,6 +31,7 @@ function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;
  if(S.ready){
   if(S.started&&!S.paused&&!S.over)update(dt);
+  updateCam(dt);
   $('alarm').classList.toggle('show',S.alarmT>0&&!S.over);$('vig').classList.toggle('alarm',S.alarmT>0&&!S.over);
   S.uiT-=dt;if(S.uiT<=0){S.uiT=.25;updateUI();}
   render();

@@ -6,7 +6,7 @@ import {AB,dropBody} from './engine/squad.js';
 import {isLit} from './engine/vision.js';
 import {init} from './main.js';
 import {svg} from './icons.js';
-import {cam,centerOn,clampCam} from './render/camera.js';
+import {cam,clampCam,panTo} from './render/camera.js';
 
 const toastBox=$('toasts');
 function toast(msg,bad,icon){const d=document.createElement('div');d.className='toast'+(bad?' bad':'');if(icon){d.innerHTML=svg(icon)+'<span></span>';d.lastChild.textContent=msg;}else d.textContent=msg;toastBox.appendChild(d);
@@ -15,7 +15,7 @@ function toast(msg,bad,icon){const d=document.createElement('div');d.className='
 function buildSquadUI(){const box=$('squad');box.innerHTML='';
  S.squad.forEach(c=>{const b=document.createElement('button');b.className='card';
   b.innerHTML=`<span class="ic" style="background:${css(shC(c.uni,-14))};border-color:${css(c.ring)}">${c.name[0]}</span><span class="tx"><span class="nm">${c.name}</span><span class="rl">${svg(c.icon)} ${c.short||c.role}</span><span class="hp"></span></span><span class="st"></span>`;
-  b.onclick=()=>{if(!c.alive)return;if(S.selected===c)centerOn(c);else select(c);sfx.click();};box.appendChild(b);c.el=b;});}
+  b.onclick=()=>{if(!c.alive)return;select(c);panTo(c);sfx.click();};box.appendChild(b);c.el=b;});}
 function select(c){if(S.selected!==c)setMode(null,true);S.selected=c;updateUI();}
 function setMode(m,silent){S.mode=m;const h=$('hint');if(m){$('hintTx').textContent=AB[m].hint;h.classList.add('show');}else h.classList.remove('show');if(!silent)updateUI();}
 function abLabel(c,a){
@@ -54,7 +54,7 @@ $('bStart').onclick=()=>{if(!S.ready)return;initAudio();$('ovIntro').classList.r
 $('bAgain').onclick=()=>{$('ovEnd').classList.remove('show');init();};
 addEventListener('keydown',e=>{
  if(!S.started||S.over)return;const k=e.key.toLowerCase();
- if(k>='1'&&k<='3'){const c=S.squad[+k-1];if(c.alive)select(c);}
+ if(k>='1'&&k<='9'){const c=S.squad[+k-1];if(c&&c.alive){select(c);panTo(c);}}
  else if(k==='c')toggleCrouch();else if(k==='q')useAbility(0);else if(k==='w')useAbility(1);else if(k==='e')dragButton();else if(k==='s')stopUnit();
  else if(k===' '){e.preventDefault();togglePause();}else if(k==='escape')setMode(null);
  else if(k.startsWith('arrow')){const s=120/cam.z;if(k==='arrowleft')cam.x-=s;if(k==='arrowright')cam.x+=s;if(k==='arrowup')cam.y-=s;if(k==='arrowdown')cam.y+=s;clampCam();}

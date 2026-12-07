@@ -4,13 +4,13 @@ import {sfx} from './audio.js';
 import {H,T,W,angTo,clamp,cv,dist,mini,walkable} from './core.js';
 import {los,pathWorld} from './engine/path.js';
 import {AB} from './engine/squad.js';
-import {cam,clampCam,minZoom,resize,s2w} from './render/camera.js';
+import {cam,clampCam,minZoom,resize,s2w,stopPan} from './render/camera.js';
 import {select,setMode,toast,updateUI} from './ui.js';
 
 addEventListener('resize',resize);
 
 const ptrs=new Map();let drag=null,pinch=null;
-cv.addEventListener('pointerdown',e=>{
+cv.addEventListener('pointerdown',e=>{stopPan();
  cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(e.button===2){setMode(null);return;}
  if(ptrs.size===1)drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,moved:false};
@@ -31,9 +31,9 @@ const endPtr=e=>{
 };
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-cv.addEventListener('wheel',e=>{e.preventDefault();const w=s2w(e.clientX,e.clientY);cam.z=clamp(cam.z*Math.exp(-e.deltaY*.0015),minZoom(),2.6);
+cv.addEventListener('wheel',e=>{e.preventDefault();stopPan();const w=s2w(e.clientX,e.clientY);cam.z=clamp(cam.z*Math.exp(-e.deltaY*.0015),minZoom(),2.6);
  cam.x=w.x-(e.clientX-S.VW/2)/cam.z;cam.y=w.y-(e.clientY-S.VH/2)/cam.z;clampCam();},{passive:false});
-mini.addEventListener('pointerdown',e=>{const r=mini.getBoundingClientRect();cam.x=(e.clientX-r.left)/r.width*W*T;cam.y=(e.clientY-r.top)/r.height*H*T;clampCam();});
+mini.addEventListener('pointerdown',e=>{stopPan();const r=mini.getBoundingClientRect();cam.x=(e.clientX-r.left)/r.width*W*T;cam.y=(e.clientY-r.top)/r.height*H*T;clampCam();});
 
 function nearestOf(list,p,r){let best=null,bd=r;for(const o of list){const d=dist(o,p);if(d<bd){bd=d;best=o;}}return best;}
 const draggable=()=>S.guards.filter(g=>!g.alive&&!g.dragged&&!g.floating&&!g.sunk);
