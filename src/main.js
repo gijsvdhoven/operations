@@ -27,7 +27,7 @@ function init(){
  S.stats={kills:0,alarms:0,time:0};S.alarmT=0;S.alertT=0;S.shake=0;S.radioT=45;
  cam.z=defaultZoom();cam.x=S.M.START_CAM[0]*T;cam.y=S.M.START_CAM[1]*T;clampCam();
  initObjectives();resetSight();
- $('bEye').style.display=mode().cones?'':'none';$('bEye').classList.toggle('on',S.showCones);
+ $('bEye').style.display='none';
  buildSquadUI();setMode(null);updateUI();
  $('paused').style.display='none';setIcon($('bPause'),'pause');
 }

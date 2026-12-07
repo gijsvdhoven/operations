@@ -71,7 +71,7 @@ function render(){
   else if(d.k==='drag'){ctx.save();ctx.translate(d.x,d.y);ctx.rotate(d.a);ctx.fillStyle='rgba(40,30,18,.22)';ctx.fillRect(-5,-3.5,10,1.6);ctx.fillRect(-5,2,10,1.6);ctx.restore();}}
  ctx.drawImage(objC,0,0,W*T,H*T);
  // mist van onwetendheid: nooit gezien = donker, eerder gezien = gedimd, nu in zicht = helder
- if(mode().fog&&S.seen){const d=fogI.data;for(let i=0;i<W*H;i++){d[i*4]=4;d[i*4+1]=6;d[i*4+2]=12;d[i*4+3]=S.vis[i]?0:S.seen[i]?105:205;}
+ if(mode().fog&&S.seen){const d=fogI.data;for(let i=0;i<W*H;i++){d[i*4]=4;d[i*4+1]=6;d[i*4+2]=12;d[i*4+3]=S.vis[i]?0:S.seen[i]?(mode().live?105:0):205;}
   fogX.putImageData(fogI,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(fogC,0,0,W*T,H*T);}
  // ophaalpunt: altijd zichtbaar, fel zodra alle doelen klaar zijn
  if(!S.objectiveDone){ctx.strokeStyle='rgba(216,191,98,.5)';ctx.lineWidth=2;ctx.setLineDash([6,8]);{const xs=S.LAY.exfil.map(d=>d[0]),ys=S.LAY.exfil.map(d=>d[1]),a=Math.min(...xs),b=Math.min(...ys);ctx.strokeRect(a*T-3,b*T-3,(Math.max(...xs)-a+1)*T+6,(Math.max(...ys)-b+1)*T+6);}ctx.setLineDash([]);}

@@ -20,9 +20,11 @@ Kies in het menu een modus; je keuze wordt onthouden.
 
 | Modus | Wat je ziet |
 | --- | --- |
-| **Verkenner** | Alles: alle bewakers en hun kijkkegels, de hele kaart. Goed om te leren. |
-| **Veteraan** (standaard) | Bewakers en lichamen alleen waar je team zicht heeft. Waar je nog niet bent geweest is het donker, waar je eerder was gedimd. Kijkkegels zie je door een bewaker aan te tikken. Een bewaker die uit beeld raakt laat 20 seconden een merkteken achter. Je kunt minder ver uitzoomen. |
-| **Elite** | Als Veteraan, maar merktekens verdwijnen na 6 seconden, je overziet nog minder en bewakers reageren sneller. |
+| **Verkenner** | Zoals de klassiekers: de hele kaart en alle bewakers. Kijkkegels zie je door een bewaker aan te tikken. |
+| **Veteraan** (standaard) | Onverkend gebied is donker. Wat je eenmaal ontdekt hebt blijft zichtbaar, inclusief de bewakers die er lopen. Loopt een bewaker het donker in, dan blijft 20 seconden een merkteken staan. Je kunt minder ver uitzoomen. |
+| **Elite** | Bewakers en lichamen zie je alleen zolang je team ze ziet; eerder verkend gebied is gedimd. Merktekens verdwijnen na 6 seconden, je overziet nog minder en bewakers reageren sneller. |
+
+In alle modi zie je kijkkegels door een bewaker aan te tikken.
 
 Doelen en het ophaalpunt zijn in elke modus zichtbaar.
 
