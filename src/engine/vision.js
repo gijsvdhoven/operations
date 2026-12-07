@@ -1,11 +1,11 @@
 // Kijkkegels, licht en voetstapgeluid
 import {S} from '../state.js';
-import {FAR,FOV,NEAR,NEAR_ALERT,T,angDiff,dist,inBush,inb,tAt,tileOf} from '../core.js';
+import {NEAR,NEAR_ALERT,T,tc,angDiff,dist,inBush,inb,tAt,tileOf} from '../core.js';
 import {los} from './path.js';
 
 function isLit(p){
  for(const l of S.M.LAMPS)if(Math.hypot(p.x-l.x*T,p.y-l.y*T)<l.r*T*.8)return true;
- for(const t of S.tanks)if(t.destroyed&&Math.hypot(p.x-(t.x+1)*T,p.y-(t.y+1)*T)<4.5*T)return true;
+ for(const t of S.tanks)if(t.destroyed){const c=tc(t);if(Math.hypot(p.x-c.x,p.y-c.y)<4.5*T)return true;}
  return false;
 }
 function visZone(g,x,y,low,hidden,lit){
@@ -13,7 +13,7 @@ function visZone(g,x,y,low,hidden,lit){
  if(d<T*.9)return 2;
  const a=Math.abs(angDiff(Math.atan2(dy,dx),g.face));
  if(d<1.8*T&&a<1.35&&!(low&&hidden))return los(g.x,g.y,x,y)?2:0;
- if(d>FAR*T||a>FOV/2)return 0;
+ if(d>g.far*T||a>g.fov/2)return 0;
  const alert=g.state==='alert'||g.state==='search';
  const zone=d<=(alert?NEAR_ALERT:NEAR)*T?2:1;
  if(zone===1&&low&&!lit)return 0;

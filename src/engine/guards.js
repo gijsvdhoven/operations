@@ -1,7 +1,7 @@
 // Bewaker-AI: patrouille, argwaan, alarm, radio
 import {S} from '../state.js';
 import {sfx} from '../audio.js';
-import {PI,T,angDiff,angTo,clamp,dist,hash,inBush,tileOf,turnTo,walkable} from '../core.js';
+import {FAR,FOV,PI,T,angDiff,angTo,clamp,dist,hash,inBush,tileOf,turnTo,walkable} from '../core.js';
 import {moveAlong,nearestWalkable,pathWorld} from './path.js';
 import {hurt} from './squad.js';
 import {footR,seeBody,seeCommando} from './vision.js';
@@ -13,7 +13,7 @@ function mkGuard(d,i){
   looks:d.looks||null,lookIdx:0,lookT:2+i*.37,route:d.route?d.route.map(q=>({x:(q[0]+.5)*T,y:(q[1]+.5)*T})):null,ri:1,
   path:[],pauseT:0,pauseFace:0,sus:0,susPos:null,susKind:null,susRef:null,suspT:0,invT:0,lastKnown:null,triedPath:false,
   searchT:0,shootT:.6,alive:true,dragged:false,discovered:false,missed:false,floating:false,sunk:false,alertMul:1,inspect:false,walk:0,
-  tower:!!d.tower,beamMid:d.beamMid||0,beamSpan:d.beamSpan||0,beamT:i,spot:{x:x-6*T,y},beamFocus:null,name:S.M.POSTNAMES[i]};
+  tower:!!d.tower,beamMid:d.beamMid||0,beamSpan:d.beamSpan||0,beamT:i,spot:{x:x-6*T,y},beamFocus:null,name:S.M.POSTNAMES[i]||'post '+(i+1),far:d.far||S.M.GUARD_FAR||FAR,fov:d.fov||FOV};
 }
 
 function killGuard(g){

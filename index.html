@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Operatie Zwarte Rivier</title>
+<title>Operations</title>
 <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
 <div id="vig"></div>
 <div id="top">
   <button class="tb" id="bPause" aria-label="Pauze"><span class="ii" data-i="pause"></span></button>
-  <div id="obj"><span id="objTx"><b>Doel</b> Blaas het brandstofdepot op</span></div>
+  <div id="obj"><span id="objTx"></span></div>
   <button class="tb on" id="bEye" aria-label="Kijkkegels tonen"><span class="ii" data-i="eye"></span></button>
   <button class="tb" id="bSnd" aria-label="Geluid"><span class="ii" data-i="sound"></span></button>
   <button class="tb" id="bHelp" aria-label="Uitleg"><span class="ii" data-i="help"></span></button>
@@ -32,13 +32,18 @@
   <div id="squad"></div>
 </div>
 
-<div class="ov show" id="ovIntro"><div class="pnl">
+<div class="ov show" id="ovMenu"><div class="pnl">
   <p class="sub" style="margin-top:12px">Sluiptactiek in de geest van de jaren-90-klassiekers</p>
-  <h1>Operatie Zwarte Rivier</h1>
-  <div class="brief">
-    <p>Schemering. Aan de overkant van de rivier ligt een brandstofdepot dat het front bevoorraadt. Breng je drie specialisten ongezien achter het hek, blaas de tanks op en ontsnap met de rubberboot.</p>
-    <p><b style="color:var(--red)">Sneuvelt één teamlid, dan mislukt de missie.</b></p>
-  </div>
+  <h1>Operations</h1>
+  <p>Kies een missie. Je team: Bram (soldaat), Lotte (sluipschutter) en Jens (genist).</p>
+  <div id="mList" class="mlist"></div>
+  <p class="note">Gehaalde missies krijgen een vinkje. Dat wordt alleen in deze browser onthouden.</p>
+</div></div>
+
+<div class="ov" id="ovIntro"><div class="pnl">
+  <p class="sub" style="margin-top:12px"><button class="lnk" id="bMenu">‹ Missiekeuze</button> · <span id="bTime"></span></p>
+  <h1 id="bTitle"></h1>
+  <div class="brief" id="bBody"></div>
   <h2>Het team</h2>
   <div class="team">
     <div class="mem"><span class="ic" style="background:#54703a">B</span><div><b>Bram</b> <small>Soldaat</small><br><span class="ii" data-i="knife"></span> Mes: stil, maar alleen van achteren. Van voren kan de bewaker nog schreeuwen.<br><span class="ii" data-i="pistol"></span> Pistool met demper: 3 kogels, kort bereik, zacht.<br>Sleept lichamen het snelst.</div></div>
@@ -56,7 +61,7 @@
     <li><b>Radio:</b> het hoofdkwartier roept elke 45 seconden de posten op. Wie niet antwoordt, krijgt bezoek.</li>
     <li>Gewond loop je langzamer. Met <span class="ii" data-i="pause"></span> pauzeer je, en dan kun je rustig bevelen geven.</li>
   </ul>
-  <p class="note">Toetsenbord: 1-3 kiezen, C bukken, Q/W vaardigheden, E slepen, S stop, spatie pauze, pijltjes scrollen, rechtermuisknop annuleert.</p>
+  <p class="note">Toetsenbord: 1-4 kiezen, C bukken, Q/W vaardigheden, E slepen, S stop, spatie pauze, pijltjes scrollen, rechtermuisknop annuleert.</p>
   <button class="big" id="bStart" disabled>Kaart wordt opgebouwd…</button>
 </div></div>
 
@@ -69,6 +74,7 @@
     <div><b id="sAlarms">0</b><span>Alarmen</span></div>
   </div>
   <button class="big" id="bAgain">Opnieuw spelen</button>
+  <button class="big alt" id="bMenu2">Andere missie</button>
 </div></div>
 
 <script type="module" src="/src/main.js"></script>

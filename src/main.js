@@ -1,30 +1,49 @@
-// Opstart, init en game loop
+// Opstart, missiekeuze, init en game loop
 import {S} from './state.js';
 import {$,PI,T} from './core.js';
 import {mkGuard} from './engine/guards.js';
 import {update} from './engine/update.js';
-import {MISSION} from './missions/zwarte-rivier.js';
+import {initObjectives} from './engine/objectives.js';
+import {MISSIONS} from './missions/index.js';
 import {cam,clampCam,defaultZoom,resize,updateCam} from './render/camera.js';
 import {renderObjects} from './render/objects.js';
 import {render} from './render/scene.js';
 import {buildTerrain} from './render/terrain.js';
 import {buildSquadUI,setIcon,setMode,updateUI} from './ui.js';
-import {hydrateIcons} from './icons.js';
+import {hydrateIcons,svg} from './icons.js';
+import {isDone} from './progress.js';
 
-S.M=MISSION;
 hydrateIcons();
+
 function init(){
  S.M.buildMap();if(!S.terrainReady)buildTerrain();renderObjects();
- S.squad=S.M.COMMANDO_DEFS.map(d=>({...d,x:(d.start[0]+.5)*T,y:(d.start[1]+.5)*T,hp:3,crouch:false,path:[],face:-PI/2,alive:true,
-  task:null,drag:null,bombs:d.id==='jens'?2:0,cd:0,hurt:0,moving:false,walk:0,dragAcc:0}));
+ S.squad=S.M.COMMANDO_DEFS.map(d=>({...d,x:(d.start[0]+.5)*T,y:(d.start[1]+.5)*T,hp:d.hp||3,crouch:false,path:[],face:-PI/2,alive:true,
+  task:null,drag:null,bombs:d.bombs||0,cd:0,hurt:0,moving:false,walk:0,dragAcc:0}));
  S.guards=S.GD.map(mkGuard);
  S.bombs=[];S.stones=[];S.tracers=[];S.particles=[];S.decals=[];S.timers=[];S.flashes=[];
- S.selected=S.squad[0];S.mode=null;S.paused=false;S.over=false;S.objectiveDone=false;S.endTimer=-1;
+ S.selected=S.squad[0];S.mode=null;S.paused=false;S.over=false;S.endTimer=-1;
  S.stats={kills:0,alarms:0,time:0};S.alarmT=0;S.shake=0;S.radioT=45;
  cam.z=defaultZoom();cam.x=S.M.START_CAM[0]*T;cam.y=S.M.START_CAM[1]*T;clampCam();
- buildSquadUI();setMode(null);updateUI();$('objTx').innerHTML='<b>Doel</b> Blaas het brandstofdepot op';
+ initObjectives();
+ buildSquadUI();setMode(null);updateUI();
  $('paused').style.display='none';setIcon($('bPause'),'pause');
 }
+
+// ---- missiekeuze en briefing ----
+function showMenu(){
+ $('mList').innerHTML=MISSIONS.map((m,i)=>`<button class="mcard" data-m="${i}"><span class="mn">${i+1}</span><span class="mt"><b>${m.name}</b><small>${m.time} · ${m.sub}</small></span><span class="mdone">${isDone(m.id)?svg('check'):''}</span></button>`).join('');
+ for(const b of $('mList').querySelectorAll('.mcard'))b.onclick=()=>chooseMission(+b.dataset.m);
+ $('ovEnd').classList.remove('show');$('ovIntro').classList.remove('show');$('ovMenu').classList.add('show');
+}
+function chooseMission(i){
+ S.mi=i;S.M=MISSIONS[i];S.ready=false;S.started=false;S.terrainReady=false;
+ document.title=`${S.M.name} · Operations`;
+ $('bTitle').textContent=S.M.name;$('bTime').textContent=S.M.time;$('bBody').innerHTML=S.M.BRIEF+'<p><b style="color:var(--red)">Sneuvelt één teamlid, dan mislukt de missie.</b></p>';
+ $('bStart').disabled=true;$('bStart').textContent='Kaart wordt opgebouwd…';
+ $('ovMenu').classList.remove('show');$('ovIntro').classList.add('show');
+ setTimeout(()=>{init();S.ready=true;$('bStart').disabled=false;$('bStart').textContent='Start missie';},40);
+}
+$('bMenu').onclick=showMenu;$('bMenu2').onclick=showMenu;
 
 let last=performance.now();
 function frame(now){
@@ -39,6 +58,6 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 resize();requestAnimationFrame(frame);
-setTimeout(()=>{init();S.ready=true;$('bStart').disabled=false;$('bStart').textContent='Start missie';},40);
+showMenu();
 
-export {init,last,frame};
+export {init,showMenu,chooseMission,last,frame};

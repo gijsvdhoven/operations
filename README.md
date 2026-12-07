@@ -6,9 +6,13 @@ Sluiptactiek in de browser, in de geest van de jaren-90-klassiekers. Je stuurt e
 
 ## Missies
 
-| Missie | Doel |
-| --- | --- |
-| **Operatie Zwarte Rivier** | Steek in de schemering de rivier over, blaas het brandstofdepot op en ontsnap met de rubberboot. |
+Kies een missie in het menu. Gehaalde missies krijgen een vinkje (opgeslagen in je browser).
+
+| # | Missie | Tijd | Doel |
+| --- | --- | --- | --- |
+| 1 | **Operatie Zwarte Rivier** | Schemering | Steek de rivier over, blaas het brandstofdepot op en ontsnap met de rubberboot. |
+| 2 | **Operatie Stille Haven** | Nacht | Knip radiotelegrafiste Mira los uit een ren achter een pakhuis en breng haar naar de roeiboot. Mira loopt daarna mee, ongewapend en gewond. |
+| 3 | **Operatie Witte Molen** | Ochtendmist | Steel het codeboek uit de boerderij, blaas de radiomast op en verdwijn in het bos. Een uitkijkpost in de molen kijkt met een verrekijker heel ver over de akkers. |
 
 ## Het team
 
@@ -64,8 +68,15 @@ src/render/
   scene.js              per-frame tekenen: soldaten, schemering, licht, HUD
   camera.js             camera, zoom, schermformaat
 src/ui.js · input.js · audio.js
+src/progress.js         gehaalde missies (localStorage)
+src/icons.js            eigen iconenset (SVG-paden, ook op de canvas)
+src/engine/objectives.js  doelen: vernietigen, ophalen, bevrijden, ophaalpunt
 src/missions/
-  zwarte-rivier.js      missie: kaartopbouw, team, bewakers, lampen, rekwisieten
+  index.js              lijst met missies in speelvolgorde
+  team.js               het vaste team (Bram, Lotte, Jens)
+  zwarte-rivier.js      missie 1
+  stille-haven.js       missie 2
+  witte-molen.js        missie 3
 ```
 
 ### Principes
@@ -76,13 +87,23 @@ src/missions/
 
 ## Een nieuwe missie maken
 
-1. Kopieer `src/missions/zwarte-rivier.js` naar een nieuw bestand.
-2. Pas `buildMap()`, de bewakers, lampen en rekwisieten aan.
-3. Laat `src/main.js` de nieuwe `MISSION` in `S.M` zetten.
+Een missie is één bestand in `src/missions/` dat een `MISSION`-object exporteert. Zet het daarna in `src/missions/index.js`.
 
-Nog missie-specifiek buiten dat bestand: de briefingtekst in `index.html` en de doelteksten in `main.js` en `engine/effects.js`.
+| Veld | Wat |
+| --- | --- |
+| `id`, `name`, `time`, `sub`, `BRIEF` | naam, tijdstip, korte omschrijving en briefing (HTML) |
+| `COMMANDO_DEFS` | `team([[x,y],...])` met de startposities |
+| `buildMap()` | vult `S.map`, `S.tanks` (doelen om op te blazen), `S.GD` (bewakers) en `S.LAY` (bruggen, wegen, steiger, `exfil`-tegels, boot) |
+| `WATER` | rivieren (`river`), horizontaal water (`hriver`) en vijvers (`pond`) |
+| `BUILDINGS`, `LAMPS`, `PROPS`, `YARDS`, `FIELDS` | gebouwen, lampen, rekwisieten (trucks, poorten, kranen, boten), erven en akkers |
+| `AMBIENT` | duisternis, mist en of er krekels zijn |
+| `GUARD_FAR` | standaard kijkbereik van de bewakers; per bewaker kan ook `far` en `fov` |
+| `OBJECTIVES` | doelen van het type `destroy` (groep in `S.tanks`), `pickup` (plek + voorwerp) of `rescue` (plek + nieuw teamlid) |
+| `EXFIL` | tekst en icoon voor het ophaalpunt en de eindtekst |
+
+`src/engine/mapkit.js` heeft hulpjes voor het meeste werk: `vegetate`, `paintWater`, `placeBridge`, `layRoads`, `fenceRect`, `hedge` en `clearGuardPaths`.
 
 ## Bediening
 
 - Tik op een teamlid of zijn kaartje om te selecteren, tik op de kaart om te lopen. Slepen = scrollen, knijpen = zoomen.
-- Toetsenbord: `1`–`3` kiezen, `C` bukken, `Q`/`W` vaardigheden, `E` slepen, `S` stop, spatie pauze, pijltjes scrollen.
+- Toetsenbord: `1`–`4` kiezen, `C` bukken, `Q`/`W` vaardigheden, `E` slepen, `S` stop, spatie pauze, pijltjes scrollen.

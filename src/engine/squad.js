@@ -16,6 +16,7 @@ const AB={
  stone:{label:'Steen',icon:'stone',range:8,hint:'Tik waar de steen moet landen'},
  bomb:{label:'Bom',icon:'bomb',hint:'Tik waar Jens de bom moet planten'},
  cut:{label:'Knippen',icon:'cut',hint:'Tik op een stuk hek om erdoor te knippen'},
+ none:{label:'—',icon:'',hint:''},
  drag:{label:'Slepen',icon:'drag',hint:'Tik op een lichaam om het weg te slepen'},
 };
 function hitChance(c,g,w){
@@ -59,7 +60,7 @@ function updateCommando(c,dt){
 }
 function knifeKill(c,g){
  c.face=angTo(c,g);sfx.knife();
- const front=Math.abs(angDiff(angTo(g,c),g.face))<FOV/2&&g.state!=='post'||Math.abs(angDiff(angTo(g,c),g.face))<.6;
+ const front=Math.abs(angDiff(angTo(g,c),g.face))<g.fov/2&&g.state!=='post'||Math.abs(angDiff(angTo(g,c),g.face))<.6;
  killGuard(g);S.decals.push({k:'blood',x:g.x,y:g.y,r:3});
  if(front){toast('De bewaker zag je aankomen en kon nog schreeuwen!',true);
   for(const o of S.guards)if(o.alive&&dist(o,g)<6*T&&o.state!=='alert')goAlert(o,{x:c.x,y:c.y},null);alarm();}

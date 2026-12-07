@@ -23,7 +23,7 @@ function abLabel(c,a){
  if(a==='pistol')return[AB.pistol.icon,`Pistool ${c.ammo}`];
  if(a==='bomb')return[AB.bomb.icon,`Bom ${c.bombs}`];
  return[AB[a].icon,AB[a].label];}
-function abDisabled(c,a){return!c.alive||((a==='rifle'||a==='pistol')&&c.ammo<=0)||(a==='bomb'&&c.bombs<=0);}
+function abDisabled(c,a){return!c.alive||a==='none'||((a==='rifle'||a==='pistol')&&c.ammo<=0)||(a==='bomb'&&c.bombs<=0);}
 function statusIcon(c){if(!c.alive)return['dead',''];if(c.task&&c.task.type==='aim')return['rifle','aim'];if(c.drag)return['drag',''];if(c.crouch&&inBush(c))return['bush','hid'];if(isLit(c))return['lamp','lit'];if(c.crouch)return['crouch',''];return['',''];}
 function setIcon(el,name){if(el.dataset.i!==name){el.dataset.i=name;el.innerHTML=svg(name);}}
 function updateUI(){
@@ -49,7 +49,7 @@ $('bEye').onclick=()=>{S.showCones=!S.showCones;$('bEye').classList.toggle('on',
 $('bSnd').onclick=()=>{S.muted=!S.muted;setIcon($('bSnd'),S.muted?'mute':'sound');};
 $('bHelp').onclick=()=>{if(S.started&&!S.paused)togglePause();$('bStart').textContent='Verder';$('ovIntro').classList.add('show');};
 $('bStart').onclick=()=>{if(!S.ready)return;initAudio();$('ovIntro').classList.remove('show');
- if(!S.started){S.started=true;toast('Tip: kijk eerst hoe de bewakers en het zoeklicht bewegen. Pauzeren mag altijd.');}
+ if(!S.started){S.started=true;toast('Tip: kijk eerst hoe de bewakers bewegen. Pauzeren mag altijd.');}
  else if(S.paused)togglePause();};
 $('bAgain').onclick=()=>{$('ovEnd').classList.remove('show');init();};
 addEventListener('keydown',e=>{

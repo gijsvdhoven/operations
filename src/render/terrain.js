@@ -1,6 +1,7 @@
 // Eenmalige terreingeneratie (ruis, rivier, wegen)
 import {S} from '../state.js';
 import {H,SS,T,TAU,W,circ,clamp,ell,inb,mixC,mulberry32,vnoise} from '../core.js';
+import {waterPoly} from '../engine/mapkit.js';
 
 const terrainC=document.createElement('canvas');terrainC.width=W*T*SS;terrainC.height=H*T*SS;
 const objC=document.createElement('canvas');objC.width=terrainC.width;objC.height=terrainC.height;
@@ -11,11 +12,10 @@ function buildTerrain(){
  // maskers: R = water (afstandsveld), G = wegen, B = paden
  const mk=document.createElement('canvas');mk.width=w;mk.height=h;const m=mk.getContext('2d');
  m.fillStyle='#000';m.fillRect(0,0,w,h);m.globalCompositeOperation='lighter';
- const river=(e,v)=>{m.fillStyle=`rgb(${v},0,0)`;const L=[],Rr=[];for(let y=-1;y<=H+1;y+=.25){const c=S.M.RIV.cx(y)*T,hh=Math.max(2,S.M.RIV.hw(y)*T+e);L.push([c-hh,y*T]);Rr.push([c+hh,y*T]);}
-  m.beginPath();L.forEach((p,i)=>i?m.lineTo(p[0],p[1]):m.moveTo(p[0],p[1]));for(let i=Rr.length-1;i>=0;i--)m.lineTo(Rr[i][0],Rr[i][1]);m.closePath();m.fill();
-  for(const p of S.M.PONDS){m.beginPath();for(let i=0;i<=48;i++){const a=i/48*TAU,r=Math.max(2,S.M.pondR(p,a)*T+e);const X=p.x*T+Math.cos(a)*r,Y=p.y*T+Math.sin(a)*r;i?m.lineTo(X,Y):m.moveTo(X,Y);}m.fill();}};
- for(let i=8;i>=0;i--)river(i*3,14);
- for(let e=4;e<=24;e+=4)river(-e,21);
+ const poly=(pts)=>{m.beginPath();pts.forEach((p,k)=>k?m.lineTo(p[0],p[1]):m.moveTo(p[0],p[1]));m.closePath();m.fill();};
+ const water=(e,v)=>{m.fillStyle=`rgb(${v},0,0)`;for(const w of S.M.WATER)poly(waterPoly(w,e,T));};
+ for(let i=8;i>=0;i--)water(i*3,14);
+ for(let e=4;e<=24;e+=4)water(-e,21);
  m.lineCap='round';m.lineJoin='round';
  const stroke=(r,e,col)=>{m.strokeStyle=col;m.lineWidth=Math.max(1,2*(r.hw*T+e));m.beginPath();r.pts.forEach((p,i)=>i?m.lineTo(p[0]*T,p[1]*T):m.moveTo(p[0]*T,p[1]*T));m.stroke();};
  for(const r of S.LAY.roads){
@@ -25,8 +25,9 @@ function buildTerrain(){
  // tweede masker: R = erf binnen het hek en rond de hut
  const mk2=document.createElement('canvas');mk2.width=w;mk2.height=h;const m2=mk2.getContext('2d');
  m2.fillStyle='#000';m2.fillRect(0,0,w,h);m2.globalCompositeOperation='lighter';m2.fillStyle='rgb(28,0,0)';
- {const Yd=S.M.PROPS.yard;for(let e=-6;e<=12;e+=2)m2.fillRect(Yd.x0*T+e,Yd.y0*T+e,(Yd.x1-Yd.x0)*T-2*e,(Yd.y1-Yd.y0)*T-2*e);}
- for(let e=-6;e<=18;e+=3){m2.beginPath();for(let k=0;k<=40;k++){const a=k/40*TAU,rr=1+.12*Math.sin(3*a+1)+.08*Math.sin(5*a);const hy=S.M.PROPS.hutYard,X=hy.x*T+Math.cos(a)*(hy.rx*T*rr-e),Y=hy.y*T+Math.sin(a)*(hy.ry*T*rr-e);k?m2.lineTo(X,Y):m2.moveTo(X,Y);}m2.fill();}
+ for(const yd of S.M.YARDS||[]){
+  if(yd.rect){const[x0,y0,x1,y1]=yd.rect;for(let e=-6;e<=12;e+=2)m2.fillRect(x0*T+e,y0*T+e,(x1-x0)*T-2*e,(y1-y0)*T-2*e);}
+  else{const[ex,ey,rx,ry]=yd.ell;for(let e=-6;e<=18;e+=3){m2.beginPath();for(let k=0;k<=40;k++){const a=k/40*TAU,rr=1+.12*Math.sin(3*a+1)+.08*Math.sin(5*a);const X=ex*T+Math.cos(a)*(rx*T*rr-e),Y=ey*T+Math.sin(a)*(ry*T*rr-e);k?m2.lineTo(X,Y):m2.moveTo(X,Y);}m2.fill();}}}
  const md2=m2.getImageData(0,0,w,h).data;
  const img=tc.createImageData(w,h),d=img.data,mat=new Uint8Array(W*H);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const t=S.map[y][x];mat[y*W+x]=(t==='E'||t==='r')?1:(t==='T')?4:0;}
@@ -59,6 +60,13 @@ function buildTerrain(){
  g.globalCompositeOperation='overlay';g.globalAlpha=.13;g.fillStyle=g.createPattern(gn,'repeat');g.fillRect(0,0,terrainC.width,terrainC.height);
  g.globalAlpha=1;g.globalCompositeOperation='source-over';
  g.setTransform(SS,0,0,SS,0,0);
+ for(const f of S.M.FIELDS||[]){const[x0,y0,x1,y1]=f.rect,X=x0*T,Y=y0*T,Wd=(x1-x0)*T,Hd=(y1-y0)*T;
+  const col=f.crop==='wheat'?[150,132,78]:f.crop==='plough'?[96,76,52]:[74,104,48];
+  g.save();g.beginPath();g.rect(X,Y,Wd,Hd);g.clip();
+  g.fillStyle=`rgba(${col},.62)`;g.fillRect(X,Y,Wd,Hd);
+  for(let i=0;i<(f.dir==='h'?Hd:Wd);i+=6){g.fillStyle=`rgba(${col.map(v=>v-34)},.5)`;f.dir==='h'?g.fillRect(X,Y+i,Wd,2.2):g.fillRect(X+i,Y,2.2,Hd);
+   g.fillStyle=`rgba(${col.map(v=>v+26)},.35)`;f.dir==='h'?g.fillRect(X,Y+i+3,Wd,1.2):g.fillRect(X+i+3,Y,1.2,Hd);}
+  g.restore();}
  const Rn=mulberry32(5),grassy=(t,tx,ty)=>(t==='.'||t==='b'||t==='T')&&S.under[ty][tx]!=='d';
  for(let n=0;n<12000;n++){const x=Rn()*w,y=Rn()*h,tx=x/T|0,ty=y/T|0;if(!grassy(S.map[ty][tx],tx,ty))continue;const si=((y|0)*w+(x|0))*4;if(md[si]>60||md[si+1]>40||md2[si]>60)continue;
   g.strokeStyle=Rn()<.5?'rgba(28,44,20,.45)':'rgba(150,168,96,.32)';g.lineWidth=.7;g.beginPath();

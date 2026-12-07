@@ -1,13 +1,12 @@
 // Explosies en vonken
 import {S} from '../state.js';
-import {svg} from '../icons.js';
 import {sfx} from '../audio.js';
-import {$,T,TAU} from '../core.js';
+import {T,TAU,tc} from '../core.js';
+import {completeObjective} from './objectives.js';
 import {killGuard,makeNoise} from './guards.js';
 import {rect} from './mapkit.js';
 import {killCommando} from './squad.js';
 import {renderObjects} from '../render/objects.js';
-import {toast} from '../ui.js';
 
 function explode(x,y,r,big){
  sfx.boom(big);S.shake=Math.max(S.shake,big?.9:.5);
@@ -21,9 +20,9 @@ function explode(x,y,r,big){
  for(const g of S.guards)if(g.alive&&Math.hypot(g.x-x,g.y-y)<r*T)killGuard(g);
  for(const c of S.squad)if(c.alive&&Math.hypot(c.x-x,c.y-y)<r*T){c.hp=0;killCommando(c);}
  let k=0;
- for(const t of S.tanks){if(t.destroyed)continue;const cx=(t.x+1)*T,cy=(t.y+1)*T;
-  if(Math.hypot(cx-x,cy-y)<(r+1.3)*T){t.destroyed=true;k++;S.timers.push({t:.25*k,fn:()=>{rect(t.x,t.y,t.x+1,t.y+1,'r');renderObjects();explode(cx,cy,3.2,true);}});
-   if(!S.objectiveDone){S.objectiveDone=true;S.timers.push({t:.6,fn:()=>{toast('Brandstofdepot vernietigd! Iedereen terug naar de boot!');$('objTx').innerHTML='<b>Doel</b> Breng iedereen naar de boot '+svg('boat');}});}}}
+ for(const t of S.tanks){if(t.destroyed)continue;const{x:cx,y:cy}=tc(t);
+  if(Math.hypot(cx-x,cy-y)<(r+.3+t.w/2)*T){t.destroyed=true;k++;S.timers.push({t:.25*k,fn:()=>{rect(t.x,t.y,t.x+t.w-1,t.y+t.h-1,'r');renderObjects();explode(cx,cy,t.kind==='tank'?3.2:2.4,true);}});
+   completeObjective(t.group);}}
  makeNoise(x,y,big?18:15,'explosion');
 }
 function spark(x,y){S.particles.push({x,y,vx:(Math.random()-.5)*90,vy:(Math.random()-.5)*90,life:.25,max:.25,size:1.6,type:'spark'});}

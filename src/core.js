@@ -25,7 +25,7 @@ function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y);let xf=x-xi,yf=y-yi
  return a+(b-a)*xf+(c-a)*yf+(a-b-c+d)*xf*yf;}
 
 // tegels: [loopbaar, doorzichtig]
-const TP={'.':[1,1],'#':[0,0],'T':[0,0],'~':[0,1],'f':[0,1],'=':[1,1],',':[1,1],'c':[0,0],'B':[1,1],'F':[0,0],'E':[1,1],'b':[1,1],'x':[1,1],'r':[1,1],'s':[0,1],'o':[0,1],'v':[0,0],'W':[0,1],'R':[0,0]};
+const TP={'.':[1,1],'#':[0,0],'T':[0,0],'~':[0,1],'f':[0,1],'=':[1,1],',':[1,1],'c':[0,0],'B':[1,1],'F':[0,0],'E':[1,1],'b':[1,1],'x':[1,1],'r':[1,1],'s':[0,1],'o':[0,1],'v':[0,0],'W':[0,1],'M':[0,1],'h':[0,0],'K':[0,0],'R':[0,0]};
 const inb=(x,y)=>x>=0&&y>=0&&x<W&&y<H;
 const walkable=(x,y)=>inb(x,y)&&TP[S.map[y][x]][0]===1;
 const seeThrough=(x,y)=>inb(x,y)&&TP[S.map[y][x]][1]===1;
@@ -36,4 +36,5 @@ const walkW=(x,y)=>walkable(Math.floor(x/T),Math.floor(y/T));
 const darkC=document.createElement('canvas');
 const mini=$('mini'),mctx=mini.getContext('2d');
 
-export {T,W,H,PI,TAU,SS,FOV,FAR,NEAR,NEAR_ALERT,$,cv,ctx,mulberry32,hash,clamp,dist,angDiff,angTo,turnTo,mixC,shC,css,circ,ell,rrect,LAT,vnoise,TP,inb,walkable,seeThrough,tileOf,tAt,inBush,walkW,darkC,mini,mctx};
+const tc=t=>({x:(t.x+t.w/2)*T,y:(t.y+t.h/2)*T});
+export {tc,T,W,H,PI,TAU,SS,FOV,FAR,NEAR,NEAR_ALERT,$,cv,ctx,mulberry32,hash,clamp,dist,angDiff,angTo,turnTo,mixC,shC,css,circ,ell,rrect,LAT,vnoise,TP,inb,walkable,seeThrough,tileOf,tAt,inBush,walkW,darkC,mini,mctx};
