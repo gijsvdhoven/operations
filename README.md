@@ -18,6 +18,16 @@ Kies een missie in het menu. Gehaalde missies krijgen een vinkje (opgeslagen in 
 | 6 | **Operatie Lichtval** | Nacht | Vernietig twee jagers op een fel verlicht vliegveld met twee zoeklichttorens. Introduceert **Daan**, de monteur. Bram gaat mee. |
 | 7 | **Operatie Laatste Trein** | Mistige nacht | Bevrijd een piloot uit een goederenwagon en blaas de locomotief op, met Noor, Mira, Daan, Jens en Bram. |
 
+### Nieuwe terreinen
+
+| # | Missie | Omgeving | Doel |
+| --- | --- | --- | --- |
+| 13 | **Operatie Bergpas** | Bergen, sneeuw (ochtend) | Blaas de radarmast op de top en beide landhoofden van de brug over de kloof op. Rotsmassieven zijn onbegaanbaar en blokkeren het zicht. |
+| 14 | **Operatie Eilandrijk** | Eilanden, duinen, zee (nacht) | Steel het codeboek uit de bunker en blaas twee kustkanonnen op. Alleen Sanne kan varen; tussen twee eilanden ligt een dam. |
+| 15 | **Operatie Zandstorm** | Woestijn (middag) | Steel de aanvalsplannen uit de commandotent en blaas drie brandstoftanks op. Open terrein; dekking bij rotsplateaus, tenten, de wadi en de oase. |
+
+Een missie kiest zijn omgeving met `BIOME` (`alpine`, `coast`, `desert`); `SNOWLINE` legt sneeuw boven een rij. Nieuwe bouwstenen: `massif()` en `ridge()` voor rotsen (tegel `Q`), een zee met eilanden (`{kind:'sea',islands:[...]}`), `causeway()` voor een dam, daken `canvas` (tent) en `flat` (bunker), en het doelwit `gun` (kustkanon).
+
 ### Oefenterrein
 
 Een apart level bovenaan het menu om alles uit te proberen: alle acht specialisten, kogels, bommen en ladingen raken niet op, en wie zou sneuvelen staat weer op. Er is een rivier met rubberboot, vrachtwagens, kledingrekken, brandstofvaten tussen bewakers, een verlicht depot met aggregaat, een zoeklichttoren, een waakhond, hoog gras en een ren met een gevangene. Telt niet mee voor de sterren. Bestand: `src/missions/oefenterrein.js` (`sandbox:true`).

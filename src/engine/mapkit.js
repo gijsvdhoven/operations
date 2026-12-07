@@ -15,7 +15,12 @@ function distPL(px,py,pts){let m=1e9;for(const p of pts){const d=(p[0]-px)**2+(p
 // Vormen (in tegels): {kind:'river',cx(y),hw(y),y0?,y1?} loopt verticaal,
 // {kind:'hriver',cy(x),hw(x),x0?,x1?} loopt horizontaal, {kind:'pond',x,y,r,s}.
 const pondR=(p,a)=>p.r*(1+.28*Math.cos(2*(a-p.s))+.08*Math.sin(3*a+p.s*1.7)+.05*Math.sin(5*a+p.s));
+// Eiland: ellips met een grillige kustlijn. r() geeft de straal (in tegels) in richting a.
+const islR=(o,a)=>{const k=1+.13*Math.sin(3*a+o.s)+.07*Math.sin(5*a+2*o.s)+.04*Math.sin(9*a+o.s*3);const c=Math.cos(a),s=Math.sin(a);return k/Math.sqrt((c*c)/(o.rx*o.rx)+(s*s)/(o.ry*o.ry));};
+const onIsland=(o,x,y)=>{const dx=x-o.x,dy=y-o.y;return Math.hypot(dx,dy)<islR(o,Math.atan2(dy,dx));};
+function islandPoly(o,e,T){const P=[];for(let i=0;i<=72;i++){const a=i/72*Math.PI*2,r=Math.max(2,islR(o,a)*T-e);P.push([o.x*T+Math.cos(a)*r,o.y*T+Math.sin(a)*r]);}return P;}
 function inWater(w,x,y){
+ if(w.kind==='sea')return!w.islands.some(o=>onIsland(o,x,y));
  if(w.kind==='river'){if(w.y0!==undefined&&(y<w.y0||y>w.y1))return false;return Math.abs(x-w.cx(y))<w.hw(y);}
  if(w.kind==='hriver'){if(w.x0!==undefined&&(x<w.x0||x>w.x1))return false;return Math.abs(y-w.cy(x))<w.hw(x);}
  const dx=x-w.x,dy=y-w.y;return Math.hypot(dx,dy)<pondR(w,Math.atan2(dy,dx));
@@ -89,6 +94,17 @@ function fenceRect(x0,y0,x1,y1){
  for(let y=y0;y<=y1;y++){fz(x0,y);fz(x1,y);}
 }
 
+// ---- rotsen ----
+// Rotsmassief: een grillige vlek onbegaanbare, ondoorzichtige rots ('Q').
+function massif(cx,cy,rx,ry,seed=1){const o={x:cx,y:cy,rx,ry,s:seed};
+ for(let y=Math.floor(cy-ry*1.3);y<=cy+ry*1.3;y++)for(let x=Math.floor(cx-rx*1.3);x<=cx+rx*1.3;x++)if(inb(x,y)&&S.map[y][x]!=='~'&&onIsland(o,x+.5,y+.5))S.map[y][x]='Q';}
+// Rotsrichel langs een kromme (bijvoorbeeld een kloofwand).
+function ridge(P,width=.8){const pts=catmull(P,.2);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(S.map[y][x]==='~')continue;const d=distPL(x+.5,y+.5,pts);
+  if(d<width*(.8+.4*vnoise(x*.4,y*.4)))S.map[y][x]='Q';}}
+// Dijkje of houten steiger tussen twee eilanden: een horizontale brug op rij yc van x0 tot x1.
+function causeway(x0,x1,yc){for(let x=x0;x<=x1;x++)for(const y of[Math.floor(yc-.5),Math.floor(yc+.4)])if(inb(x,y)&&S.map[y][x]==='~')S.map[y][x]='B';return{xl:x0,xr:x1+1,yc};}
+
 // ---- dekking: hoog gras en riet ----
 // Rietkragen langs al het water, en losse plukken hoog gras waar een missie dat wil.
 function reedBelts(seed=1){
@@ -121,4 +137,4 @@ function clearGuardPaths(GD,starts){
 function newMap(){S.map=Array.from({length:H},()=>Array(W).fill('.'));S.under=Array.from({length:H},()=>Array(W).fill('g'));}
 function underRect(x0,y0,x1,y1){for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(inb(x,y))S.under[y][x]='d';}
 
-export {reedBelts,grass,makeShelter,rect,setT,catmull,distPL,pondR,inWater,waterPoly,paintWater,bridgeSpan,placeBridge,placeVBridge,vegetate,blob,boulders,hedge,layRoads,fenceRect,clearGuardPaths,newMap,underRect};
+export {islR,onIsland,islandPoly,massif,ridge,causeway,reedBelts,grass,makeShelter,rect,setT,catmull,distPL,pondR,inWater,waterPoly,paintWater,bridgeSpan,placeBridge,placeVBridge,vegetate,blob,boulders,hedge,layRoads,fenceRect,clearGuardPaths,newMap,underRect};

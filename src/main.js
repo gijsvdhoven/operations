@@ -39,7 +39,7 @@ function init(){
 // ---- missiekeuze en briefing ----
 function showMenu(){
  $('pgSlot').innerHTML=`<button class="mcard pg" data-m="pg"><span class="mn">${svg('target')}</span><span class="mt"><b>${PLAYGROUND.name}</b><small>${PLAYGROUND.sub}</small></span></button>`;
- $('mList').innerHTML=MISSIONS.map((m,i)=>(m.hard&&!(MISSIONS[i-1]||{}).hard?'<h3 class="mhead">Zware missies <small>dubbel zo groot terrein, groter team</small></h3>':'')+`<button class="mcard" data-m="${i}"><span class="mn">${i+1}</span><span class="mt"><b>${m.name}</b><small>${m.time} · ${m.sub}</small></span><span class="mdone">${[0,1,2].map(k=>`<i class="${k<bestStars(m.id)?'on':''}">${svg('star')}</i>`).join('')}</span></button>`).join('');
+ $('mList').innerHTML=MISSIONS.map((m,i)=>(m.hard&&!(MISSIONS[i-1]||{}).hard?'<h3 class="mhead">Zware missies <small>dubbel zo groot terrein, groter team</small></h3>':'')+(m.group&&m.group!==(MISSIONS[i-1]||{}).group?`<h3 class="mhead">${m.group} <small>bergen, eilanden en woestijn</small></h3>`:'')+`<button class="mcard" data-m="${i}"><span class="mn">${i+1}</span><span class="mt"><b>${m.name}</b><small>${m.time} · ${m.sub}</small></span><span class="mdone">${[0,1,2].map(k=>`<i class="${k<bestStars(m.id)?'on':''}">${svg('star')}</i>`).join('')}</span></button>`).join('');
  const tot=MISSIONS.reduce((a,m)=>a+bestStars(m.id),0);$('starTot').innerHTML=`${svg('star')} ${tot} van ${MISSIONS.length*3}`;
  for(const b of document.querySelectorAll('#mList .mcard,#pgSlot .mcard'))b.onclick=()=>chooseMission(b.dataset.m==='pg'?'pg':+b.dataset.m);
  const drawModes=()=>{$('modes').innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="mode${S.diff===k?' on':''}" data-k="${k}">${m.name}</button>`).join('');

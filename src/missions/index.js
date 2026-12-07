@@ -13,6 +13,10 @@ import {MISSION as ijzerenWoud} from './ijzeren-woud.js';
 import {MISSION as havenlicht} from './havenlicht.js';
 import {MISSION as grensovergang} from './grensovergang.js';
 import {MISSION as zwaarWater} from './zwaar-water.js';
+import {MISSION as bergpas} from './bergpas.js';
+import {MISSION as eilandrijk} from './eilandrijk.js';
+import {MISSION as zandstorm} from './zandstorm.js';
 
 export const MISSIONS=[zwarteRivier,stilleHaven,witteMolen,spoorbrug,stoorzender,lichtval,laatsteTrein,
- dubbeleDijk,ijzerenWoud,havenlicht,grensovergang,zwaarWater];
+ dubbeleDijk,ijzerenWoud,havenlicht,grensovergang,zwaarWater,
+ bergpas,eilandrijk,zandstorm];

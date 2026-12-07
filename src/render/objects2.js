@@ -92,9 +92,10 @@ function paintSteelBridge(g,o){
 function paintShelter(g,b){
  const x=b.x0*T+3,y=b.y0*T+3,w=(b.x1-b.x0+1)*T-6,h=(b.y1-b.y0+1)*T-6;
  g.save();rrect(g,x,y,w,h,10);g.clip();
- g.fillStyle='rgba(58,70,40,.55)';g.fillRect(x,y,w,h);
+ const des=S.M.BIOME==='desert'||S.M.BIOME==='coast';
+ g.fillStyle=des?'rgba(150,126,84,.55)':'rgba(58,70,40,.55)';g.fillRect(x,y,w,h);
  for(let i=0;i<Math.round(w*h/90);i++){const px=x+hash(b.x0*7+i,b.y0,1)*w,py=y+hash(b.y0*5+i,b.x0,2)*h,r=4+hash(i,b.x1,3)*7;
-  g.fillStyle=['rgba(40,52,26,.7)','rgba(86,98,52,.65)','rgba(110,96,62,.55)','rgba(30,40,22,.6)'][i%4];ell(g,px,py,r,r*.7,hash(i,2,9)*3);}
+  g.fillStyle=(des?['rgba(120,96,60,.7)','rgba(176,150,104,.65)','rgba(140,118,76,.55)','rgba(96,76,48,.6)']:['rgba(40,52,26,.7)','rgba(86,98,52,.65)','rgba(110,96,62,.55)','rgba(30,40,22,.6)'])[i%4];ell(g,px,py,r,r*.7,hash(i,2,9)*3);}
  g.strokeStyle='rgba(20,24,14,.35)';g.lineWidth=.7;g.beginPath();
  for(let k=-h;k<w;k+=7){g.moveTo(x+k,y);g.lineTo(x+k+h,y+h);g.moveTo(x+k+h,y);g.lineTo(x+k,y+h);}g.stroke();
  g.restore();
@@ -112,4 +113,18 @@ function paintRack(g,r){
   g.fillStyle='#3a3e34';g.fillRect(cx-.4,y+2,.8,12);g.fillStyle='#c8b060';circ(g,cx+2,y+6,.8);}
 }
 
-export {paintRack,paintShelter,paintPier,paintPlane,paintLoco,paintWagon,paintGen,paintSteelBridge};
+// Kustkanon: een betonnen opstelling met draaikrans en een lange loop in richting t.a.
+function paintGun(g,t){
+ const{x:cx,y:cy}=tc(t);
+ if(t.destroyed){g.fillStyle='#1e1a17';circ(g,cx,cy,26);g.strokeStyle='#4a4540';g.lineWidth=4;g.beginPath();g.moveTo(cx-6,cy+2);g.lineTo(cx+24,cy-14);g.stroke();
+  for(let i=0;i<6;i++){g.fillStyle='#5a5650';const a=hash(t.x,i,6)*TAU;rrect(g,cx+Math.cos(a)*18-3,cy+Math.sin(a)*18-3,6,5,1.5);g.fill();}return;}
+ let gr=g.createRadialGradient(cx-8,cy-8,4,cx,cy,30);gr.addColorStop(0,'#a8a598');gr.addColorStop(1,'#6a675e');g.fillStyle=gr;circ(g,cx,cy,29);
+ g.strokeStyle='rgba(0,0,0,.4)';g.lineWidth=2;g.beginPath();g.arc(cx,cy,29,0,TAU);g.stroke();
+ g.fillStyle='#4e5248';circ(g,cx,cy,17);g.fillStyle='#5f6458';circ(g,cx,cy,13);
+ g.save();g.translate(cx,cy);g.rotate(t.a||0);
+ gr=g.createLinearGradient(0,-3,0,3);gr.addColorStop(0,'#6c7064');gr.addColorStop(1,'#2c2e28');g.fillStyle=gr;g.fillRect(6,-3,40,6);g.fillStyle='#24261f';g.fillRect(44,-3.6,5,7.2);
+ g.fillStyle='#545a4c';rrect(g,-12,-11,22,22,4);g.fill();g.strokeStyle='rgba(0,0,0,.45)';g.lineWidth=1;g.stroke();
+ g.fillStyle='rgba(255,255,255,.12)';g.fillRect(-10,-9,18,3);g.restore();
+}
+
+export {paintGun,paintRack,paintShelter,paintPier,paintPlane,paintLoco,paintWagon,paintGen,paintSteelBridge};
