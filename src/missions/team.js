@@ -13,6 +13,10 @@ export const TEAM=[
   desc:'[jam] Storen: 25 seconden kunnen bewakers elkaar niet oproepen. Geen paraatheid, geen radiocontrole, alarm blijft lokaal. 2 keer.<br>[order] Valse order: tik op een bewaker en dan op een plek. Hij gaat daar even posten. 3 keer.<br>[uniform] Verkleden: net als Noor kan ze een vijandelijk uniform aantrekken.'},
  {id:'daan',name:'Daan',role:'Monteur',icon:'wrench',ring:[240,150,80],uni:[78,80,86],trim:[46,48,52],head:'cap',gun:'smg',ab:['lights','trap'],ammo:0,bombs:0,dragSpd:40,packCol:[70,60,44],traps:3,
   desc:'[bulbOff] Licht uit: saboteer een lamp, het zoeklicht van een toren of een aggregaat (dan gaan alle lampen eromheen uit). Een bewaker in de buurt komt kijken.<br>[trap] Struikeldraad: 3 stuks. Een bewaker die erover loopt, valt stil uit.'},
+ {id:'ruben',name:'Ruben',role:'Chauffeur',icon:'truck',ring:[255,140,110],uni:[104,90,70],trim:[66,56,42],head:'peak',gun:'none',ab:['drive','engine'],ammo:0,bombs:0,dragSpd:38,drive:true,packCol:[80,70,52],
+  desc:'[truck] Rijden: stap in een vijandelijke vrachtwagen en rijd waar je wilt. Bewakers kijken niet naar hun eigen wagen. Andere teamleden kunnen zich in de laadbak verstoppen: tik op de wagen.<br>[engine] Motor starten: laat een geparkeerde wagen 25 seconden draaien. Het lawaai overstemt voetstappen, maar er komt wel iemand kijken.'},
+ {id:'sanne',name:'Sanne',role:'Marinier',icon:'dive',ring:[90,160,255],uni:[46,56,64],trim:[28,34,40],head:'diver',gun:'none',ab:['dive','knife'],ammo:0,bombs:0,dragSpd:40,swim:true,packCol:[40,48,54],
+  desc:'[wave] Zwemmen: Sanne kan door water. Aan de oppervlakte zie je haar alleen van dichtbij, en ze maakt geen voetstappen.<br>[dive] Duiken: tot 10 seconden onder water, helemaal onzichtbaar.<br>[knife] Mes: op het land zoals Bram. Vanuit het water trekt ze een bewaker aan de waterkant onder water, dan blijft er geen lichaam achter.'},
 ];
 const BY=Object.fromEntries(TEAM.map(d=>[d.id,d]));
 // starts: één startpositie per teamlid; ids: wie er meegaan (standaard Bram, Lotte en Jens).

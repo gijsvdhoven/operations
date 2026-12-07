@@ -5,6 +5,7 @@ import {H,NEAR,tc,NEAR_ALERT,PI,T,TAU,W,angTo,circ,clamp,css,ctx,darkC,dist,ell,
 import {los} from '../engine/path.js';
 import {effFar,inSafe} from '../engine/vision.js';
 import {noiseSources} from '../engine/sound.js';
+import {paintTruck} from './objects.js';
 import {bodyVisible,mode,visibleToTeam} from '../engine/sight.js';
 const fogC=document.createElement('canvas');fogC.width=W;fogC.height=H;const fogX=fogC.getContext('2d');let fogI=fogX.createImageData(W,H);
 import {AB,hitChance} from '../engine/squad.js';
@@ -39,6 +40,8 @@ function drawTrooper(x,y,face,o){
  if(hd==='guard'){const hg=ctx.createRadialGradient(-1.5+lx*.15,ly*.15,.5,0,0,5.8);hg.addColorStop(0,'#8e9488');hg.addColorStop(1,'#3f443c');ctx.fillStyle=hg;circ(ctx,.5,0,5.8);ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(.5,0,5.8,0,TAU);ctx.stroke();}
  else if(hd==='helmet'){const hg=ctx.createRadialGradient(lx*.15,ly*.15,.5,0,0,5.2);hg.addColorStop(0,'#7f8c64');hg.addColorStop(1,'#3a4630');ctx.fillStyle=hg;circ(ctx,.5,0,5.2);
   ctx.strokeStyle='rgba(20,24,14,.5)';ctx.lineWidth=.5;ctx.beginPath();for(let i=-4;i<=4;i+=2.5){ctx.moveTo(i,-4.5);ctx.lineTo(i+1,4.5);ctx.moveTo(-4.5,i);ctx.lineTo(4.5,i+1);}ctx.stroke();}
+ else if(hd==='peak'){ctx.fillStyle='#2c2a26';ctx.beginPath();ctx.ellipse(3.6,0,3,4.4,0,-PI/2,PI/2);ctx.fill();ctx.fillStyle='#5a4a36';circ(ctx,-.4,0,4.7);ctx.fillStyle='#463a2a';circ(ctx,-.4,0,3);ctx.fillStyle='#d8c070';circ(ctx,2.6,0,.9);}
+ else if(hd==='diver'){ctx.fillStyle='#1c2226';circ(ctx,-.4,0,4.8);ctx.fillStyle='rgba(140,190,210,.55)';ctx.beginPath();ctx.ellipse(2.6,0,1.8,3.4,0,0,TAU);ctx.fill();ctx.strokeStyle='#0e1214';ctx.lineWidth=1;ctx.stroke();}
  else if(hd==='cap'){ctx.fillStyle='#4a3a2c';circ(ctx,.5,0,4.4);ctx.fillStyle='#3d4436';circ(ctx,-.4,0,4.6);ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=.6;ctx.beginPath();ctx.arc(-.4,0,3.2,0,TAU);ctx.stroke();ctx.fillStyle='#5a6450';circ(ctx,-1.4,0,1.3);}
  else if(hd==='bare'){ctx.fillStyle='#d1a888';circ(ctx,.5,0,4.3);ctx.fillStyle='#3a2a1e';ell(ctx,-1.2,0,3.6,4.4);}
  else if(hd==='beret'){ctx.fillStyle='#4a3626';circ(ctx,.5,0,4.2);ctx.fillStyle='#2f4526';ell(ctx,-.6,-1,4.7,4.2,.3);ctx.fillStyle='#c9b25a';circ(ctx,1.8,-2.4,.9);}
@@ -123,7 +126,26 @@ function render(){
   ctx.beginPath();ctx.moveTo(h.x,h.y);ctx.lineTo(h.x+Math.cos(h.face)*14,h.y+Math.sin(h.face)*14);ctx.stroke();
   ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillStyle='#e8dcb0';ctx.fillText('?',h.x,h.y+4);ctx.globalAlpha=1;}}
  // commando's
- for(const c of S.squad){if(!c.alive)continue;
+ // voertuigen: vrachtwagens en rubberboten (met de hoofden van wie erin zit)
+ for(const v of S.vehicles||[]){ctx.save();ctx.translate(v.x,v.y);ctx.rotate(v.face);
+  if(v.kind==='boat'){ctx.fillStyle='rgba(255,255,255,.12)';ctx.beginPath();ctx.ellipse(-4,0,26,13,0,0,TAU);ctx.fill();
+   ctx.fillStyle='#2b2f30';ctx.beginPath();ctx.ellipse(0,0,22,10,0,0,TAU);ctx.fill();ctx.fillStyle='#3c4244';ctx.beginPath();ctx.ellipse(1,0,17,6.5,0,0,TAU);ctx.fill();
+   ctx.strokeStyle='#1a1d1e';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,0,22,10,0,0,TAU);ctx.stroke();ctx.fillStyle='#5a5246';ctx.fillRect(-4,-6.5,2,13);
+   const crew=[v.driver,...v.pass].filter(Boolean);crew.forEach((c,i)=>{const px=-11+i*8;ctx.fillStyle=css(c.ring);circ(ctx,px,0,4.2);ctx.fillStyle='#2a2622';circ(ctx,px,0,3);});
+   if(v.driver){ctx.strokeStyle='#6a5a40';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-14,-12+Math.sin(now*5)*3);ctx.lineTo(-8,12-Math.sin(now*5)*3);ctx.stroke();}}
+  else{ctx.fillStyle='rgba(0,0,0,.32)';ctx.fillRect(-42,-9,90,24);paintTruck(ctx,{x:-1.5,y:-.5});
+   const n=(v.driver?1:0)+v.pass.length;if(n){ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='bold 10px sans-serif';ctx.textAlign='center';ctx.fillText(String(n),-10,4);}}
+  ctx.restore();
+  if(v.driver||v.pass.length){ctx.strokeStyle=css((v.driver||v.pass[0]).ring,.7);ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.ellipse(v.x,v.y,v.kind==='boat'?28:52,v.kind==='boat'?16:24,v.face,0,TAU);ctx.stroke();ctx.setLineDash([]);}}
+ for(const c of S.squad){if(!c.alive||c.inVeh)continue;
+  if(c.inWater){ // zwemmend of duikend: alleen kringen, hoofd en armen
+   const k=(now*1.4)%1;ctx.strokeStyle=`rgba(220,235,240,${.35*(1-k)})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(c.x,c.y,6+k*12,0,TAU);ctx.stroke();
+   ctx.strokeStyle=css(c.ring,.75);ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(c.x,c.y,11,8,0,0,TAU);ctx.stroke();
+   if(c.diving){ctx.globalAlpha=.3;ctx.fillStyle='#0e1a20';ctx.beginPath();ctx.ellipse(c.x,c.y,9,4,c.face,0,TAU);ctx.fill();ctx.globalAlpha=1;
+    if(Math.random()<.2)S.particles.push({x:c.x+(Math.random()-.5)*6,y:c.y+(Math.random()-.5)*6,vx:0,vy:-6,life:.6,max:.6,size:1.6,type:'spark'});}
+   else{ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.face);const sw=Math.sin((c.walk||0)*.15)*4;ctx.strokeStyle=css(c.uni);ctx.lineWidth=2.4;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(1,-3);ctx.lineTo(6+sw,-7);ctx.moveTo(1,3);ctx.lineTo(6-sw,7);ctx.stroke();ctx.fillStyle='#1c2226';circ(ctx,0,0,4.6);ctx.fillStyle='rgba(140,190,210,.55)';ctx.beginPath();ctx.ellipse(2.8,0,1.6,3,0,0,TAU);ctx.fill();ctx.restore();}
+   continue;}
   ctx.strokeStyle=css(c.ring,.75);ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(c.x,c.y+2,12.5,9.5,0,0,TAU);ctx.stroke();
   if(c.drag)drawCorpse(c.drag,[116,122,110],'guard');
   const hid=c.crouch&&inBush(c)||inSafe(c);if(hid)ctx.globalAlpha=.55;

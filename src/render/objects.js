@@ -26,7 +26,6 @@ function collectObjs(){
  const P=S.M.PROPS||{};
  for(const pd of P.pads||[])L.push({k:'pad',pd,x:0,y:-99,z:0});
  if(P.pipes)L.push({k:'pipes',x:0,y:0,z:0});
- for(const tr of P.trucks||[])L.push({k:'truck',tr,x:(tr.x+1.5)*T,y:(tr.y+.5)*T,z:3});
  for(const gt of P.gates||[])L.push({k:'gate',x:gt.x*T,y:gt.y*T,z:2});
  for(const m of P.moored||[])L.push({k:'moored',m,x:m.x*T,y:m.y*T,z:0});
  for(const wg of P.wagons||[])L.push({k:'wagon',wg,x:(wg.x+wg.len/2)*T,y:(wg.y+.5)*T,z:3});
@@ -104,10 +103,10 @@ function paintObj(g,o){
     const gr=g.createLinearGradient(bx,by-4,bx,by+4);gr.addColorStop(0,'#cdb88a');gr.addColorStop(1,'#8f7a54');g.fillStyle=gr;rrect(g,bx,by-3.5,11,7.5,3.5);g.fill();
     g.strokeStyle='rgba(60,48,30,.5)';g.lineWidth=.7;g.stroke();g.beginPath();g.moveTo(bx+5.5,by-3);g.lineTo(bx+5.5,by+3.5);g.stroke();}
    g.restore();break;}
-  case'barrel':{const rust=hash(o.s,2,2)>.5,c=rust?[120,62,40]:[70,84,58];
+  case'barrel':{const c=[168,46,34];
    const gr=g.createRadialGradient(x-3,y-3,1,x,y,8);gr.addColorStop(0,css(shC(c,30)));gr.addColorStop(1,css(shC(c,-25)));g.fillStyle=gr;circ(g,x,y,8);
    g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=1;g.beginPath();g.arc(x,y,8,0,TAU);g.stroke();g.beginPath();g.arc(x,y,5.5,0,TAU);g.stroke();
-   g.fillStyle='#222';circ(g,x+3,y-2,1.3);break;}
+   g.fillStyle='#e8c440';g.beginPath();g.moveTo(x,y-4);g.lineTo(x+3.4,y+2.4);g.lineTo(x-3.4,y+2.4);g.closePath();g.fill();g.fillStyle='#2a1a12';g.fillRect(x-.5,y-1.8,1,2.4);g.fillStyle='#222';circ(g,x+4.6,y-3.4,1.2);break;}
   case'fence':{const fz=(a,b)=>inb(a,b)&&(S.map[b][a]==='f'||S.map[b][a]==='x');
    for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){if(!fz(o.tx+dx,o.ty+dy))continue;
     const ex=x+dx*16,ey=y+dy*16;

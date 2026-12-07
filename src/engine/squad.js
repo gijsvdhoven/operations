@@ -2,7 +2,7 @@
 import {S} from '../state.js';
 import {sfx} from '../audio.js';
 import {FOV,PI,T,angDiff,angTo,clamp,dist,inBush,inb,tAt,tileOf} from '../core.js';
-import {spark} from './effects.js';
+import {explodeBarrel,spark} from './effects.js';
 import {alarm,goAlert,killGuard,makeNoise,spotted} from './guards.js';
 import {los,moveAlong,pathWorld} from './path.js';
 import {footR,inSafe,isLit} from './vision.js';
@@ -26,6 +26,9 @@ const AB={
  order:{label:'Order',icon:'order',hint:'Tik op de bewaker die de valse order krijgt',hint2:'Tik nu op de plek waar hij heen moet'},
  lights:{label:'Licht uit',icon:'bulbOff',hint:'Tik op een lamp, een wachttoren of een aggregaat'},
  trap:{label:'Draad',icon:'trap',hint:'Tik waar Daan de struikeldraad moet spannen'},
+ drive:{label:'Rijden',icon:'truck',hint:'Tik op een vrachtwagen om in te stappen'},
+ engine:{label:'Motor',icon:'engine',hint:'Tik op een geparkeerde vrachtwagen om de motor te starten'},
+ dive:{label:'Duiken',icon:'dive',instant:true,hint:''},
 };
 function hitChance(c,g,w){
  const d=dist(c,g)/T;let p;
@@ -38,10 +41,17 @@ function hitChance(c,g,w){
 }
 function updateCommando(c,dt){
  if(!c.alive)return;
+ if(c.inVeh){c.task=null;c.path=[];return;}
+ // zwemmen en duiken (alleen de marinier)
+ c.inWater=!!c.swim&&tAt(c)==='~';
+ if(!c.inWater&&c.diving){c.diving=false;}
+ if(c.diving){c.breath-=dt;if(c.breath<=0){c.diving=false;c.cool.dive=4;sfx.splash();toast(`${c.name} moet even boven water komen`);}}
+ if(c.inWater&&c.wasDry){sfx.splash();}c.wasDry=!c.inWater;
  c.hurt=Math.max(0,c.hurt-dt);c.cd=Math.max(0,c.cd-dt);for(const k in c.cool)c.cool[k]=Math.max(0,c.cool[k]-dt);
  const wound=[0,.7,.85,1][Math.max(0,c.hp)];
  if(c.run&&(c.crouch||!c.path.length))c.run=false;
  let speed=(c.drag?c.dragSpd*(c.run?1.4:1):c.crouch?50:c.run?132:84)*wound*(c.drag?1:c.spd||1);
+ if(c.inWater)speed=c.diving?40:48;
  const t=c.task;
  if(t&&!updateSpecialTask(c,t,dt)){
   if(t.type==='knife'){const g=t.target;
@@ -78,6 +88,7 @@ function updateCommando(c,dt){
 // Mes: geen klik maar een worsteling. Van achteren en gebukt is het kort en vrij stil;
 // van voren duurt het langer, schreeuwt de bewaker om hulp en kun je gewond raken.
 function startStruggle(c,g){
+ if(c.inWater){c.task={type:'struggle',target:g,t:0,dur:.9,front:false,noise:.7,nT:.3,drown:true};g.grappled=c;g.path=[];sfx.splash();updateUI();return;}
  const a=Math.abs(angDiff(angTo(g,c),g.face)),front=(a<g.fov/2&&g.state!=='post')||a<.6||g.state==='alert'||g.state==='search';
  const sneak=!front&&c.crouch,dur=(front?2.2:sneak?1:1.5)+(c.hp<3?.4:0)+(g.dog?.2:0);
  c.task={type:'struggle',target:g,t:0,dur,front,noise:front?3:sneak?1.2:2,nT:0};g.grappled=c;g.path=[];
@@ -88,6 +99,7 @@ function startStruggle(c,g){
 }
 function finishStruggle(c,g,t){
  g.grappled=null;
+ if(t.drown){killGuard(g);g.x=c.x;g.y=c.y;g.floating=true;g.ft=3;sfx.splash();toast(`${c.name} trekt een bewaker onder water. Er blijft geen lichaam achter.`);return;}
  const hurtP=t.front?(g.dog?.55:.35):t.noise>1.5?.08:0;
  if(Math.random()<hurtP){toast(`${c.name} raakt gewond in de worsteling`,true);hurt(c);if(!c.alive)return;}
  knifeKill(c,g,true);
@@ -103,6 +115,9 @@ function knifeKill(c,g,quiet){
  else toast(`${c.name} heeft ${g.dog?'een waakhond':'een bewaker'} stil uitgeschakeld`);
 }
 function fireAt(c,g,w){
+ if(g.barrel){const range=AB[w].range*T;if(dist(c,g)>range||!los(c.x,c.y,g.x,g.y)){toast('Vat uit zicht, schot afgebroken',true);return;}
+  c.ammo--;S.tracers.push({x1:c.x,y1:c.y,x2:g.x,y2:g.y,t:.12});w==='rifle'?sfx.rifle():sfx.pistol();
+  if(Math.random()<(w==='rifle'?.95:.85)){explodeBarrel(g.tx,g.ty);toast(`Raak, het vat ontploft. Nog ${c.ammo} kogel${c.ammo===1?'':'s'}.`);}else toast('Mis!',true);return;}
  const range=AB[w].range*T;
  if(dist(c,g)>range||!los(c.x,c.y,g.x,g.y)){toast('Doel uit zicht, schot afgebroken',true);return;}
  c.ammo--;const p=hitChance(c,g,w),hit=Math.random()<p,a=angTo(c,g);

@@ -5,7 +5,7 @@ import {team} from './team.js';
 import {blob,boulders,clearGuardPaths,fenceRect,hedge,layRoads,newMap,paintWater,placeBridge,placeVBridge,rect,setT,underRect,vegetate} from '../engine/mapkit.js';
 
 const W=68,H=46;
-const STARTS=[[3,41],[2,42],[4,42],[3,43]];
+const STARTS=[[3,41],[2,42],[4,42],[3,43],[4,40]];
 const VAART={kind:'river',cx:y=>40+1.2*Math.sin(y*.11+.6)+.3*Math.sin(y*.37),hw:()=>1.7};
 const WETERING={kind:'hriver',cy:x=>31+1.4*Math.sin(x*.12)+.3*Math.sin(x*.41),hw:()=>.85,x0:-1,x1:39.5};
 const WATER=[VAART,WETERING,{kind:'pond',x:57,y:39,r:2,s:1.2},{kind:'pond',x:9,y:12,r:1.6,s:.4}];
@@ -20,7 +20,7 @@ const BUILDINGS=[
  {x0:62,y0:30,x1:65,y1:33,roof:'tiles',ridge:'v',door:{x:62,y:31.5,s:'w'}},
 ];
 const LAMPS=[{x:49,y:12.6,r:2.4},{x:57,y:18.6,r:2.4},{x:57,y:25.6,r:2.4},{x:44,y:21,r:2.6},{x:44,y:28.6,r:2.6},{x:35.6,y:26,r:2.4},{x:34.5,y:37.6,r:2.2},{x:44,y:8.6,r:2.4},{x:16,y:25.6,r:2.2}];
-const PROPS={racks:[{x:50,y:30}],trucks:[{x:52,y:19},{x:61,y:26}],gates:[{x:52.6,y:19.8}]};
+const PROPS={boats:[{x:5,y:32,face:0}],racks:[{x:50,y:30}],trucks:[{x:52,y:19},{x:61,y:26}],gates:[{x:52.6,y:19.8}]};
 const YARDS=[{ell:[49,13,4.6,2.4]},{rect:[52.5,12.5,62.5,26.5]},{ell:[17,25.6,4.4,2.4]},{ell:[34.6,37.8,3.6,2]},{ell:[63,34,3.4,2.4]}];
 const FIELDS=[
  {rect:[4,4,16,9.6],crop:'wheat',dir:'h'},{rect:[18,4,30,9.6],crop:'green',dir:'v'},
@@ -109,8 +109,8 @@ export const MISSION={
  id:'dubbele-dijk',name:'Operatie Dubbele Dijk',time:'Schemering',hard:true,W,H,
  sub:'Blaas beide sluisdeuren op en steel de dijkkaarten. Grote polder, vier man.',
  BRIEF:`<p>De vijand heeft de sluis in de vaart in handen. Met de dijkkaarten uit het dijkhuis kunnen ze de hele polder onder water zetten zodra wij oprukken. Blaas beide sluisdeuren op, dan loopt de polder nu leeg en is het water geen wapen meer. Steel ook de kaarten uit het dijkhuis aan de overkant.</p>
-<p>Het gebied is groot. Langs de vaart lopen patrouilles op beide dijken, en twee zoeklichttorens houden de sluis in de gaten. Noor verkent vooruit, Lotte dekt van ver, Bram doet het stille werk en Jens heeft drie bommen. Ontsnap via het bos in het noordoosten.</p>`,
- COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['bram','lotte','jens','noor']),START_CAM:[8,38],
+<p>Het gebied is groot. Langs de vaart lopen patrouilles op beide dijken, en twee zoeklichttorens houden de sluis in de gaten. Noor verkent vooruit, Lotte dekt van ver, Bram doet het stille werk en Jens heeft drie bommen. Sanne kan door de vaart zwemmen naar de sluisdeuren, en op de wetering ligt een rubberboot. Ontsnap via het bos in het noordoosten.</p>`,
+ COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['bram','lotte','jens','noor','sanne']),START_CAM:[8,38],
  POSTNAMES:['brug west','brug oost','sluistoren','sluis west','sluis oost','westdijk','oostdijk','depot','depotplein','depotpoort','dijkhuis','boerderij','akkerweg','polderweg','gemaal','wetering','zuidakkers','zuidhoeve','poldertoren','westpolder','noordbos','kruispunt','loods'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,FIELDS,GUARD_FAR:7.5,RADIO:40,
  NOISE:[{x:34.5,y:35,r:4}],

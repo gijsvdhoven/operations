@@ -4,6 +4,7 @@ import {sfx} from '../audio.js';
 import {T,clamp,dist} from '../core.js';
 import {mode,visibleToTeam} from './sight.js';
 import {cam} from '../render/camera.js';
+import {engineNoise} from './vehicles.js';
 
 // ---- zichtbare geluiden ----
 // k: 'step' (voetstap), 'heard' (stap van een bewaker die je niet ziet), 'bark' of een makeNoise-soort.
@@ -15,6 +16,7 @@ function updateRings(dt){for(let i=S.rings.length-1;i>=0;i--){const g=S.rings[i]
 function noiseSources(){
  const L=[];for(const g of S.gens||[])if(g.on)L.push({x:(g.x+.5)*T,y:(g.y+.5)*T,r:4});
  for(const n of S.M.NOISE||[])L.push({x:n.x*T,y:n.y*T,r:n.r});
+ L.push(...engineNoise());
  return L;
 }
 const masked=p=>noiseSources().some(n=>dist(p,n)<n.r*T);

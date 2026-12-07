@@ -5,7 +5,7 @@ import {team} from './team.js';
 import {blob,boulders,clearGuardPaths,fenceRect,layRoads,newMap,paintWater,placeVBridge,rect,setT,underRect,vegetate} from '../engine/mapkit.js';
 
 const W=68,H=46;
-const STARTS=[[3,30],[2,31],[4,31],[3,32],[2,29]];
+const STARTS=[[3,30],[2,31],[4,31],[3,32],[2,29],[4,29]];
 const BEEK={kind:'hriver',cy:x=>39.5+1.3*Math.sin(x*.14+.3)+.4*Math.sin(x*.5),hw:()=>.8,x0:-1,x1:69};
 const WATER=[BEEK,{kind:'pond',x:27,y:10,r:1.6,s:.8}];
 const BUILDINGS=[
@@ -99,8 +99,8 @@ export const MISSION={
  id:'ijzeren-woud',name:'Operatie IJzeren Woud',time:'Nacht',hard:true,W,H,
  sub:'Brandstofdepot, gevangenkamp en zendmast diep in het bos. Vijf man.',
  BRIEF:`<p>Diep in het bos ligt een brandstofdepot dat de hele vijandelijke divisie bevoorraadt. Blaas alle drie de tanks op. In een kamp ten noordwesten zit verzetsman Wim gevangen, en op de heuvel in het noordoosten staat een zendmast die het depot met het hoofdkwartier verbindt. Haal Wim eruit en leg de mast plat.</p>
-<p>Het depot is fel verlicht. De schijnwerpers hangen aan een aggregaat in de zuidwesthoek, en op drie torens draaien zoeklichten. Daan saboteert het licht, Mira houdt de radio stil, Lotte dekt, Bram doet het mes en Jens heeft drie bommen. Ga daarna over de beek naar het ophaalpunt in het zuidoosten.</p>`,
- COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['bram','lotte','jens','daan','mira']),START_CAM:[8,28],
+<p>Het depot is fel verlicht. De schijnwerpers hangen aan een aggregaat in de zuidwesthoek, en op drie torens draaien zoeklichten. Daan saboteert het licht, Mira houdt de radio stil, Lotte dekt, Bram doet het mes, Jens heeft drie bommen en Ruben rijdt als het moet een vrachtwagen het depot in. Ga daarna over de beek naar het ophaalpunt in het zuidoosten.</p>`,
+ COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['bram','lotte','jens','daan','mira','ruben']),START_CAM:[8,28],
  POSTNAMES:['toren west','toren oost','depotpoort noord','depotpoort zuid','depot noord','depot zuid','tussen de tanks','depotpoort oost','kamp','kamppoort','barak','kamptoren','kampweg','bosweg','boswachterij','vijverpad','mast','mastomheining','heuvelweg','zuidweg','schuur','beekbrug oost','beekbrug west','zuidbos','noordbos','open plek','oostrand'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,GUARD_FAR:7,RADIO:35,
  AMBIENT:{dark:'rgba(6,12,30,.64)',mini:'rgba(10,16,36,.32)',fog:0},

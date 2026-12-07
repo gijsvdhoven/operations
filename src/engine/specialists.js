@@ -7,6 +7,7 @@ import {los,pathWorld} from './path.js';
 import {spark} from './effects.js';
 import {toast,updateUI} from '../ui.js';
 import {updateDress} from './disguise.js';
+import {board,engineTask} from './vehicles.js';
 
 const SCOPE_R=4.5,SCOPE_T=7,JAM_T=25,ORDER_T=14;
 
@@ -98,6 +99,8 @@ function updateTraps(){
 // Taken per frame. Geeft true terug als de taak is afgehandeld.
 function updateSpecialTask(c,t,dt){
  if(t.type==='dress'){updateDress(c,t,dt);return true;}
+ if(t.type==='engine'){engineTask(c,t,dt);return true;}
+ if(t.type==='board'){if(!c.path.length||dist(c,t.v)<(t.v.kind==='boat'?1.9:1.7)*T){c.path=[];if(dist(c,t.v)<(t.v.kind==='boat'?2.4:2)*T)board(c,t.v);else c.task=null;}return true;}
  if(t.type==='scope'){
   t.t-=dt;c.face=angTo(c,t.at);
   for(const g of S.guards)if(g.alive&&dist(g,t.at)<SCOPE_R*T)g.peekT=.3;

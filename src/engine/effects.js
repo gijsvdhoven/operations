@@ -25,8 +25,16 @@ function explode(x,y,r,big){
   if(Math.hypot(cx-x,cy-y)<(r+.3+t.w/2)*T){t.destroyed=true;k++;S.timers.push({t:.25*k,fn:()=>{rect(t.x,t.y,t.x+t.w-1,t.y+t.h-1,'r');renderObjects();explode(cx,cy,t.kind==='tank'?3.2:2.4,true);}});
    const left=S.tanks.filter(o=>o.group===t.group&&!o.destroyed).length;
    if(!left){completeObjective(t.group);const f=S.M.onGroupDone&&S.M.onGroupDone[t.group];if(f)S.timers.push({t:.5,fn:()=>{f();renderObjects();}});}else S.timers.push({t:.6,fn:()=>toast(`Raak! Nog ${left} te gaan.`)});}}
+ // brandstofvaten in de buurt gaan mee
+ const R=Math.ceil(r+1),cx0=Math.floor(x/T),cy0=Math.floor(y/T);
+ for(let ty=cy0-R;ty<=cy0+R;ty++)for(let tx=cx0-R;tx<=cx0+R;tx++){if(!S.map[ty]||S.map[ty][tx]!=='o')continue;
+  if(Math.hypot((tx+.5)*T-x,(ty+.5)*T-y)<(r+.6)*T){S.map[ty][tx]='x';S.timers.push({t:.15+Math.random()*.2,fn:()=>barrelBoom(tx,ty)});}}
  makeNoise(x,y,big?18:15,'explosion');
 }
+// Brandstofvat: een kleine maar dodelijke explosie (1,9 tegel), die andere vaten en doelen meeneemt.
+function explodeBarrel(tx,ty){if(!S.map[ty]||S.map[ty][tx]!=='o')return;S.map[ty][tx]='x';barrelBoom(tx,ty);}
+function barrelBoom(tx,ty){S.map[ty][tx]='r';renderObjects();explode((tx+.5)*T,(ty+.5)*T,1.9,false);
+ for(let i=0;i<10;i++)S.particles.push({x:(tx+.5)*T,y:(ty+.5)*T,vx:(Math.random()-.5)*120,vy:(Math.random()-.5)*120,life:1.4,max:1.4,size:6,type:'fire'});}
 function spark(x,y){S.particles.push({x,y,vx:(Math.random()-.5)*90,vy:(Math.random()-.5)*90,life:.25,max:.25,size:1.6,type:'spark'});}
 
-export {explode,spark};
+export {explode,explodeBarrel,spark};

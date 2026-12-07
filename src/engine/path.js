@@ -1,5 +1,10 @@
 // A*-padvinding, bewegen en zichtlijnen
-import {H,T,W,angDiff,seeThrough,tileOf,walkW,walkable} from '../core.js';
+import {H,T,W,angDiff,inb,seeThrough,tileOf,walkable as walkLand} from '../core.js';
+import {S} from '../state.js';
+// Zwemmers (de marinier) mogen ook door water; pathWorld zet dit per aanroep.
+let SWIM=false,BOAT=false;
+const walkable=(x,y)=>BOAT?inb(x,y)&&'~B'.includes(S.map[y][x]):walkLand(x,y)||(SWIM&&inb(x,y)&&S.map[y][x]==='~');
+const walkW=(x,y)=>walkable(Math.floor(x/T),Math.floor(y/T));
 import {last} from '../main.js';
 
 const DIRS=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.4142],[1,-1,1.4142],[-1,1,1.4142],[-1,-1,1.4142]];
@@ -35,6 +40,9 @@ function clearLine(a,b){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<1)r
  for(let i=1;i<=n;i++){const x=a.x+dx*i/n,y=a.y+dy*i/n;if(!walkW(x,y)||!walkW(x+px,y+py)||!walkW(x-px,y-py))return false;}
  return true;}
 function pathWorld(e,dest){
+ SWIM=!!e.swim;BOAT=e.kind==='boat';try{return pathWorld0(e,dest);}finally{SWIM=BOAT=false;}
+}
+function pathWorld0(e,dest){
  const[sx,sy]=tileOf(e),[tx,ty]=tileOf(dest);const exact=walkable(tx,ty);
  const p=astar(sx,sy,tx,ty);if(!p)return null;
  const pts=p.map(([x,y])=>({x:(x+.5)*T,y:(y+.5)*T}));

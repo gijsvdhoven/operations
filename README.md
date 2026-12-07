@@ -53,6 +53,8 @@ Doelen en het ophaalpunt zijn in elke modus zichtbaar.
 | **Jens** | Genist | Tijdbommen, hek doorknippen. |
 | **Noor** | Verkenner | Verrekijker: kijkt 7 seconden in een gebied tot 16 tegels ver, ook in het donker, en toont daar de kijkkegels. Lokroep: een vogelroep lokt precies één bewaker naar een plek, zonder argwaan. Loopt het snelst. |
 | **Mira** | Radiotelegrafiste | Storen (2×): 25 seconden geen radio, dus geen paraatheid na een gevonden lichaam, geen radiocontrole en alarm blijft lokaal. Valse order (3×): stuur een bewaker naar een plek waar hij even post. |
+| **Ruben** | Chauffeur | Rijden: stap in een vijandelijke vrachtwagen (`PROPS.trucks`) en rijd waar je wilt; bewakers kijken niet naar hun eigen wagen. Tot vier anderen verstoppen zich in de laadbak. Motor starten: 25 s lawaai als dekking, maar een bewaker komt kijken. |
+| **Sanne** | Marinier | Zwemmen (alleen van dichtbij te zien, geen voetstappen), duiken (10 s onzichtbaar), rubberboot besturen (`PROPS.boats`, drie passagiers). Mes: op het land een worsteling, vanuit het water trekt ze een bewaker onder water, zonder lichaam. |
 | **Daan** | Monteur | Licht uit: saboteer een lamp, het zoeklicht van een toren of een aggregaat (dan gaan alle lampen op dat net uit). Een bewaker in de buurt komt kijken. Struikeldraad (3×): een bewaker die erover loopt, valt stil uit. |
 
 Elke missie kiest zijn eigen team. In de briefing staat wie er meegaat en wat ze kunnen.
@@ -65,6 +67,7 @@ Elke missie kiest zijn eigen team. In de briefing staat wie er meegaat en wat ze
 - **Dekking:** gebukt in bosjes, hoog gras of riet ben je verborgen (behalve van heel dichtbij). Langs al het water groeit automatisch een rietkraag; met `GRASS:[[x,y,r],...]` leg je extra plukken hoog gras.
 - **Sluiproutes:** elke missie is nagemeten op een route waarlangs je gebukt ongezien bij elk doel en bij het ophaalpunt komt. Je moet soms wel op je moment wachten, maar je hoeft niemand dood te maken. Er staan geen wachtposten meer pal op een doel.
 - **Verkleden** (alleen Noor en Mira): uniform van een uitgeschakelde bewaker of van een kledingrek (`PROPS.racks`, 2 uniformen per rek) aantrekken duurt 2 s. Rechtop en rustig lopend negeren bewakers je; binnen 1,7 tegel groeit langzaam argwaan. Bukken, rennen, slepen en taken (behalve de verrekijker) vallen op, honden laten zich niet foppen, en wie ontdekt wordt verliest de vermomming. Met een rek kun je vermomd spelen zonder iemand uit te schakelen.
+- **Brandstofvaten:** de rode vaten ontploffen (1,9 tegel) als je erop schiet of als er een explosie in de buurt is, en nemen andere vaten en doelen mee.
 - **Sterren:** per missie maximaal drie: gehaald, nooit ontdekt en niemand uitgeschakeld. Alle drie geeft de titel *Spook*. Het alarm na het opblazen van een doel telt niet als ontdekt. De beste score per missie staat in het menu (opgeslagen in de browser).
 - **Rennen:** dubbel tikken op dezelfde plek. Snel, maar overal goed te horen.
 - **Lawaai als dekking:** rond aggregaten en bronnen in `NOISE` (motor, molen, gemaal) hoort niemand je voetstappen.
@@ -108,6 +111,7 @@ src/engine/
   update.js             spelstap per frame, einde missie
   mapkit.js             hulpjes voor kaartbouw (rechthoeken, splines)
   specialists.js        vaardigheden van Noor, Mira en Daan, lampen als speltoestand, struikeldraden
+  vehicles.js           vrachtwagens en rubberboten: instappen, rijden en varen, motorlawaai
   disguise.js           verkleden: kledingrekken, uniform aan- en uittrekken, wanneer bewakers je doorhebben
   sound.js              geluidskringen, lawaai als dekking, bewakers horen (stereo), waakhonden
 src/render/

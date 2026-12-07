@@ -5,7 +5,7 @@ import {team} from './team.js';
 import {blob,boulders,clearGuardPaths,fenceRect,hedge,layRoads,newMap,paintWater,placeBridge,rect,setT,underRect,vegetate} from '../engine/mapkit.js';
 
 const W=68,H=46;
-const STARTS=[[3,4],[2,5],[4,5],[3,6],[5,4]];
+const STARTS=[[3,4],[2,5],[4,5],[3,6],[5,4],[5,6]];
 const BEKKEN={kind:'hriver',cy:x=>39.4+.5*Math.sin(x*.09),hw:x=>3.1+.3*Math.sin(x*.21)};
 const DOK={kind:'river',cx:y=>33.5+.3*Math.sin(y*.3),hw:()=>2.1,y0:15.5,y1:40};
 const WATER=[BEKKEN,DOK];
@@ -25,7 +25,7 @@ const LAMPS=[
  {x:46,y:22,r:2.8,grid:'olie'},{x:52,y:22,r:2.8,grid:'olie'},{x:46,y:29.2,r:2.8,grid:'olie'},{x:52,y:29.2,r:2.8,grid:'olie'},{x:57.6,y:25.6,r:2.4,grid:'olie'},
  {x:25.5,y:12.6,r:2.4},{x:43,y:10.6,r:2.4},{x:9.5,y:29.6,r:2.2},{x:19.5,y:29.6,r:2.2},{x:27,y:21.6,r:2},{x:30.6,y:20,r:2.2},{x:36.6,y:20,r:2.2},
 ];
-const PROPS={racks:[{x:43,y:18}],
+const PROPS={boats:[{x:32,y:16,face:Math.PI/2}],racks:[{x:43,y:18}],
  cranes:[{x:8,y:34,a:PI/2,len:2.8},{x:22,y:34,a:PI/2+.2,len:2.6},{x:39,y:34,a:PI/2-.15,len:2.6}],
  moored:[{x:14.5,y:37.2,len:3.4,a:.04,col:'#3e4b52'},{x:29,y:37.4,len:3,a:-.06,col:'#4d3a2a'},{x:47,y:37.4,len:4,a:.03,col:'#3a4248'},{x:33.6,y:24,len:3,a:PI/2,col:'#5b4632'}],
  trucks:[{x:30,y:14},{x:37,y:22}],gens:[{x:45,y:26,grid:'olie'}],gates:[{x:43.6,y:19.6}],
@@ -104,8 +104,8 @@ export const MISSION={
  id:'havenlicht',name:'Operatie Havenlicht',time:'Nacht',hard:true,W,H,
  sub:'Steel de konvooiroutes en blaas de olieterminal op in een grote haven. Vijf man.',
  BRIEF:`<p>Vanuit deze haven vertrekken de bevoorradingskonvooien. In het havenkantoor liggen de routes van de komende maand. Steel ze, en blaas daarna alle vijf de olietanks van de terminal aan de oostkant op. Een boot wacht aan de steiger helemaal in het oosten.</p>
-<p>De kade is fel verlicht en er staan drie zoeklichttorens. De terminal heeft een eigen aggregaat. Noor verkent, Daan doet het licht, Lotte dekt van ver, Bram doet het stille werk en Jens heeft vier bommen. Eén goed geplaatste bom kan meerdere tanks tegelijk raken.</p>`,
- COMMANDO_DEFS:team(STARTS,{jens:{bombs:4}},['bram','lotte','jens','daan','noor']),START_CAM:[8,8],
+<p>De kade is fel verlicht en er staan drie zoeklichttorens. De terminal heeft een eigen aggregaat. Daan doet het licht, Lotte dekt van ver, Bram doet het stille werk en Jens heeft vier bommen. Sanne zwemt of vaart met de rubberboot door het dok, en Ruben kan een van de vrachtwagens nemen. Eén goed geplaatste bom kan meerdere tanks tegelijk raken.</p>`,
+ COMMANDO_DEFS:team(STARTS,{jens:{bombs:4}},['bram','lotte','jens','daan','sanne','ruben']),START_CAM:[8,8],
  POSTNAMES:['havenkantoor','kantoorhoek','stadsrand','westkade','oostkade','dokbrug west','dokbrug oost','ophaalbrug west','ophaalbrug oost','terminalpoort','toren terminal','toren steiger','terminal','tussen de tanks','barak','noordweg','pakhuizen','pakhuisdeur','pakhuisstraat','westweg','loods','oostwacht','oostpad','steiger','dokkade west','dokkade oost','stadshuis','kadetoren'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,GUARD_FAR:7.5,RADIO:35,
  NOISE:[{x:47,y:36.4,r:3.6},{x:9,y:35,r:2.6}],

@@ -26,7 +26,11 @@ function visZone(g,x,y,low,hidden,lit){
 function inSpot(g,c){return g.tower&&g.alive&&!g.lightOff&&dist(c,g.spot)<1.35*T&&!(c.crouch&&inBush(c))&&los(g.x,g.y,c.x,c.y);}
 // In de schuilplaats bij het startpunt ziet en hoort niemand je (ook lichamen niet).
 const inSafe=p=>!!S.safe&&p.x>=S.safe.x0*T&&p.x<(S.safe.x1+1)*T&&p.y>=S.safe.y0*T&&p.y<(S.safe.y1+1)*T;
-function seeCommando(g,c){if(inSafe(c))return 0;if(g.dog&&dist(g,c)<SMELL*T&&los(g.x,g.y,c.x,c.y))return 2;let z=visZone(g,c.x,c.y,c.crouch&&!c.drag,inBush(c),isLit(c));if(!z&&inSpot(g,c))z=2;return z;}
+function seeCommando(g,c){if(inSafe(c))return 0;
+ // in een vrachtwagen ben je onzichtbaar; in een boot of zwemmend laag op het water (alleen van dichtbij of in het licht)
+ if(c.inVeh&&c.inVeh.kind==='truck')return 0;if(c.diving)return 0;
+ if(c.inWater||c.inVeh)return visZone(g,c.x,c.y,true,true,isLit(c));
+ if(g.dog&&dist(g,c)<SMELL*T&&los(g.x,g.y,c.x,c.y))return 2;let z=visZone(g,c.x,c.y,c.crouch&&!c.drag,inBush(c),isLit(c));if(!z&&inSpot(g,c))z=2;return z;}
 function seeBody(g,o){
  if(o.tower||o.floating||o.dragged||inSafe(o))return false;
  if(g.dog&&dist(g,o)<3*T&&los(g.x,g.y,o.x,o.y))return true;
@@ -35,7 +39,7 @@ function seeBody(g,o){
  return g.tower&&g.alive&&!g.lightOff&&dist(o,g.spot)<1.35*T&&!inBush(o)&&los(g.x,g.y,o.x,o.y);
 }
 function footR(c){
- if(!c.moving||inSafe(c)||masked(c))return 0;
+ if(!c.moving||c.inVeh||c.inWater||inSafe(c)||masked(c))return 0;
  if(c.run)return c.drag?4:3.6;
  const t=tAt(c),[x,y]=tileOf(c),hard='=,BE'.includes(t)||(inb(x,y)&&S.under[y][x]==='d');
  if(c.crouch)return hard?.9:0;

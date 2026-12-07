@@ -4,7 +4,7 @@ import {H,PI,T,W,hash} from '../core.js';
 import {team} from './team.js';
 import {blob,boulders,clearGuardPaths,fenceRect,hedge,layRoads,newMap,paintWater,placeBridge,rect,setT,underRect,vegetate} from '../engine/mapkit.js';
 
-const STARTS=[[4,28],[3,29],[5,29]];
+const STARTS=[[4,28],[3,29],[5,29],[4,30]];
 const RIV={kind:'river',cx:y=>17+2*Math.sin(y*.33+1.2)+.8*Math.sin(y*.71+.3),hw:y=>1.05+.28*Math.sin(y*.27+2)};
 const WATER=[RIV,{kind:'pond',x:21.6,y:15.2,r:1.5,s:3},{kind:'pond',x:7.4,y:11.4,r:1.25,s:9}];
 const BUILDINGS=[
@@ -75,8 +75,9 @@ function buildMap(){
 export const MISSION={
  id:'zwarte-rivier',name:'Operatie Zwarte Rivier',time:'Schemering',
  sub:'Blaas het brandstofdepot op en ontsnap met de rubberboot.',
- BRIEF:`<p>Schemering. Aan de overkant van de rivier ligt een brandstofdepot dat het front bevoorraadt. Breng je drie specialisten ongezien achter het hek, blaas de tanks op en ontsnap met de rubberboot.</p>`,
- COMMANDO_DEFS:team(STARTS),START_CAM:[8.5,25],
+ BRIEF:`<p>Schemering. Aan de overkant van de rivier ligt een brandstofdepot dat het front bevoorraadt. Breng je specialisten ongezien achter het hek, blaas de tanks op en ontsnap met de rubberboot.</p>
+<p>Nieuw is <b>Ruben</b>, de chauffeur. In het depot staat een vrachtwagen: bewakers kijken niet naar hun eigen wagen, dus wie in de laadbak zit, rijdt ongezien mee. Een draaiende motor overstemt ook je voetstappen. Pas op voor de rode brandstofvaten: één kogel en ze ontploffen.</p>`,
+ COMMANDO_DEFS:team(STARTS,{},['bram','lotte','jens','ruben']),START_CAM:[8.5,25],
  POSTNAMES:['brug zuid','brug zuid','noordbrug','veldpatrouille','poort','poort','binnenpatrouille','depotpatrouille','hoofdkwartier','noordhoek','wachttoren'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,FIELDS:[],
  AMBIENT:{dark:'rgba(10,16,38,.46)',mini:'rgba(10,16,38,.3)'},

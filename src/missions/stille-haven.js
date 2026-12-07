@@ -4,7 +4,7 @@ import {PI,T} from '../core.js';
 import {team} from './team.js';
 import {blob,boulders,clearGuardPaths,fenceRect,layRoads,newMap,paintWater,placeBridge,rect,setT,underRect,vegetate} from '../engine/mapkit.js';
 
-const STARTS=[[3,3],[2,4],[4,4]];
+const STARTS=[[3,3],[2,4],[4,4],[3,5]];
 const BASIN={kind:'hriver',cy:x=>28.8+.45*Math.sin(x*.21+1),hw:x=>2.4+.25*Math.sin(x*.33)};
 const CANAL={kind:'river',cx:y=>23.5+.7*Math.sin(y*.35+.5),hw:()=>.85,y0:7.4,y1:29};
 const WATER=[BASIN,CANAL,{kind:'pond',x:23.7,y:7.4,r:1.25,s:1}];
@@ -21,7 +21,7 @@ const BUILDINGS=[
 ];
 const LAMPS=[{x:6,y:23.2,r:2.6},{x:12.5,y:23.2,r:2.6},{x:19,y:23.2,r:2.6},{x:27,y:23.2,r:2.8},{x:34,y:23.2,r:2.8},{x:44,y:23.2,r:2.8},
  {x:29.5,y:15.4,r:2.4},{x:35.4,y:12.2,r:2.2},{x:10.9,y:9,r:2.4},{x:10.9,y:17,r:2.4},{x:42,y:9.4,r:2.2}];
-const PROPS={
+const PROPS={boats:[{x:8,y:27}],
  cranes:[{x:30,y:25,a:PI/2,len:2.6},{x:40,y:25,a:PI/2+.25,len:2.4}],
  moored:[{x:14,y:28.6,len:3,a:.05,col:'#4d3a2a'},{x:35.5,y:28.9,len:3.4,a:-.08,col:'#3e4b52'},{x:45.2,y:28.4,len:2.6,a:.1,col:'#5b4632'}],
  trucks:[{x:43,y:13}],
@@ -84,8 +84,9 @@ export const MISSION={
  id:'stille-haven',name:'Operatie Stille Haven',time:'Nacht',
  sub:'Bevrijd radiotelegrafiste Mira en ontsnap per roeiboot.',
  BRIEF:`<p>Nacht in een bezet havendorp. Radiotelegrafiste Mira is gepakt en zit in een omheinde ren achter het tweede pakhuis aan de kade. Knip haar vrij en breng haar naar de roeiboot aan de steiger.</p>
-<p>Zodra je bij haar bent, loopt Mira mee als vierde teamlid. Ze is ongewapend en gewond, dus houd haar uit het zicht. In het donker zien de bewakers minder ver, maar de kade is goed verlicht en er staat een zoeklicht op het eind.</p>`,
- COMMANDO_DEFS:team(STARTS),START_CAM:[8,6],
+<p>Zodra je bij haar bent, loopt Mira mee als vierde teamlid. Ze is ongewapend en gewond, dus houd haar uit het zicht. In het donker zien de bewakers minder ver, maar de kade is goed verlicht en er staat een zoeklicht op het eind.</p>
+<p>Nieuw is <b>Sanne</b>, de marinier. Zij zwemt en duikt, en trekt bewakers aan de waterkant onder water. In de haven ligt een rubberboot die zij kan besturen, met plaats voor drie anderen.</p>`,
+ COMMANDO_DEFS:team(STARTS,{},['bram','lotte','jens','sanne']),START_CAM:[8,6],
  POSTNAMES:['kade west','kanaalbrug','voetbrug','dorpsstraat','havenkantoor','ren','pakhuisstraat','kade oost','kazerne','noordweg','dorpsplein','wachttoren'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,FIELDS:[],GUARD_FAR:6,
  AMBIENT:{dark:'rgba(5,9,26,.6)',mini:'rgba(5,9,26,.42)'},
