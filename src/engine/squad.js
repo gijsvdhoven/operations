@@ -10,13 +10,13 @@ import {renderObjects} from '../render/objects.js';
 import {toast,updateUI} from '../ui.js';
 
 const AB={
- knife:{label:'Mes',icon:'🔪',hint:'Tik op een bewaker. Benader hem gebukt van achteren.'},
- pistol:{label:'Pistool',icon:'🔇',range:5,hint:'Tik op een bewaker binnen de cirkel'},
- rifle:{label:'Geweer',icon:'🎯',range:11,hint:'Tik op een bewaker binnen de cirkel'},
- stone:{label:'Steen',icon:'🪨',range:8,hint:'Tik waar de steen moet landen'},
- bomb:{label:'Bom',icon:'💣',hint:'Tik waar Jens de bom moet planten'},
- cut:{label:'Knippen',icon:'✂️',hint:'Tik op een stuk hek om erdoor te knippen'},
- drag:{label:'Slepen',icon:'🫳',hint:'Tik op een lichaam om het weg te slepen'},
+ knife:{label:'Mes',icon:'knife',hint:'Tik op een bewaker. Benader hem gebukt van achteren.'},
+ pistol:{label:'Pistool',icon:'pistol',range:5,hint:'Tik op een bewaker binnen de cirkel'},
+ rifle:{label:'Geweer',icon:'rifle',range:11,hint:'Tik op een bewaker binnen de cirkel'},
+ stone:{label:'Steen',icon:'stone',range:8,hint:'Tik waar de steen moet landen'},
+ bomb:{label:'Bom',icon:'bomb',hint:'Tik waar Jens de bom moet planten'},
+ cut:{label:'Knippen',icon:'cut',hint:'Tik op een stuk hek om erdoor te knippen'},
+ drag:{label:'Slepen',icon:'drag',hint:'Tik op een lichaam om het weg te slepen'},
 };
 function hitChance(c,g,w){
  const d=dist(c,g)/T;let p;

@@ -8,9 +8,11 @@ import {cam,clampCam,defaultZoom,resize} from './render/camera.js';
 import {renderObjects} from './render/objects.js';
 import {render} from './render/scene.js';
 import {buildTerrain} from './render/terrain.js';
-import {buildSquadUI,setMode,updateUI} from './ui.js';
+import {buildSquadUI,setIcon,setMode,updateUI} from './ui.js';
+import {hydrateIcons} from './icons.js';
 
 S.M=MISSION;
+hydrateIcons();
 function init(){
  S.M.buildMap();if(!S.terrainReady)buildTerrain();renderObjects();
  S.squad=S.M.COMMANDO_DEFS.map(d=>({...d,x:(d.start[0]+.5)*T,y:(d.start[1]+.5)*T,hp:3,crouch:false,path:[],face:-PI/2,alive:true,
@@ -21,7 +23,7 @@ function init(){
  S.stats={kills:0,alarms:0,time:0};S.alarmT=0;S.shake=0;S.radioT=45;
  cam.z=defaultZoom();cam.x=S.M.START_CAM[0]*T;cam.y=S.M.START_CAM[1]*T;clampCam();
  buildSquadUI();setMode(null);updateUI();$('objTx').innerHTML='<b>Doel</b> Blaas het brandstofdepot op';
- $('paused').style.display='none';$('bPause').textContent='❚❚';
+ $('paused').style.display='none';setIcon($('bPause'),'pause');
 }
 
 let last=performance.now();

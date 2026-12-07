@@ -4,9 +4,9 @@ import {H,PI,T,W,hash,inb,mulberry32,vnoise,walkable} from '../core.js';
 import {catmull,distPL,rect,setT} from '../engine/mapkit.js';
 
 const COMMANDO_DEFS=[
- {id:'bram',name:'Bram',role:'Soldaat',icon:'🔪',ring:[150,220,90],uni:[84,112,58],trim:[46,62,32],head:'beret',gun:'pistol',start:[4,28],ab:['knife','pistol'],ammo:3,dragSpd:48},
- {id:'lotte',name:'Lotte',role:'Sluipschutter',icon:'🎯',short:'Schutter',ring:[240,200,90],uni:[128,112,72],trim:[84,70,42],head:'hood',gun:'sniper',start:[3,29],ab:['rifle','stone'],ammo:5,dragSpd:34},
- {id:'jens',name:'Jens',role:'Genist',icon:'💣',ring:[110,200,230],uni:[70,96,80],trim:[38,56,46],head:'helmet',gun:'smg',start:[5,29],ab:['bomb','cut'],ammo:0,dragSpd:34},
+ {id:'bram',name:'Bram',role:'Soldaat',icon:'knife',ring:[150,220,90],uni:[84,112,58],trim:[46,62,32],head:'beret',gun:'pistol',start:[4,28],ab:['knife','pistol'],ammo:3,dragSpd:48},
+ {id:'lotte',name:'Lotte',role:'Sluipschutter',icon:'rifle',short:'Schutter',ring:[240,200,90],uni:[128,112,72],trim:[84,70,42],head:'hood',gun:'sniper',start:[3,29],ab:['rifle','stone'],ammo:5,dragSpd:34},
+ {id:'jens',name:'Jens',role:'Genist',icon:'bomb',ring:[110,200,230],uni:[70,96,80],trim:[38,56,46],head:'helmet',gun:'smg',start:[5,29],ab:['bomb','cut'],ammo:0,dragSpd:34},
 ];
 const POSTNAMES=['brug zuid','brug zuid','noordbrug','veldpatrouille','poort','poort','binnenpatrouille','depotpatrouille','hoofdkwartier','noordhoek','wachttoren'];
 const BUILDINGS=[

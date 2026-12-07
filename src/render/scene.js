@@ -1,5 +1,6 @@
 // Per-frame tekenen: soldaten, schemering, licht, HUD
 import {S} from '../state.js';
+import {drawIcon} from '../icons.js';
 import {FAR,FOV,H,NEAR,NEAR_ALERT,PI,T,TAU,W,angTo,circ,clamp,css,ctx,darkC,dist,ell,hash,inBush,mctx,mini,rrect,seeThrough,shC} from '../core.js';
 import {los} from '../engine/path.js';
 import {AB,hitChance} from '../engine/squad.js';
@@ -145,7 +146,9 @@ function render(){
   if(s){ctx.strokeStyle='#000';ctx.strokeText(s,g.x,g.y-17);ctx.fillStyle=col;ctx.fillText(s,g.x,g.y-17);}
   if(g.sus>0&&g.state!=='alert'&&g.state!=='search'){ctx.strokeStyle='rgba(255,170,60,.9)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(g.x,g.y,14,-PI/2,-PI/2+g.sus*TAU);ctx.stroke();ctx.lineWidth=3.5;}}
  if(sel&&sel.alive){ctx.strokeStyle='#e3ef6a';ctx.lineWidth=2;ctx.setLineDash([7,5]);ctx.lineDashOffset=-now*14;ctx.beginPath();ctx.arc(sel.x,sel.y,16,0,TAU);ctx.stroke();ctx.setLineDash([]);}
- ctx.font='bold 10px system-ui';for(const c of S.squad)if(c.alive){const lb=`${c.icon} ${c.name}`;ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText(lb,c.x,c.y+26);ctx.fillStyle=c===sel?'#e3ef6a':css(c.ring);ctx.fillText(lb,c.x,c.y+26);}
+ ctx.font='bold 10px system-ui';ctx.textAlign='left';for(const c of S.squad)if(c.alive){const col=c===sel?'#e3ef6a':css(c.ring),tw=ctx.measureText(c.name).width,x0=c.x-(11+3+tw)/2;
+  drawIcon(ctx,c.icon,x0+5.5,c.y+22.5,11,col);ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText(c.name,x0+14,c.y+26);ctx.fillStyle=col;ctx.fillText(c.name,x0+14,c.y+26);}
+ ctx.textAlign='center';
  drawMini();
 }
 function conePoly(g){

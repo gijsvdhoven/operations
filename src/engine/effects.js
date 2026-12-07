@@ -1,5 +1,6 @@
 // Explosies en vonken
 import {S} from '../state.js';
+import {svg} from '../icons.js';
 import {sfx} from '../audio.js';
 import {$,T,TAU} from '../core.js';
 import {killGuard,makeNoise} from './guards.js';
@@ -22,7 +23,7 @@ function explode(x,y,r,big){
  let k=0;
  for(const t of S.tanks){if(t.destroyed)continue;const cx=(t.x+1)*T,cy=(t.y+1)*T;
   if(Math.hypot(cx-x,cy-y)<(r+1.3)*T){t.destroyed=true;k++;S.timers.push({t:.25*k,fn:()=>{rect(t.x,t.y,t.x+1,t.y+1,'r');renderObjects();explode(cx,cy,3.2,true);}});
-   if(!S.objectiveDone){S.objectiveDone=true;S.timers.push({t:.6,fn:()=>{toast('Brandstofdepot vernietigd! Iedereen terug naar de boot!');$('objTx').innerHTML='<b>Doel</b> Breng iedereen naar de boot 🚤';}});}}}
+   if(!S.objectiveDone){S.objectiveDone=true;S.timers.push({t:.6,fn:()=>{toast('Brandstofdepot vernietigd! Iedereen terug naar de boot!');$('objTx').innerHTML='<b>Doel</b> Breng iedereen naar de boot '+svg('boat');}});}}}
  makeNoise(x,y,big?18:15,'explosion');
 }
 function spark(x,y){S.particles.push({x,y,vx:(Math.random()-.5)*90,vy:(Math.random()-.5)*90,life:.25,max:.25,size:1.6,type:'spark'});}

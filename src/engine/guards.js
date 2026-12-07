@@ -137,7 +137,7 @@ function radioCheck(){
   const post=d.tower?d.home:d.route?d.route[0]:d.home;
   let best=null,bd=1e9;
   for(const o of S.guards)if(o.alive&&!o.tower&&(o.state==='post'||o.state==='patrol'||o.state==='return')){const dd=dist(o,post);if(dd<bd){bd=dd;best=o;}}
-  toast(`📻 Radio: post ${d.name} antwoordt niet. Er komt iemand kijken.`,true);
+  toast(`Radio: post ${d.name} antwoordt niet. Er komt iemand kijken.`,true,'radio');
   if(best){startInvestigate(best,post);best.invT=6;}
  }
 }

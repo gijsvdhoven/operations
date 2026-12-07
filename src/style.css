@@ -74,3 +74,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stats b{display:block;font-size:24px;color:var(--brass)}
 .stats span{font-size:12px;color:var(--dim)}
 .note{font-size:13px;color:var(--dim)}
+
+/* eigen iconen */
+.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em;flex:none}
+.ico.fill{fill:currentColor;stroke-width:1.2}
+.ii{display:inline-flex}
+.tb .ico{width:21px;height:21px}
+.tb.on{color:var(--brass)}
+.act .i{display:flex;color:var(--ink)}
+.act .i .ico{width:22px;height:22px}
+.act.on .i{color:var(--brass)}
+#hint button .ico{width:15px;height:15px}
+#hint button{display:grid;place-items:center}
+.card .rl .ico{width:12px;height:12px;vertical-align:-.12em;color:var(--brass)}
+.card .hp{display:flex;gap:2px;height:12px;align-items:center}
+.card .hp .ico{width:11px;height:11px}
+.card .st{display:flex;color:var(--brass)}
+.card .st .ico{width:15px;height:15px}
+.card .st.lit{color:#ffd27a}.card .st.hid{color:#9be36a}.card .st.aim{color:#ff6a55}
+.mem .ico,.pnl li .ico{width:17px;height:17px;color:var(--brass);vertical-align:-.25em}
+.toast .ico{width:16px;height:16px;margin-right:6px;color:var(--brass);vertical-align:-.25em}
+#obj .ico{width:17px;height:17px;color:var(--brass);vertical-align:-.25em}
