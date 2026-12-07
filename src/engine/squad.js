@@ -3,7 +3,7 @@ import {S} from '../state.js';
 import {sfx} from '../audio.js';
 import {FOV,PI,T,angDiff,angTo,clamp,dist,inBush,inb,tAt,tileOf} from '../core.js';
 import {spark} from './effects.js';
-import {alarm,goAlert,killGuard,makeNoise} from './guards.js';
+import {alarm,goAlert,killGuard,makeNoise,spotted} from './guards.js';
 import {los,moveAlong,pathWorld} from './path.js';
 import {footR,inSafe,isLit} from './vision.js';
 import {ring} from './sound.js';
@@ -83,7 +83,7 @@ function startStruggle(c,g){
  c.task={type:'struggle',target:g,t:0,dur,front,noise:front?3:sneak?1.2:2,nT:0};g.grappled=c;g.path=[];
  c.crouch=false;sfx.knife();
  if(front){toast(g.dog?'De hond sloeg aan en vecht terug!':'Hij zag je aankomen: een worsteling, en hij schreeuwt om hulp!',true);
-  for(const o of S.guards)if(o.alive&&o!==g&&dist(o,g)<6*T&&o.state!=='alert')goAlert(o,{x:c.x,y:c.y},null);alarm();}
+  for(const o of S.guards)if(o.alive&&o!==g&&dist(o,g)<6*T&&o.state!=='alert')goAlert(o,{x:c.x,y:c.y},null);alarm();spotted();}
  updateUI();
 }
 function finishStruggle(c,g,t){
@@ -113,7 +113,7 @@ function fireAt(c,g,w){
  w==='rifle'?sfx.rifle():sfx.pistol();
  if(hit){killGuard(g);S.decals.push({k:'blood',x:g.x+Math.cos(a)*6,y:g.y+Math.sin(a)*6,r:3.5});toast(`Raak. Nog ${c.ammo} kogel${c.ammo===1?'':'s'}.`);}
  else{for(let i=0;i<6;i++)S.particles.push({x:mx,y:my,vx:(Math.random()-.5)*60,vy:(Math.random()-.5)*60,life:.4,max:.4,size:2.5,type:'dust'});
-  goAlert(g,{x:c.x,y:c.y},c);alarm();toast('Mis! De bewaker is gewaarschuwd.',true);}
+  goAlert(g,{x:c.x,y:c.y},c);alarm();spotted();toast('Mis! De bewaker is gewaarschuwd.',true);}
  if(w==='rifle'){makeNoise(c.x,c.y,6,'shot');
   for(const o of S.guards)if(o.alive&&!o.tower&&o.state!=='alert'&&o.state!=='search'&&dist(o,c)>=6*T&&dist(o,c)<11*T){o.sus=Math.max(o.sus,.45);o.susPos={x:c.x,y:c.y};o.susKind='noise';if(o.state!=='investigate'){o.state='suspicious';o.path=[];o.suspT=0;}}}
  else makeNoise(c.x,c.y,2,'shot');

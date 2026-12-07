@@ -13,7 +13,7 @@ import {render} from './render/scene.js';
 import {buildTerrain} from './render/terrain.js';
 import {buildSquadUI,setIcon,setMode,updateUI} from './ui.js';
 import {hydrateIcons,svg} from './icons.js';
-import {isDone} from './progress.js';
+import {bestStars} from './progress.js';
 import {MODES,mode,resetSight,updateSight} from './engine/sight.js';
 try{S.diff=localStorage.getItem('operations.mode')||'normal';}catch(e){}
 
@@ -26,7 +26,7 @@ function init(){
  S.guards=S.GD.map(mkGuard);initLights();
  S.bombs=[];S.stones=[];S.rings=[];S.lastTap=null;S.tracers=[];S.particles=[];S.decals=[];S.timers=[];S.flashes=[];
  S.selected=S.squad[0];S.mode=null;S.paused=false;S.over=false;S.endTimer=-1;
- S.stats={kills:0,alarms:0,time:0};S.alarmT=0;S.alertT=0;S.shake=0;S.radioT=S.M.RADIO||45;
+ S.stats={kills:0,alarms:0,spotted:0,time:0};S.alarmT=0;S.alertT=0;S.shake=0;S.radioT=S.M.RADIO||45;
  cam.z=defaultZoom();cam.x=S.M.START_CAM[0]*T;cam.y=S.M.START_CAM[1]*T;clampCam();
  initObjectives();resetSight();
  $('bEye').style.display='none';
@@ -36,7 +36,8 @@ function init(){
 
 // ---- missiekeuze en briefing ----
 function showMenu(){
- $('mList').innerHTML=MISSIONS.map((m,i)=>(m.hard&&!(MISSIONS[i-1]||{}).hard?'<h3 class="mhead">Zware missies <small>dubbel zo groot terrein, groter team</small></h3>':'')+`<button class="mcard" data-m="${i}"><span class="mn">${i+1}</span><span class="mt"><b>${m.name}</b><small>${m.time} · ${m.sub}</small></span><span class="mdone">${isDone(m.id)?svg('check'):''}</span></button>`).join('');
+ $('mList').innerHTML=MISSIONS.map((m,i)=>(m.hard&&!(MISSIONS[i-1]||{}).hard?'<h3 class="mhead">Zware missies <small>dubbel zo groot terrein, groter team</small></h3>':'')+`<button class="mcard" data-m="${i}"><span class="mn">${i+1}</span><span class="mt"><b>${m.name}</b><small>${m.time} · ${m.sub}</small></span><span class="mdone">${[0,1,2].map(k=>`<i class="${k<bestStars(m.id)?'on':''}">${svg('star')}</i>`).join('')}</span></button>`).join('');
+ const tot=MISSIONS.reduce((a,m)=>a+bestStars(m.id),0);$('starTot').innerHTML=`${svg('star')} ${tot} van ${MISSIONS.length*3}`;
  for(const b of $('mList').querySelectorAll('.mcard'))b.onclick=()=>chooseMission(+b.dataset.m);
  const drawModes=()=>{$('modes').innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="mode${S.diff===k?' on':''}" data-k="${k}">${m.name}</button>`).join('');
   $('modeDesc').textContent=mode().desc;

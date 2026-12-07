@@ -4,7 +4,8 @@ import {sfx} from '../audio.js';
 import {toast} from '../ui.js';
 import {$,T,tc} from '../core.js';
 import {inExfil,updateObjectives} from './objectives.js';
-import {markDone} from '../progress.js';
+import {bestStars,markDone,saveStars} from '../progress.js';
+import {svg} from '../icons.js';
 import {explode} from './effects.js';
 import {makeNoise,radioCheck,updateGuard} from './guards.js';
 import {updateCommando} from './squad.js';
@@ -47,9 +48,14 @@ function endGame(win,tx){
  S.over=true;$('endTitle').textContent=win?'Missie geslaagd':'Missie mislukt';
  $('endTitle').style.color=win?'var(--brass)':'var(--red)';$('endTx').textContent=tx;
  const s=Math.floor(S.stats.time);$('sTime').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
- $('sKills').textContent=S.stats.kills;$('sAlarms').textContent=S.stats.alarms;
+ $('sKills').textContent=S.stats.kills;$('sAlarms').textContent=S.stats.spotted;
+ const st=S.stats,crit=[[win,'Missie geslaagd',''],[win&&st.spotted===0,'Nooit ontdekt',st.spotted?`${st.spotted}× ontdekt`:''],[win&&st.kills===0,'Niemand uitgeschakeld',st.kills?`${st.kills} uitgeschakeld`:'']];
+ const n=crit.filter(c=>c[0]).length,best=bestStars(S.M.id);
+ $('endStars').innerHTML=[0,1,2].map(i=>`<span class="estar${i<n?' on':''}" style="animation-delay:${.25+i*.3}s">${svg('star')}</span>`).join('');
+ $('endCrit').innerHTML=crit.map(([ok,t,d])=>`<li class="${ok?'ok':''}">${svg(ok?'check':'close')}<span>${t}</span>${d&&!ok?`<small>${d}</small>`:''}</li>`).join('')
+  +(win&&n===3?'<li class="ghost">Titel: <b>Spook</b></li>':'')+(win&&n>best&&best>0?`<li class="new">Nieuw record: ${n} van de 3 sterren</li>`:'');
  $('ovEnd').classList.add('show');win?sfx.win():sfx.fail();
- if(win)markDone(S.M.id);
+ if(win){markDone(S.M.id);saveStars(S.M.id,n);}
 }
 
 export {update,endGame};

@@ -64,6 +64,7 @@ Elke missie kiest zijn eigen team. In de briefing staat wie er meegaat en wat ze
 - **Geluid:** een kring laat zien hoe ver een geluid draagt. Rechtop lopen op grind, weg of hout hoor je verder dan op gras. Een bewaker die iets hoorde, krijgt een oor-icoon.
 - **Dekking:** gebukt in bosjes, hoog gras of riet ben je verborgen (behalve van heel dichtbij). Langs al het water groeit automatisch een rietkraag; met `GRASS:[[x,y,r],...]` leg je extra plukken hoog gras.
 - **Sluiproutes:** elke missie is nagemeten op een route waarlangs je gebukt ongezien bij elk doel en bij het ophaalpunt komt. Je moet soms wel op je moment wachten, maar je hoeft niemand dood te maken. Er staan geen wachtposten meer pal op een doel.
+- **Sterren:** per missie maximaal drie: gehaald, nooit ontdekt en niemand uitgeschakeld. Alle drie geeft de titel *Spook*. Het alarm na het opblazen van een doel telt niet als ontdekt. De beste score per missie staat in het menu (opgeslagen in de browser).
 - **Rennen:** dubbel tikken op dezelfde plek. Snel, maar overal goed te horen.
 - **Lawaai als dekking:** rond aggregaten en bronnen in `NOISE` (motor, molen, gemaal) hoort niemand je voetstappen.
 - **Bewakers horen:** stappen en gefluit van bewakers in de buurt klinken links of rechts; in Veteraan en Elite zie je een oor-kringetje waar je een onzichtbare bewaker hoort.

@@ -41,7 +41,7 @@
   <h2>Moeilijkheid</h2>
   <div id="modes" class="modes"></div>
   <p class="note" id="modeDesc"></p>
-  <h2>Missies</h2>
+  <h2>Missies <small id="starTot"></small></h2>
   <div id="mList" class="mlist"></div>
   <p class="note">Gehaalde missies krijgen een vinkje. Dat wordt alleen in deze browser onthouden.</p>
 </div></div>
@@ -62,6 +62,7 @@
     <li><b>Zoeklicht</b> op de wachttoren: in de lichtbundel word je altijd gezien, behalve gebukt in een bosje.</li>
     <li><b>Geluid:</b> een kring laat zien hoe ver een geluid draagt. Rechtop lopen op grind, weg of hout hoor je verder dan op gras. Gebukt op gras ben je stil. Een bewaker die iets hoorde krijgt een oor <span class="ii" data-i="ear"></span> en komt kijken.</li>
     <li><b>Dekking:</b> gebukt in een bosje, in hoog gras of in het riet langs het water ben je verborgen, behalve voor wie vlak naast je staat. Kratten, muren en gebouwen blokkeren het zicht.</li>
+    <li><b>Sterren</b> <span class="ii" data-i="star"></span>: één voor de missie, één als je nooit ontdekt wordt en één als je niemand uitschakelt. Alle drie geeft de titel <b>Spook</b>. Het alarm na het opblazen van een doel telt niet mee.</li>
     <li><b>Rennen</b> <span class="ii" data-i="run"></span>: tik twee keer snel op dezelfde plek. Je bent veel sneller, maar overal goed te horen.</li>
     <li><b>Lawaai als dekking:</b> rond een draaiend aggregaat, een motor of een molen (de blauwe kringen) hoort niemand je voetstappen. Zet Daan het aggregaat uit, dan is het licht weg maar ook die dekking.</li>
     <li><b>Bewakers horen:</b> stappen en gefluit van bewakers in de buurt hoor je links of rechts. In Veteraan en Elite verschijnt een paars oor-kringetje waar je een bewaker hoort die je niet ziet.</li>
@@ -77,11 +78,13 @@
 
 <div class="ov" id="ovEnd"><div class="pnl" style="text-align:center;padding-top:8vh">
   <h1 id="endTitle">Missie geslaagd</h1>
+  <div id="endStars"></div>
   <p id="endTx" class="sub"></p>
+  <ul id="endCrit"></ul>
   <div class="stats">
     <div><b id="sTime">0:00</b><span>Tijd</span></div>
     <div><b id="sKills">0</b><span>Uitgeschakeld</span></div>
-    <div><b id="sAlarms">0</b><span>Alarmen</span></div>
+    <div><b id="sAlarms">0</b><span>Ontdekt</span></div>
   </div>
   <button class="big" id="bAgain">Opnieuw spelen</button>
   <button class="big alt" id="bMenu2">Andere missie</button>

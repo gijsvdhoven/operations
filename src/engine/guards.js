@@ -21,12 +21,16 @@ function mkGuard(d,i){
 
 function killGuard(g){
  if(!g.alive)return;g.alive=false;g.path=[];S.stats.kills++;
+ if(S.stats.kills===1&&!S.over)S.timers.push({t:1.4,fn:()=>toast("Eerste uitgeschakelde: geen ster voor 'niemand uitgeschakeld' deze keer",false,'star')});
  for(const c of S.squad)if(c.task&&c.task.target===g&&(c.task.type==='knife'||c.task.type==='aim'))c.task=null;
 }
 const searchTime=()=>S.alertT>0?24:7;
 function goAlert(g,pos,target){g.state='alert';g.sus=1;g.lastKnown={x:pos.x,y:pos.y};g.triedPath=false;g.path=[];g.searchT=searchTime();g.target=target;g.shootT=Math.max(g.shootT,.7);}
 // Een gevonden lichaam zet de hele bezetting op scherp: verhoogde paraatheid.
+// Ontdekt: telt voor de ster 'nooit ontdekt'. Explosies van de doelen tellen niet mee.
+function spotted(){S.stats.spotted++;if(S.stats.spotted===1)S.timers.push({t:1.6,fn:()=>toast("Je bent ontdekt: geen ster voor 'nooit ontdekt' deze keer",false,'star')});}
 function raiseAlarm(g,pos,target,kind){
+ spotted();
  const body=kind==='body',jam=jammed();
  if(body&&!jam){const first=S.alertT<=0;S.alertT=Math.max(S.alertT,90);S.radioT=Math.min(S.radioT,10);
   if(first)S.timers.push({t:1.2,fn:()=>toast('Verhoogde paraatheid: de bewakers zoeken het gebied af, kijken verder en reageren sneller.',true,'eye')});}
@@ -169,4 +173,4 @@ function radioCheck(){
  }
 }
 
-export {mkGuard,killGuard,goAlert,raiseAlarm,alarm,startInvestigate,goReturn,makeNoise,guardShoot,updateTowerBeam,updateGuard,handleAlert,radioCheck};
+export {spotted,mkGuard,killGuard,goAlert,raiseAlarm,alarm,startInvestigate,goReturn,makeNoise,guardShoot,updateTowerBeam,updateGuard,handleAlert,radioCheck};
