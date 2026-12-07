@@ -4,10 +4,11 @@ import {sfx} from '../audio.js';
 import {FAR,FOV,PI,T,angDiff,angTo,clamp,dist,hash,inBush,tileOf,turnTo,walkable} from '../core.js';
 import {moveAlong,nearestWalkable,pathWorld} from './path.js';
 import {hurt} from './squad.js';
-import {footR,seeBody,seeCommando} from './vision.js';
+import {footR,inSafe,seeBody,seeCommando} from './vision.js';
 import {toast} from '../ui.js';
 import {mode} from './sight.js';
 import {jammed,updateOrdered} from './specialists.js';
+import {bark,dogHear,ring} from './sound.js';
 
 function mkGuard(d,i){
  const p=d.p||d.route[0],x=(p[0]+.5)*T,y=(p[1]+.5)*T;
@@ -15,7 +16,7 @@ function mkGuard(d,i){
   looks:d.looks||null,lookIdx:0,lookT:2+i*.37,route:d.route?d.route.map(q=>({x:(q[0]+.5)*T,y:(q[1]+.5)*T})):null,ri:1,
   path:[],pauseT:0,pauseFace:0,sus:0,susPos:null,susKind:null,susRef:null,suspT:0,invT:0,lastKnown:null,triedPath:false,
   searchT:0,shootT:.6,alive:true,dragged:false,discovered:false,missed:false,floating:false,sunk:false,alertMul:mode().alert,inspect:false,walk:0,
-  tower:!!d.tower,beamMid:d.beamMid||0,beamSpan:d.beamSpan||0,beamT:i,spot:{x:x-6*T,y},beamFocus:null,name:S.M.POSTNAMES[i]||'post '+(i+1),far:d.far||S.M.GUARD_FAR||FAR,fov:d.fov||FOV};
+  tower:!!d.tower,beamMid:d.beamMid||0,beamSpan:d.beamSpan||0,beamT:i,spot:{x:x-6*T,y},beamFocus:null,name:S.M.POSTNAMES[i]||'post '+(i+1),far:d.dog?4:d.far||S.M.GUARD_FAR||FAR,fov:d.dog?2.4:d.fov||FOV,dog:!!d.dog,spd:d.dog?1.45:1,biteT:0,barkT:0};
 }
 
 function killGuard(g){
@@ -38,7 +39,7 @@ function startInvestigate(g,pos){
  g.sus=Math.max(g.sus,.35);
  if(g.tower){g.beamFocus={x:pos.x,y:pos.y,t:5};return;}
  let p=pos;const[tx,ty]=tileOf(pos);if(!walkable(tx,ty)){const n=nearestWalkable(tx,ty);if(!n)return;p={x:(n[0]+.5)*T,y:(n[1]+.5)*T};}
- g.state='investigate';g.path=pathWorld(g,p)||[];g.invT=4;g.susPos=p;
+ g.state='investigate';g.path=pathWorld(g,p)||[];g.invT=4;g.susPos=p;if(g.susKind!=='body'&&g.susKind!=='enemy')g.susKind='noise';
 }
 function goReturn(g){
  g.target=null;if(g.tower){g.state='post';return;}
@@ -47,9 +48,10 @@ function goReturn(g){
  g.path=pathWorld(g,dest)||[];
 }
 function makeNoise(x,y,r,kind){
+ ring(x,y,r,kind);
  for(const g of S.guards){if(!g.alive||Math.hypot(g.x-x,g.y-y)>r*T)continue;
   if(kind==='explosion')goAlert(g,{x,y},null);
-  else if(g.state!=='alert'&&g.state!=='search')startInvestigate(g,{x,y});}
+  else if(g.state!=='alert'&&g.state!=='search'){g.susKind='noise';startInvestigate(g,{x,y});}}
  if(kind==='explosion')alarm();
 }
 function guardShoot(g,c){
@@ -87,13 +89,15 @@ function updateGuard(g,dt){
   handleAlert(g,dt,best);return;
  }
  let heard=null,body=null;
- if(!best&&!g.tower)for(const c of S.squad){const r=c.alive?footR(c):0;if(r>0&&dist(g,c)<r*T){heard=c;break;}}
+ if(g.barkT>0)g.barkT-=dt;if(g.biteT>0)g.biteT-=dt;
+ if(!best&&!g.tower)for(const c of S.squad){let r=c.alive?footR(c):0;if(g.dog&&c.alive&&!inSafe(c))r=dogHear(c,r);if(r>0&&dist(g,c)<r*T){heard=c;break;}}
  if(!best)for(const o of S.guards){if(o.alive||o.dragged||o.discovered||o.floating)continue;if(seeBody(g,o)){body=o;break;}}
  const am=g.alertMul*(S.alertT>0?1.4:1);
  if(best){g.sus+=(bz===2?3:1.15)*am*dt;g.susPos={x:best.x,y:best.y};g.susKind='enemy';g.susRef=best;}
  else if(body){g.sus+=.9*am*dt;g.susPos={x:body.x,y:body.y};g.susKind='body';g.susRef=body;}
  else if(heard){g.sus=Math.max(g.sus,.45);g.susPos={x:heard.x,y:heard.y};g.susKind='noise';}
  else g.sus=Math.max(0,g.sus-.22*dt);
+ if(g.dog&&g.sus>.45)bark(g);
  if(g.sus>=1){
   if(g.susKind==='body'){g.susRef.discovered=true;toast('Een bewaker heeft een lichaam gevonden!',true);}
   raiseAlarm(g,g.susPos,g.susKind==='enemy'?g.susRef:null,g.susKind);return;
@@ -108,7 +112,7 @@ function updateGuard(g,dt){
    if(g.pauseT>0){g.pauseT-=dt;turnTo(g,g.pauseFace+Math.sin((2.4-g.pauseT)*1.7)*1.2,dt,2.6);
     if(g.pauseT<=0){g.ri=(g.ri+1)%g.route.length;g.path=pathWorld(g,g.route[g.ri])||[];}}
    else{if(!g.path.length)g.path=pathWorld(g,g.route[g.ri])||[];
-    if(moveAlong(g,S.alertT>0?44:34,dt)){g.pauseT=2.4;g.pauseFace=g.face;}}
+    if(moveAlong(g,(S.alertT>0?44:34)*g.spd,dt)){g.pauseT=2.4;g.pauseFace=g.face;}}
    break;
   case'suspicious':
    if(!g.tower)turnTo(g,angTo(g,g.susPos),dt,4);
@@ -117,30 +121,32 @@ function updateGuard(g,dt){
    else if(g.sus<=0)goReturn(g);
    break;
   case'investigate':
-   if(g.path.length)moveAlong(g,46,dt);
+   if(g.path.length)moveAlong(g,46*g.spd,dt);
    else{g.invT-=dt;g.face+=1.4*dt;if(g.invT<=0){g.sus=0;goReturn(g);}}
    break;
   case'ordered':updateOrdered(g,dt,moveAlong);break;
   case'return':
-   if(g.path.length)moveAlong(g,38,dt);
+   if(g.path.length)moveAlong(g,38*g.spd,dt);
    else{g.state=g.base;if(g.base==='patrol'){g.ri=g.retIdx||0;g.pauseT=0;}else g.lookT=1.5;}
    break;
  }
 }
 function handleAlert(g,dt,vis){
+ if(vis&&g.dog){bark(g);g.reT=(g.reT||0)-dt;if(g.reT<=0||!g.path.length){g.reT=.35;g.path=pathWorld(g,vis)||[];}
+  if(dist(g,vis)<.9*T){g.path=[];g.face=angTo(g,vis);if(g.biteT<=0){g.biteT=1.4;sfx.bite();hurt(vis);}}else moveAlong(g,96,dt);return;}
  if(vis){g.path=[];const a=angTo(g,vis);if(!g.tower)turnTo(g,a,dt,7);g.shootT-=dt;
   if(g.shootT<=0&&Math.abs(angDiff(a,g.face))<.3){g.shootT=1.1+Math.random()*.4;guardShoot(g,vis);}
   return;}
  g.shootT=Math.max(g.shootT,.5);
  if(g.tower){if(g.state==='alert'){g.state='search';g.searchT=6;}else{g.searchT-=dt;if(g.searchT<=0){g.sus=0;g.alertMul=1.5;g.state='post';g.target=null;}}return;}
  if(g.state==='alert'){
-  if(g.path.length)moveAlong(g,64,dt);
+  if(g.path.length)moveAlong(g,64*g.spd,dt);
   else if(g.lastKnown&&!g.triedPath&&dist(g,g.lastKnown)>12){g.triedPath=true;g.path=pathWorld(g,g.lastKnown)||[];if(!g.path.length){g.state='search';g.searchT=6;}}
   else{g.state='search';g.searchT=searchTime();g.sweepT=0;}
  }else if(S.alertT>0){
   // doorzoeken: telkens een andere plek rond het laatste spoor
   g.searchT-=dt;
-  if(g.path.length)moveAlong(g,50,dt);
+  if(g.path.length)moveAlong(g,50*g.spd,dt);
   else{g.sweepT=(g.sweepT||0)-dt;g.face+=1.8*dt;
    if(g.sweepT<=0){g.sweepT=1.6;const c=g.lastKnown||g;
     for(let k=0;k<6;k++){const a=Math.random()*PI*2,r=(1.5+Math.random()*3.5)*T,p={x:c.x+Math.cos(a)*r,y:c.y+Math.sin(a)*r},[tx,ty]=tileOf(p);
@@ -149,13 +155,13 @@ function handleAlert(g,dt,vis){
  }else{g.searchT-=dt;g.face+=1.6*dt;if(g.searchT<=0){g.sus=0;g.alertMul=1.5;goReturn(g);}}
 }
 function radioCheck(){
- const missing=S.guards.filter(g=>!g.alive&&!g.missed&&!g.discovered);
+ const missing=S.guards.filter(g=>!g.alive&&!g.dog&&!g.missed&&!g.discovered);
  if(jammed())return;sfx.radio();
  if(!missing.length)return;
  for(const d of missing){d.missed=true;
   const post=d.tower?d.home:d.route?d.route[0]:d.home;
   let best=null,bd=1e9;
-  for(const o of S.guards)if(o.alive&&!o.tower&&(o.state==='post'||o.state==='patrol'||o.state==='return')){const dd=dist(o,post);if(dd<bd){bd=dd;best=o;}}
+  for(const o of S.guards)if(o.alive&&!o.tower&&!o.dog&&(o.state==='post'||o.state==='patrol'||o.state==='return')){const dd=dist(o,post);if(dd<bd){bd=dd;best=o;}}
   toast(`Radio: post ${d.name} antwoordt niet. Er komt iemand kijken.`,true,'radio');
   if(best){startInvestigate(best,post);best.invT=6;}
  }

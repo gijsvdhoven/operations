@@ -29,7 +29,7 @@ function abLabel(c,a){
  if(a==='scope'&&c.cool.scope>0)return[AB.scope.icon,'Kijker…'];
  return[AB[a].icon,AB[a].label];}
 function abDisabled(c,a){return!c.alive||a==='none'||((a==='rifle'||a==='pistol')&&c.ammo<=0)||(a==='bomb'&&c.bombs<=0)||(a==='jam'&&(c.jams<=0||S.jamT>0))||(a==='order'&&c.orders<=0)||(a==='trap'&&c.traps<=0)||((a==='scope'||a==='call')&&(c.cool[a]||0)>0);}
-function statusIcon(c){if(!c.alive)return['dead',''];if(c.task&&c.task.type==='aim')return['rifle','aim'];if(c.task&&c.task.type==='scope')return['scope','aim'];if(c.task&&c.task.type==='jam')return['jam','aim'];if(c.drag)return['drag',''];if(inSafe(c))return['shelter','hid'];if(c.crouch&&inBush(c))return['bush','hid'];if(isLit(c))return['lamp','lit'];if(c.crouch)return['crouch',''];return['',''];}
+function statusIcon(c){if(!c.alive)return['dead',''];if(c.task&&c.task.type==='aim')return['rifle','aim'];if(c.task&&c.task.type==='scope')return['scope','aim'];if(c.task&&c.task.type==='jam')return['jam','aim'];if(c.drag)return['drag',''];if(c.run)return['run','lit'];if(inSafe(c))return['shelter','hid'];if(c.crouch&&inBush(c))return['bush','hid'];if(isLit(c))return['lamp','lit'];if(c.crouch)return['crouch',''];return['',''];}
 function setIcon(el,name){if(el.dataset.i!==name){el.dataset.i=name;el.innerHTML=svg(name);}}
 function updateUI(){
  if(!S.squad)return;
@@ -42,7 +42,7 @@ function updateUI(){
  const dg=$('aDrag');setIcon(dg.querySelector('.i'),c.drag?'drop':'drag');dg.querySelector('.l').textContent=c.drag?'Loslaten':'Slepen';dg.classList.toggle('on',S.mode==='drag'||!!c.drag);dg.disabled=!c.alive;
  $('aStop').disabled=!c.alive;
 }
-function toggleCrouch(){const c=S.selected;if(!c||!c.alive||c.drag)return;c.crouch=!c.crouch;sfx.click();updateUI();}
+function toggleCrouch(){const c=S.selected;if(!c||!c.alive||c.drag)return;c.crouch=!c.crouch;c.run=false;sfx.click();updateUI();}
 function useAbility(i){const c=S.selected;if(!c||!c.alive)return;const a=c.ab[i];if(abDisabled(c,a))return;if(AB[a].instant){setMode(null);if(a==='jam')startJam(c);updateUI();return;}setMode(S.mode===a?null:a);sfx.click();}
 function dragButton(){const c=S.selected;if(!c||!c.alive)return;if(c.drag){dropBody(c);sfx.click();return;}setMode(S.mode==='drag'?null:'drag');sfx.click();}
 function stopUnit(){const c=S.selected;if(!c)return;c.path=[];c.task=null;setMode(null);}

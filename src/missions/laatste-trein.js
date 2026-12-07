@@ -82,6 +82,7 @@ export const MISSION={
  COMMANDO_DEFS:team(STARTS,{},['noor','mira','daan','jens','bram']),START_CAM:[8,24],
  POSTNAMES:['wagon','middenspoor','zuidspoor','locomotief','seinpost','perron noord','stationsdeur','perron zuid','loods','loodserf','goederenkantoor','aggregaat','spoorberm','noordoost'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,GUARD_FAR:6,
+ NOISE:[{x:29.5,y:14.5,r:3}],
  AMBIENT:{dark:'rgba(18,26,46,.5)',mini:'rgba(30,38,60,.22)',fog:.13,crickets:false},
  OBJECTIVES:[
   {id:'piloot',type:'rescue',at:[21.5,13.4],face:PI/2,who:PILOOT,text:'Bevrijd de piloot uit de wagon met de gele streep',doneText:'Piloot bevrijd! Hij sluit zich aan bij het team.'},

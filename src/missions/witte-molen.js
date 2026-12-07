@@ -82,6 +82,7 @@ export const MISSION={
  COMMANDO_DEFS:team(STARTS),START_CAM:[8,16],
  POSTNAMES:['molen','beekbrug','landweg','boerenerf','boerderij','schuur','radiopost poort','radiopost','tarweveld','voetbrug','houtwal'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,FIELDS,GUARD_FAR:7,
+ NOISE:[{x:21.5,y:20,r:3}],
  AMBIENT:{dark:'rgba(70,84,112,.2)',mini:'rgba(60,70,90,.12)',fog:.13,crickets:false},
  OBJECTIVES:[
   {id:'docs',type:'pickup',at:[32.5,8.5],item:'codeboek',icon:'docs',text:'Steel het codeboek uit de boerderij',doneText:'Codeboek buitgemaakt!'},

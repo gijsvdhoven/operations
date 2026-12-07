@@ -5,7 +5,8 @@ import {FOV,PI,T,angDiff,angTo,clamp,dist,inBush,inb,tAt,tileOf} from '../core.j
 import {spark} from './effects.js';
 import {alarm,goAlert,killGuard,makeNoise} from './guards.js';
 import {los,moveAlong,pathWorld} from './path.js';
-import {inSafe,isLit} from './vision.js';
+import {footR,inSafe,isLit} from './vision.js';
+import {ring} from './sound.js';
 import {updateSpecialTask} from './specialists.js';
 import {renderObjects} from '../render/objects.js';
 import {toast,updateUI} from '../ui.js';
@@ -32,13 +33,15 @@ function hitChance(c,g,w){
  if(g.path.length&&g.state!=='alert')p*=.8;
  if(g.state==='alert')p*=.75;
  if(c.hp<3)p*=.9;
+ if(g.dog)p*=.85;
  return clamp(p,.05,.99);
 }
 function updateCommando(c,dt){
  if(!c.alive)return;
  c.hurt=Math.max(0,c.hurt-dt);c.cd=Math.max(0,c.cd-dt);for(const k in c.cool)c.cool[k]=Math.max(0,c.cool[k]-dt);
  const wound=[0,.7,.85,1][Math.max(0,c.hp)];
- let speed=(c.drag?c.dragSpd:c.crouch?50:84)*wound*(c.drag?1:c.spd||1);
+ if(c.run&&(c.crouch||!c.path.length))c.run=false;
+ let speed=(c.drag?c.dragSpd*(c.run?1.4:1):c.crouch?50:c.run?132:84)*wound*(c.drag?1:c.spd||1);
  const t=c.task;
  if(t&&!updateSpecialTask(c,t,dt)){
   if(t.type==='knife'){const g=t.target;
@@ -58,9 +61,10 @@ function updateCommando(c,dt){
    if(t.prog>=1.8){cutFence(t.fx,t.fy);c.task=null;}}}
  }
  c.moving=c.path.length>0;
+ if(c.moving){c.stepT=(c.stepT||0)-dt;if(c.stepT<=0){c.stepT=c.run?.3:.55;const r=footR(c);if(r>0)ring(c.x,c.y,r,'step');}}
  if(c.path.length){const ox=c.x,oy=c.y;moveAlong(c,speed,dt);
   if(c.drag){c.dragAcc+=Math.hypot(c.x-ox,c.y-oy);if(c.dragAcc>9){c.dragAcc=0;S.decals.push({k:'drag',x:c.x-Math.cos(c.face)*16,y:c.y-Math.sin(c.face)*16,a:c.face});}}
-  else if(!c.crouch&&Math.random()<dt*3&&'=,'.includes(tAt(c)))S.particles.push({x:c.x,y:c.y+4,vx:(Math.random()-.5)*10,vy:-4,life:.6,max:.6,size:3,type:'dust'});}
+  else if(!c.crouch&&Math.random()<dt*(c.run?9:3)&&'=,'.includes(tAt(c)))S.particles.push({x:c.x,y:c.y+4,vx:(Math.random()-.5)*10,vy:-4,life:.6,max:.6,size:3,type:'dust'});}
  if(c.drag){const b=c.drag;b.x=c.x-Math.cos(c.face)*15;b.y=c.y-Math.sin(c.face)*15;b.face=c.face+PI;}
  if(c.hp<3&&c.moving&&Math.random()<dt*(3-c.hp)*1.2)S.decals.push({k:'blood',x:c.x+(Math.random()-.5)*6,y:c.y+(Math.random()-.5)*6,r:1.2+Math.random()});
  while(S.decals.length>700)S.decals.shift();
@@ -69,9 +73,9 @@ function knifeKill(c,g){
  c.face=angTo(c,g);sfx.knife();
  const front=Math.abs(angDiff(angTo(g,c),g.face))<g.fov/2&&g.state!=='post'||Math.abs(angDiff(angTo(g,c),g.face))<.6;
  killGuard(g);S.decals.push({k:'blood',x:g.x,y:g.y,r:3});
- if(front){toast('De bewaker zag je aankomen en kon nog schreeuwen!',true);
+ if(front){toast(g.dog?'De hond sloeg nog aan!':'De bewaker zag je aankomen en kon nog schreeuwen!',true);
   for(const o of S.guards)if(o.alive&&dist(o,g)<6*T&&o.state!=='alert')goAlert(o,{x:c.x,y:c.y},null);alarm();}
- else toast(`${c.name} heeft een bewaker stil uitgeschakeld`);
+ else toast(`${c.name} heeft ${g.dog?'een waakhond':'een bewaker'} stil uitgeschakeld`);
 }
 function fireAt(c,g,w){
  const range=AB[w].range*T;

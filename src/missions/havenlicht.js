@@ -92,6 +92,8 @@ function buildMap(){
   {route:[[37,23],[37,29]]},
   {p:[14,8],looks:[-PI/2,PI,0]},
   {p:[8,33],tower:true,beamMid:-PI/2,beamSpan:.9},
+  {dog:true,route:[[46,29],[57,29]]},
+  {dog:true,route:[[6,30],[24,30]]},
  ];
  for(const g of S.GD)if(g.tower)S.map[g.p[1]][g.p[0]]='W';
  clearGuardPaths(S.GD,STARTS);
@@ -106,6 +108,7 @@ export const MISSION={
  COMMANDO_DEFS:team(STARTS,{jens:{bombs:4}},['bram','lotte','jens','daan','noor']),START_CAM:[8,8],
  POSTNAMES:['havenkantoor','kantoorhoek','stadsrand','westkade','oostkade','dokbrug west','dokbrug oost','ophaalbrug west','ophaalbrug oost','terminalpoort','toren terminal','toren steiger','terminal','tussen de tanks','barak','noordweg','pakhuizen','pakhuisdeur','pakhuisstraat','westweg','loods','oostwacht','oostpad','steiger','dokkade west','dokkade oost','stadshuis','kadetoren'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,GUARD_FAR:7.5,RADIO:35,
+ NOISE:[{x:47,y:36.4,r:3.6},{x:9,y:35,r:2.6}],
  AMBIENT:{dark:'rgba(6,12,32,.62)',mini:'rgba(10,16,38,.3)',fog:0,crickets:false},
  OBJECTIVES:[
   {id:'routes',type:'pickup',at:[25.5,12.6],item:'konvooiroutes',icon:'docs',text:'Steel de konvooiroutes uit het havenkantoor',doneText:'Konvooiroutes buitgemaakt!'},

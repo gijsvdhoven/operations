@@ -24,7 +24,7 @@ function init(){
  S.squad=S.M.COMMANDO_DEFS.map(d=>({...d,x:(d.start[0]+.5)*T,y:(d.start[1]+.5)*T,hp:d.hp||3,crouch:false,path:[],face:-PI/2,alive:true,
   task:null,drag:null,bombs:d.bombs||0,jams:d.jams||0,orders:d.orders||0,traps:d.traps||0,cool:{},cd:0,hurt:0,moving:false,walk:0,dragAcc:0}));
  S.guards=S.GD.map(mkGuard);initLights();
- S.bombs=[];S.stones=[];S.tracers=[];S.particles=[];S.decals=[];S.timers=[];S.flashes=[];
+ S.bombs=[];S.stones=[];S.rings=[];S.lastTap=null;S.tracers=[];S.particles=[];S.decals=[];S.timers=[];S.flashes=[];
  S.selected=S.squad[0];S.mode=null;S.paused=false;S.over=false;S.endTimer=-1;
  S.stats={kills:0,alarms:0,time:0};S.alarmT=0;S.alertT=0;S.shake=0;S.radioT=S.M.RADIO||45;
  cam.z=defaultZoom();cam.x=S.M.START_CAM[0]*T;cam.y=S.M.START_CAM[1]*T;clampCam();

@@ -98,6 +98,8 @@ function buildMap(){
   {route:[[58,3],[58,9],[64,9]]},
   {p:[53,32],looks:[-PI/2,PI,0]},
   {route:[[46,16],[50,16],[50,24],[46,24]]},
+  {dog:true,route:[[54,20],[61,21]]},
+  {dog:true,route:[[dx(14,-4.5),14],[dx(32,-4.5),32]]},
  ];
  for(const g of S.GD)if(g.tower)S.map[g.p[1]][g.p[0]]='W';
  clearGuardPaths(S.GD,STARTS);
@@ -112,6 +114,7 @@ export const MISSION={
  COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['bram','lotte','jens','noor']),START_CAM:[8,38],
  POSTNAMES:['brug west','brug oost','sluistoren','sluis west','sluis oost','westdijk','oostdijk','depot','depotplein','depotpoort','dijkhuis','noordweg','boerderij','akkerweg','polderweg','gemaal','wetering','zuidakkers','zuidhoeve','poldertoren','westpolder','noordbos','kruispunt','loods'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,FIELDS,GUARD_FAR:7.5,RADIO:40,
+ NOISE:[{x:34.5,y:35,r:4}],
  AMBIENT:{dark:'rgba(40,36,70,.36)',mini:'rgba(30,26,60,.2)',fog:0},
  OBJECTIVES:[
   {id:'kaarten',type:'pickup',at:[49,12.6],item:'dijkkaarten',icon:'docs',text:'Steel de dijkkaarten uit het dijkhuis',doneText:'Dijkkaarten buitgemaakt!'},

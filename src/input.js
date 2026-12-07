@@ -56,8 +56,10 @@ function onTap(sx,sy){
  if(body&&!c.drag){startDrag(c,body);return;}
  if(!S.showCones){const g=nearestOf(seenGuards(),wp,hr);if(g){g.inspect=!g.inspect;return;}}
  c.task=null;
+ const now=performance.now(),lt=S.lastTap,dbl=lt&&lt.c===c&&now-lt.t<400&&Math.hypot(sx-lt.x,sy-lt.y)<40;S.lastTap={t:now,x:sx,y:sy,c};
  const p=pathWorld(c,wp);if(!p){toast('Daar kan niemand komen',true);return;}
  c.path=p;
+ if(dbl&&!c.run){c.run=true;c.crouch=false;updateUI();}else if(!dbl)c.run=false;
 }
 function abilityTap(c,m,wp,hr){
  if(m==='knife'){const g=nearestOf(seenGuards(),wp,hr*1.3);if(!g){toast('Tik op een bewaker');return;}
@@ -81,7 +83,7 @@ function abilityTap(c,m,wp,hr){
  else if(m==='scope'){if(dist(c,wp)>AB.scope.range*T){toast('Te ver, ook met een verrekijker',true);return;}if(!startScope(c,wp))return;}
  else if(m==='call'){if(dist(c,wp)>AB.call.range*T){toast('Te ver weg voor een vogelroep',true);return;}if(c.cool.call>0)return;if(!birdCall(c,wp))return;}
  else if(m==='order'){
-  if(!S.orderG){const g=nearestOf(seenGuards().filter(g=>!g.tower),wp,hr*1.3);if(!g){toast('Tik op een bewaker');return;}
+  if(!S.orderG){const g=nearestOf(seenGuards().filter(g=>!g.tower&&!g.dog),wp,hr*1.3);if(!g){toast('Tik op een bewaker (honden luisteren niet naar de radio)');return;}
    if(g.state==='alert'||g.state==='search'){toast('Hij is al gealarmeerd en luistert niet meer naar de radio',true);return;}
    S.orderG=g;$('hintTx').textContent=AB.order.hint2;sfx.click();return;}
   if(!issueOrder(S.orderG,wp))return;S.orderG=null;}

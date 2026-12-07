@@ -86,6 +86,9 @@ function buildMap(){
   {route:[[46,6],[46,11],[52,11]]},
   {route:[[22,33],[30,33],[30,28]]},
   {p:[63,13],looks:[PI,PI/2,-PI/2]},
+  {dog:true,route:[[10,11],[18,11]]},
+  {dog:true,route:[[36,22],[51,22]]},
+  {dog:true,route:[[40,33],[52,35]]},
  ];
  for(const g of S.GD)if(g.tower)S.map[g.p[1]][g.p[0]]='W';
  clearGuardPaths(S.GD,STARTS);

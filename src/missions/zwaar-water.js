@@ -92,6 +92,9 @@ function buildMap(){
   {route:[[6,20],[6,8],[9,4]]},
   {p:[56,19],looks:[PI,PI/2,-PI/2]},
   {route:[[24,7],[34,5],[40,5]]},
+  {dog:true,route:[[24,27],[34,27]]},
+  {dog:true,route:[[38,34],[44,34]]},
+  {dog:true,route:[[55,26],[60,31]]},
  ];
  for(const g of S.GD)if(g.tower)S.map[g.p[1]][g.p[0]]='W';
  clearGuardPaths(S.GD,STARTS);
@@ -106,6 +109,7 @@ export const MISSION={
  COMMANDO_DEFS:team(STARTS,{jens:{bombs:4}},['bram','lotte','jens','noor','mira','daan']),START_CAM:[8,38],
  POSTNAMES:['westpoort noord','westpoort zuid','oostpoort noord','oostpoort zuid','toren noordwest','toren noordoost','toren zuidwest','toren zuidoost','hallen','hoofdplein','hoofdgebouw','werkplaats','tankput','tussen de tanks','zuidhallen','aggregaat noord','aggregaat zuid','noordkant','noordoosthoek','brug west','brug oost','spoorbrug','westoever','zuidwestpad','directiehuis','meerpad','oostveld','zuidspoor','zuidweg','westbos','oostwacht','noordweg'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,GUARD_FAR:7.5,RADIO:30,
+ NOISE:[{x:28.5,y:14,r:4.2},{x:28.5,y:22,r:4.2}],
  AMBIENT:{dark:'rgba(6,10,28,.66)',mini:'rgba(10,14,34,.32)',fog:0,crickets:false},
  OBJECTIVES:[
   {id:'hanna',type:'rescue',at:[46.4,26.6],face:PI,who:HANNA,text:'Bevrijd Hanna uit de werkplaats aan de oostkant',doneText:'Hanna is vrij en gaat met jullie mee!'},

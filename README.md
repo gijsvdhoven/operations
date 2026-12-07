@@ -61,7 +61,11 @@ Elke missie kiest zijn eigen team. In de briefing staat wie er meegaat en wat ze
 
 - **Kijkkegels:** in het nabije deel word je altijd gezien, in het verre deel alleen als je rechtop staat of onder een lamp.
 - **Zoeklicht:** de wachttoren ziet je in de lichtbundel, behalve gebukt in een bosje.
-- **Geluid:** rechtop lopen op grind, weg of hout hoor je verder dan op gras.
+- **Geluid:** een kring laat zien hoe ver een geluid draagt. Rechtop lopen op grind, weg of hout hoor je verder dan op gras. Een bewaker die iets hoorde, krijgt een oor-icoon.
+- **Rennen:** dubbel tikken op dezelfde plek. Snel, maar overal goed te horen.
+- **Lawaai als dekking:** rond aggregaten en bronnen in `NOISE` (motor, molen, gemaal) hoort niemand je voetstappen.
+- **Bewakers horen:** stappen en gefluit van bewakers in de buurt klinken links of rechts; in Veteraan en Elite zie je een oor-kringetje waar je een onzichtbare bewaker hoort.
+- **Waakhonden** (zware missies): ruiken je van dichtbij, ook gebukt in een bosje, horen twee keer zo ver, blaffen bewakers erbij en bijten. Ze staan niet op de radio.
 - **Lichamen:** sleep ze weg en verstop ze in een bosje, in het donker of in de rivier.
 - **Radio:** standaard elke 45 seconden roept het hoofdkwartier de posten op. Wie niet antwoordt, krijgt bezoek.
 - **Schuilplaats:** het startpunt ligt onder een camouflagenet. Daaronder ziet en hoort niemand je, en ook lichamen blijven er onzichtbaar. Geen enkele patrouille loopt erdoorheen.
@@ -100,6 +104,7 @@ src/engine/
   update.js             spelstap per frame, einde missie
   mapkit.js             hulpjes voor kaartbouw (rechthoeken, splines)
   specialists.js        vaardigheden van Noor, Mira en Daan, lampen als speltoestand, struikeldraden
+  sound.js              geluidskringen, lawaai als dekking, bewakers horen (stereo), waakhonden
 src/render/
   terrain.js            eenmalige terreingeneratie (ruis, rivier, wegen)
   objects.js            statische objecten: bomen, gebouwen, bruggen, hek
@@ -143,6 +148,8 @@ Een missie is één bestand in `src/missions/` dat een `MISSION`-object exportee
 | `WATER` | rivieren (`river`), horizontaal water (`hriver`) en vijvers (`pond`) |
 | `BUILDINGS`, `LAMPS`, `PROPS`, `YARDS`, `FIELDS` | gebouwen (daken `tiles`, `wood`, `metal`, `slate`, `arch`, met `turrets` en extra `doors`), lampen (met `grid` hangen ze aan een aggregaat), rekwisieten (trucks, poorten, kranen, boten, `wagons`, `gens`), erven (`kind:'concrete'`, `marks:'runway'`) en akkers |
 | `RADIO` | seconden tussen radiocontroles (standaard 45) |
+| `NOISE` | lawaaibronnen `{x,y,r}` die voetstappen overstemmen; aggregaten tellen automatisch mee |
+| `S.GD` met `dog:true` | een waakhond in plaats van een bewaker (`route` of `p`) |
 | `onGroupDone` | functie per doelgroep die draait als de hele groep vernietigd is (bijvoorbeeld de brug laten instorten) |
 | `AMBIENT` | duisternis, mist en of er krekels zijn |
 | `GUARD_FAR` | standaard kijkbereik van de bewakers; per bewaker kan ook `far` en `fov` |

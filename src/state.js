@@ -7,5 +7,6 @@ export const S={
  selected:null,mode:null,paused:false,showCones:true,started:false,over:false,objectiveDone:false,ready:false,
  stats:null,alarmT:0,shake:0,endTimer:-1,endInfo:null,uiT:0,radioT:45,cricketT:3,time:0,
  obj:[],alertT:0,diff:'normal',seen:null,vis:null,ghosts:{},visT:0,exfilSet:null,mi:0,
+ rings:[],lastTap:null,
  terrainReady:false,AC:null,muted:false,noiseBuf:null,
 };

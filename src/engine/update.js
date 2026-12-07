@@ -9,11 +9,13 @@ import {explode} from './effects.js';
 import {makeNoise,radioCheck,updateGuard} from './guards.js';
 import {updateCommando} from './squad.js';
 import {updateTraps} from './specialists.js';
+import {updateGuardSounds,updateRings} from './sound.js';
 
 function update(dt){
  S.stats.time+=dt;S.time+=dt;
  for(const c of S.squad)updateCommando(c,dt);
- for(const g of S.guards)updateGuard(g,dt);
+ for(const g of S.guards){updateGuard(g,dt);updateGuardSounds(g,dt);}
+ updateRings(dt);
  if(S.jamT>0){S.jamT-=dt;if(S.jamT<=0){S.jamT=0;S.jamNote=0;toast('De radio werkt weer',false,'radio');}}
  else S.radioT-=dt;
  updateTraps();
