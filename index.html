@@ -19,6 +19,7 @@
 <canvas id="mini"></canvas>
 <div id="alarm">ALARM</div>
 <div id="wary"><span class="ii" data-i="eye"></span> Verhoogde paraatheid <b id="waryT"></b></div>
+<div id="jam"><span class="ii" data-i="jam"></span> Radio gestoord <b id="jamT"></b></div>
 <div id="toasts"></div>
 <div id="paused">PAUZE</div>
 <div id="bottom">
@@ -36,7 +37,7 @@
 <div class="ov show" id="ovMenu"><div class="pnl">
   <p class="sub" style="margin-top:12px">Sluiptactiek in de geest van de jaren-90-klassiekers</p>
   <h1>Operations</h1>
-  <p>Kies een missie. Je team: Bram (soldaat), Lotte (sluipschutter) en Jens (genist).</p>
+  <p>Kies een missie. Elke missie heeft een eigen team van specialisten.</p>
   <h2>Moeilijkheid</h2>
   <div id="modes" class="modes"></div>
   <p class="note" id="modeDesc"></p>
@@ -50,11 +51,7 @@
   <h1 id="bTitle"></h1>
   <div class="brief" id="bBody"></div>
   <h2>Het team</h2>
-  <div class="team">
-    <div class="mem"><span class="ic" style="background:#54703a">B</span><div><b>Bram</b> <small>Soldaat</small><br><span class="ii" data-i="knife"></span> Mes: stil, maar alleen van achteren. Van voren kan de bewaker nog schreeuwen.<br><span class="ii" data-i="pistol"></span> Pistool met demper: 3 kogels, kort bereik, zacht.<br>Sleept lichamen het snelst.</div></div>
-    <div class="mem"><span class="ic" style="background:#806f46">L</span><div><b>Lotte</b> <small>Sluipschutter</small><br><span class="ii" data-i="rifle"></span> Geweer: 5 kogels, groot bereik. Richten kost tijd en je ziet de trefkans. Een schot is luid.<br><span class="ii" data-i="stone"></span> Steen: lokt bewakers naar een plek.</div></div>
-    <div class="mem"><span class="ic" style="background:#466050">J</span><div><b>Jens</b> <small>Genist</small><br><span class="ii" data-i="bomb"></span> Tijdbom: 2 stuks. Planten duurt even, daarna 5 seconden.<br><span class="ii" data-i="cut"></span> Hek knippen: maakt een stille doorgang.</div></div>
-  </div>
+  <div class="team" id="bTeam"></div>
   <h2>Zo werkt het</h2>
   <ul>
     <li>Tik op een teamlid of zijn kaartje onderin en tik op de kaart om te lopen. Nog eens op het kaartje tikken centreert de camera.</li>
@@ -68,7 +65,7 @@
     <li><b>Lichaam gevonden:</b> dan geldt anderhalve minuut verhoogde paraatheid. Bewakers kammen het gebied uit, kijken verder, reageren sneller en de radio controleert vaker.</li>
     <li>Gewond loop je langzamer. Met <span class="ii" data-i="pause"></span> pauzeer je, en dan kun je rustig bevelen geven.</li>
   </ul>
-  <p class="note">Toetsenbord: 1-4 kiezen, C bukken, Q/W vaardigheden, E slepen, S stop, spatie pauze, pijltjes scrollen, rechtermuisknop annuleert.</p>
+  <p class="note">Toetsenbord: 1-5 kiezen, C bukken, Q/W vaardigheden, E slepen, S stop, spatie pauze, pijltjes scrollen, rechtermuisknop annuleert.</p>
   <button class="big" id="bStart" disabled>Kaart wordt opgebouwd…</button>
 </div></div>
 

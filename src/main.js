@@ -1,9 +1,10 @@
 // Opstart, missiekeuze, init en game loop
 import {S} from './state.js';
-import {$,PI,T} from './core.js';
+import {$,PI,T,css,shC} from './core.js';
 import {mkGuard} from './engine/guards.js';
 import {update} from './engine/update.js';
 import {initObjectives} from './engine/objectives.js';
+import {initLights} from './engine/specialists.js';
 import {MISSIONS} from './missions/index.js';
 import {cam,clampCam,defaultZoom,resize,updateCam} from './render/camera.js';
 import {renderObjects} from './render/objects.js';
@@ -20,11 +21,11 @@ hydrateIcons();
 function init(){
  S.M.buildMap();if(!S.terrainReady)buildTerrain();renderObjects();
  S.squad=S.M.COMMANDO_DEFS.map(d=>({...d,x:(d.start[0]+.5)*T,y:(d.start[1]+.5)*T,hp:d.hp||3,crouch:false,path:[],face:-PI/2,alive:true,
-  task:null,drag:null,bombs:d.bombs||0,cd:0,hurt:0,moving:false,walk:0,dragAcc:0}));
- S.guards=S.GD.map(mkGuard);
+  task:null,drag:null,bombs:d.bombs||0,jams:d.jams||0,orders:d.orders||0,traps:d.traps||0,cool:{},cd:0,hurt:0,moving:false,walk:0,dragAcc:0}));
+ S.guards=S.GD.map(mkGuard);initLights();
  S.bombs=[];S.stones=[];S.tracers=[];S.particles=[];S.decals=[];S.timers=[];S.flashes=[];
  S.selected=S.squad[0];S.mode=null;S.paused=false;S.over=false;S.endTimer=-1;
- S.stats={kills:0,alarms:0,time:0};S.alarmT=0;S.alertT=0;S.shake=0;S.radioT=45;
+ S.stats={kills:0,alarms:0,time:0};S.alarmT=0;S.alertT=0;S.shake=0;S.radioT=S.M.RADIO||45;
  cam.z=defaultZoom();cam.x=S.M.START_CAM[0]*T;cam.y=S.M.START_CAM[1]*T;clampCam();
  initObjectives();resetSight();
  $('bEye').style.display='none';
@@ -46,6 +47,7 @@ function chooseMission(i){
  S.mi=i;S.M=MISSIONS[i];S.ready=false;S.started=false;S.terrainReady=false;
  document.title=`${S.M.name} · Operations`;
  $('bTitle').textContent=S.M.name;$('bTime').textContent=S.M.time;$('bBody').innerHTML=S.M.BRIEF+'<p><b style="color:var(--red)">Sneuvelt één teamlid, dan mislukt de missie.</b></p>';
+ $('bTeam').innerHTML=S.M.COMMANDO_DEFS.map(d=>`<div class="mem"><span class="ic" style="background:${css(shC(d.uni,-14))};border:2px solid ${css(d.ring)}">${d.name[0]}</span><div><b>${d.name}</b> <small>${d.role}</small><br>${(d.desc||'').replace(/\[(\w+)\]/g,(_,n)=>`<span class="ii">${svg(n)}</span>`)}</div></div>`).join('');
  $('bStart').disabled=true;$('bStart').textContent='Kaart wordt opgebouwd…';
  $('ovMenu').classList.remove('show');$('ovIntro').classList.add('show');
  setTimeout(()=>{init();S.ready=true;$('bStart').disabled=false;$('bStart').textContent='Start missie';},40);
@@ -61,6 +63,7 @@ function frame(now){
   $('alarm').classList.toggle('show',S.alarmT>0&&!S.over);
   const wary=S.alertT>0&&S.alarmT<=0&&!S.over;$('wary').classList.toggle('show',wary);
   if(wary){const s=Math.ceil(S.alertT);$('waryT').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}$('vig').classList.toggle('alarm',S.alarmT>0&&!S.over);
+  const jm=S.jamT>0&&!S.over;$('jam').classList.toggle('show',jm);if(jm)$('jamT').textContent=Math.ceil(S.jamT)+'s';
   S.uiT-=dt;if(S.uiT<=0){S.uiT=.25;updateUI();}
   render();
  }

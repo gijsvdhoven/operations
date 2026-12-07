@@ -7,6 +7,7 @@ import {hurt} from './squad.js';
 import {footR,seeBody,seeCommando} from './vision.js';
 import {toast} from '../ui.js';
 import {mode} from './sight.js';
+import {jammed,updateOrdered} from './specialists.js';
 
 function mkGuard(d,i){
  const p=d.p||d.route[0],x=(p[0]+.5)*T,y=(p[1]+.5)*T;
@@ -25,14 +26,14 @@ const searchTime=()=>S.alertT>0?24:7;
 function goAlert(g,pos,target){g.state='alert';g.sus=1;g.lastKnown={x:pos.x,y:pos.y};g.triedPath=false;g.path=[];g.searchT=searchTime();g.target=target;g.shootT=Math.max(g.shootT,.7);}
 // Een gevonden lichaam zet de hele bezetting op scherp: verhoogde paraatheid.
 function raiseAlarm(g,pos,target,kind){
- const body=kind==='body';
- if(body){const first=S.alertT<=0;S.alertT=Math.max(S.alertT,90);S.radioT=Math.min(S.radioT,10);
+ const body=kind==='body',jam=jammed();
+ if(body&&!jam){const first=S.alertT<=0;S.alertT=Math.max(S.alertT,90);S.radioT=Math.min(S.radioT,10);
   if(first)S.timers.push({t:1.2,fn:()=>toast('Verhoogde paraatheid: de bewakers zoeken het gebied af, kijken verder en reageren sneller.',true,'eye')});}
  goAlert(g,pos,target);
- for(const o of S.guards)if(o.alive&&o!==g&&dist(o,g)<(body?13:9)*T&&o.state!=='alert')goAlert(o,pos,null);
- alarm();
+ for(const o of S.guards)if(o.alive&&o!==g&&dist(o,g)<(jam?4:body?13:9)*T&&o.state!=='alert')goAlert(o,pos,null);
+ if(jam){if(body&&!S.jamNote){S.jamNote=1;toast('De radio is gestoord: hij kan het lichaam niet melden.',false,'jam');}}else alarm();
 }
-function alarm(){if(S.alarmT<=0){S.stats.alarms++;sfx.alarm();}S.alarmT=4;}
+function alarm(){if(jammed())return;if(S.alarmT<=0){S.stats.alarms++;sfx.alarm();}S.alarmT=4;}
 function startInvestigate(g,pos){
  g.sus=Math.max(g.sus,.35);
  if(g.tower){g.beamFocus={x:pos.x,y:pos.y,t:5};return;}
@@ -72,6 +73,7 @@ function updateTowerBeam(g,dt){
  g.face=angTo(g,g.spot);
 }
 function updateGuard(g,dt){
+ if(g.peekT>0)g.peekT-=dt;
  if(!g.alive){
   if(g.floating){g.ft+=dt;if(g.ft<1){g.x+=(g.fx-g.x)*Math.min(1,dt*4);g.y+=(g.fy-g.y)*Math.min(1,dt*4);}else{g.y+=26*dt;g.x=g.fx+Math.sin(g.ft*1.3)*3;g.face+=.2*dt;}
    if(g.ft>5)g.sunk=true;}
@@ -118,6 +120,7 @@ function updateGuard(g,dt){
    if(g.path.length)moveAlong(g,46,dt);
    else{g.invT-=dt;g.face+=1.4*dt;if(g.invT<=0){g.sus=0;goReturn(g);}}
    break;
+  case'ordered':updateOrdered(g,dt,moveAlong);break;
   case'return':
    if(g.path.length)moveAlong(g,38,dt);
    else{g.state=g.base;if(g.base==='patrol'){g.ri=g.retIdx||0;g.pauseT=0;}else g.lookT=1.5;}
@@ -147,7 +150,7 @@ function handleAlert(g,dt,vis){
 }
 function radioCheck(){
  const missing=S.guards.filter(g=>!g.alive&&!g.missed&&!g.discovered);
- sfx.radio();
+ if(jammed())return;sfx.radio();
  if(!missing.length)return;
  for(const d of missing){d.missed=true;
   const post=d.tower?d.home:d.route?d.route[0]:d.home;

@@ -4,6 +4,7 @@
 // Elite: alleen wat je team op dit moment ziet; eerder verkend gebied is gedimd.
 import {S} from '../state.js';
 import {H,T,W,inb,seeThrough} from '../core.js';
+import {SCOPE_R,scopeSpots} from './specialists.js';
 
 const MODES={
  easy:{name:'Verkenner',desc:'Zoals de klassiekers: je ziet de hele kaart en alle bewakers. Tik op een bewaker om zijn kijkkegel te zien.',fog:false,live:false,ghost:0,view:[48,32],alert:1},
@@ -20,12 +21,13 @@ function resetSight(){
 // Zichtstralen vanuit elk levend teamlid; muren, bomen en gebouwen houden het zicht tegen.
 function computeVis(){
  const vis=S.vis;vis.fill(0);
- for(const c of S.squad||[]){if(!c.alive)continue;
-  const R=(c.crouch?7:8.5)*T,n=96;
-  vis[Math.floor(c.y/T)*W+Math.floor(c.x/T)]=1;
-  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,dx=Math.cos(a),dy=Math.sin(a);
-   for(let d=8;d<=R;d+=10){const tx=Math.floor((c.x+dx*d)/T),ty=Math.floor((c.y+dy*d)/T);if(!inb(tx,ty))break;
-    vis[ty*W+tx]=1;if(!seeThrough(tx,ty))break;}}}
+ const cast=(x,y,R)=>{const tx0=Math.floor(x/T),ty0=Math.floor(y/T);if(inb(tx0,ty0))vis[ty0*W+tx0]=1;
+  for(let i=0;i<96;i++){const a=i/96*Math.PI*2,dx=Math.cos(a),dy=Math.sin(a);
+   for(let d=8;d<=R;d+=10){const tx=Math.floor((x+dx*d)/T),ty=Math.floor((y+dy*d)/T);if(!inb(tx,ty))break;
+    vis[ty*W+tx]=1;if(!seeThrough(tx,ty))break;}}};
+ for(const c of S.squad||[])if(c.alive)cast(c.x,c.y,(c.crouch?7:8.5)*T);
+ // verrekijker: Noor kijkt een tijdje in een verder gebied
+ for(const a of scopeSpots())cast(a.x,a.y,SCOPE_R*T);
  for(let i=0;i<vis.length;i++)if(vis[i])S.seen[i]=1;
 }
 const tileVis=(x,y)=>{const tx=Math.floor(x/T),ty=Math.floor(y/T);return inb(tx,ty)&&S.vis[ty*W+tx]===1;};

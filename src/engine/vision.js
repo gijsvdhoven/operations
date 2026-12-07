@@ -4,7 +4,7 @@ import {NEAR,NEAR_ALERT,T,tc,angDiff,dist,inBush,inb,tAt,tileOf} from '../core.j
 import {los} from './path.js';
 
 function isLit(p){
- for(const l of S.M.LAMPS)if(Math.hypot(p.x-l.x*T,p.y-l.y*T)<l.r*T*.8)return true;
+ for(const l of S.lamps)if(l.on&&Math.hypot(p.x-l.x*T,p.y-l.y*T)<l.r*T*.8)return true;
  for(const t of S.tanks)if(t.destroyed){const c=tc(t);if(Math.hypot(p.x-c.x,p.y-c.y)<4.5*T)return true;}
  return false;
 }
@@ -22,13 +22,13 @@ function visZone(g,x,y,low,hidden,lit){
  if(hidden&&low&&d>T*1.4)return 0;
  return los(g.x,g.y,x,y)?zone:0;
 }
-function inSpot(g,c){return g.tower&&g.alive&&dist(c,g.spot)<1.35*T&&!(c.crouch&&inBush(c))&&los(g.x,g.y,c.x,c.y);}
+function inSpot(g,c){return g.tower&&g.alive&&!g.lightOff&&dist(c,g.spot)<1.35*T&&!(c.crouch&&inBush(c))&&los(g.x,g.y,c.x,c.y);}
 function seeCommando(g,c){let z=visZone(g,c.x,c.y,c.crouch&&!c.drag,inBush(c),isLit(c));if(!z&&inSpot(g,c))z=2;return z;}
 function seeBody(g,o){
  if(o.tower||o.floating||o.dragged)return false;
  if(inBush(o)&&dist(g,o)>T*1.4)return false;
  if(visZone(g,o.x,o.y,true,false,isLit(o))>0)return true;
- return g.tower&&g.alive&&dist(o,g.spot)<1.35*T&&!inBush(o)&&los(g.x,g.y,o.x,o.y);
+ return g.tower&&g.alive&&!g.lightOff&&dist(o,g.spot)<1.35*T&&!inBush(o)&&los(g.x,g.y,o.x,o.y);
 }
 function footR(c){
  if(!c.moving)return 0;

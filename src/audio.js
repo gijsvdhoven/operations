@@ -31,6 +31,8 @@ const sfx={
  tick(){tone(1800,.04,.05,'square');},
  radio(){noise(.25,.06,1800,'bandpass');tone(900,.06,.04,'square',0,.28);tone(900,.06,.04,'square',0,.4);noise(.4,.05,1500,'bandpass',.5);},
  cricket(){for(let i=0;i<3;i++)tone(4300,.04,.012,'sine',0,i*.07);},
+ bird(){tone(2400,.12,.06,'sine',3300);tone(3100,.1,.05,'sine',2200,.16);tone(2600,.14,.05,'sine',3500,.3);},
+ jam(){noise(1.2,.08,2600,'bandpass');for(let i=0;i<6;i++)tone(400+i*170,.08,.03,'sawtooth',900,i*.12);},
  win(){[523,659,784,1046].forEach((f,i)=>tone(f,.35,.12,'triangle',0,i*.16));},
  fail(){[392,330,262,196].forEach((f,i)=>tone(f,.45,.12,'triangle',0,i*.22));},
 };

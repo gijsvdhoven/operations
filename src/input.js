@@ -2,9 +2,10 @@
 import {S} from './state.js';
 import {bodyVisible,visibleToTeam} from './engine/sight.js';
 import {sfx} from './audio.js';
-import {H,T,W,angTo,clamp,cv,dist,mini,walkable} from './core.js';
+import {$,H,T,W,angTo,clamp,cv,dist,mini,walkable} from './core.js';
 import {los,pathWorld} from './engine/path.js';
 import {AB} from './engine/squad.js';
+import {birdCall,issueOrder,lightTargets,startLights,startScope} from './engine/specialists.js';
 import {cam,clampCam,minZoom,resize,s2w,stopPan} from './render/camera.js';
 import {select,setMode,toast,updateUI} from './ui.js';
 
@@ -77,6 +78,16 @@ function abilityTap(c,m,wp,hr){
    const p=pathWorld(c,{x:(nx+.5)*T,y:(ny+.5)*T});if(!p)continue;let l=0,q=c;for(const s of p){l+=dist(q,s);q=s;}if(l<bl){bl=l;bestP=p;}}
   if(!bestP){toast('Jens kan dat stuk hek niet bereiken',true);return;}
   c.path=bestP;c.task={type:'cut',fx:ft[0],fy:ft[1],fc:{x:(ft[0]+.5)*T,y:(ft[1]+.5)*T}};}
+ else if(m==='scope'){if(dist(c,wp)>AB.scope.range*T){toast('Te ver, ook met een verrekijker',true);return;}if(!startScope(c,wp))return;}
+ else if(m==='call'){if(dist(c,wp)>AB.call.range*T){toast('Te ver weg voor een vogelroep',true);return;}if(c.cool.call>0)return;if(!birdCall(c,wp))return;}
+ else if(m==='order'){
+  if(!S.orderG){const g=nearestOf(seenGuards().filter(g=>!g.tower),wp,hr*1.3);if(!g){toast('Tik op een bewaker');return;}
+   if(g.state==='alert'||g.state==='search'){toast('Hij is al gealarmeerd en luistert niet meer naar de radio',true);return;}
+   S.orderG=g;$('hintTx').textContent=AB.order.hint2;sfx.click();return;}
+  if(!issueOrder(S.orderG,wp))return;S.orderG=null;}
+ else if(m==='lights'){const tg=nearestOf(lightTargets(),wp,hr*1.6);if(!tg){toast('Tik op een brandende lamp, een toren of een aggregaat');return;}if(!startLights(c,tg))return;}
+ else if(m==='trap'){const[tx,ty]=[Math.floor(wp.x/T),Math.floor(wp.y/T)];if(!walkable(tx,ty)){toast('Daar kun je geen draad spannen',true);return;}
+  const p=pathWorld(c,{x:(tx+.5)*T,y:(ty+.5)*T});if(!p){toast('Daar kan Daan niet komen',true);return;}c.path=p;c.task={type:'trap',prog:0};}
  setMode(null);updateUI();
 }
 

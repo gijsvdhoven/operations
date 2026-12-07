@@ -62,14 +62,15 @@ function hedge(P,width=.6){const pts=catmull(P,.2),xs=pts.map(p=>p[0]),ys=pts.ma
    if(S.map[y][x]==='.'&&distPL(x+.5,y+.5,pts)<width)S.map[y][x]=hash(x,y,7)<.35?'T':'b';}
 
 // ---- wegen en paden ----
-// roads: [{k:'road'|'path',hw,P:[[x,y],...]}]. Vult r.pts en markeert de tegels.
+// roads: [{k:'road'|'path'|'rail',hw,P:[[x,y],...]}]. Vult r.pts en markeert de tegels.
+// Spoor telt als harde ondergrond (grind), net als een weg.
 function layRoads(roads){
  for(const r of roads){r.pts=catmull(r.P,.2);
   const xs=r.pts.map(p=>p[0]),ys=r.pts.map(p=>p[1]);
   for(let y=Math.max(0,Math.floor(Math.min(...ys)-2));y<=Math.min(H-1,Math.ceil(Math.max(...ys)+2));y++)
    for(let x=Math.max(0,Math.floor(Math.min(...xs)-2));x<=Math.min(W-1,Math.ceil(Math.max(...xs)+2));x++){
     const t=S.map[y][x];if(t==='~'||t==='B')continue;const d=distPL(x+.5,y+.5,r.pts);
-    if(d<r.hw)S.map[y][x]=r.k==='road'||t==='='?'=':',';
+    if(d<r.hw)S.map[y][x]=r.k==='road'||r.k==='rail'||t==='='?'=':',';
     else if(d<r.hw+.6&&(t==='T'||t==='b'||t==='R'))S.map[y][x]='.';}}
  return roads;
 }

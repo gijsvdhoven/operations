@@ -34,7 +34,7 @@ function updateObjectives(){
  }
 }
 function addMember(d,at){
- const c={...d,x:at.x,y:at.y,hp:d.hp||3,crouch:false,path:[],face:-PI/2,alive:true,task:null,drag:null,bombs:0,cd:0,hurt:0,moving:false,walk:0,dragAcc:0};
+ const c={...d,x:at.x,y:at.y,hp:d.hp||3,crouch:false,path:[],face:-PI/2,alive:true,task:null,drag:null,bombs:0,jams:d.jams||0,orders:d.orders||0,traps:d.traps||0,cool:{},cd:0,hurt:0,moving:false,walk:0,dragAcc:0};
  S.squad.push(c);buildSquadUI();updateUI();sfx.win();
 }
 const inExfil=c=>S.exfilSet.has(Math.floor(c.x/T)+','+Math.floor(c.y/T));

@@ -3,6 +3,7 @@ import {S} from './state.js';
 import {initAudio,sfx} from './audio.js';
 import {$,css,inBush,shC} from './core.js';
 import {AB,dropBody} from './engine/squad.js';
+import {startJam} from './engine/specialists.js';
 import {isLit} from './engine/vision.js';
 import {init} from './main.js';
 import {svg} from './icons.js';
@@ -12,19 +13,23 @@ const toastBox=$('toasts');
 function toast(msg,bad,icon){const d=document.createElement('div');d.className='toast'+(bad?' bad':'');if(icon){d.innerHTML=svg(icon)+'<span></span>';d.lastChild.textContent=msg;}else d.textContent=msg;toastBox.appendChild(d);
  while(toastBox.children.length>3)toastBox.firstChild.remove();
  setTimeout(()=>d.classList.add('out'),2800);setTimeout(()=>d.remove(),3300);}
-function buildSquadUI(){const box=$('squad');box.innerHTML='';
+function buildSquadUI(){const box=$('squad');box.innerHTML='';box.classList.toggle('many',S.squad.length>=5);
  S.squad.forEach(c=>{const b=document.createElement('button');b.className='card';
   b.innerHTML=`<span class="ic" style="background:${css(shC(c.uni,-14))};border-color:${css(c.ring)}">${c.name[0]}</span><span class="tx"><span class="nm">${c.name}</span><span class="rl">${svg(c.icon)} ${c.short||c.role}</span><span class="hp"></span></span><span class="st"></span>`;
   b.onclick=()=>{if(!c.alive)return;select(c);panTo(c);sfx.click();};box.appendChild(b);c.el=b;});}
 function select(c){if(S.selected!==c)setMode(null,true);S.selected=c;updateUI();}
-function setMode(m,silent){S.mode=m;const h=$('hint');if(m){$('hintTx').textContent=AB[m].hint;h.classList.add('show');}else h.classList.remove('show');if(!silent)updateUI();}
+function setMode(m,silent){S.mode=m;S.orderG=null;const h=$('hint');if(m){$('hintTx').textContent=AB[m].hint;h.classList.add('show');}else h.classList.remove('show');if(!silent)updateUI();}
 function abLabel(c,a){
  if(a==='rifle')return[AB.rifle.icon,`Geweer ${c.ammo}`];
  if(a==='pistol')return[AB.pistol.icon,`Pistool ${c.ammo}`];
  if(a==='bomb')return[AB.bomb.icon,`Bom ${c.bombs}`];
+ if(a==='jam')return[AB.jam.icon,S.jamT>0?`Storen ${Math.ceil(S.jamT)}s`:`Storen ${c.jams}`];
+ if(a==='order')return[AB.order.icon,`Order ${c.orders}`];
+ if(a==='trap')return[AB.trap.icon,`Draad ${c.traps}`];
+ if(a==='scope'&&c.cool.scope>0)return[AB.scope.icon,'Kijker…'];
  return[AB[a].icon,AB[a].label];}
-function abDisabled(c,a){return!c.alive||a==='none'||((a==='rifle'||a==='pistol')&&c.ammo<=0)||(a==='bomb'&&c.bombs<=0);}
-function statusIcon(c){if(!c.alive)return['dead',''];if(c.task&&c.task.type==='aim')return['rifle','aim'];if(c.drag)return['drag',''];if(c.crouch&&inBush(c))return['bush','hid'];if(isLit(c))return['lamp','lit'];if(c.crouch)return['crouch',''];return['',''];}
+function abDisabled(c,a){return!c.alive||a==='none'||((a==='rifle'||a==='pistol')&&c.ammo<=0)||(a==='bomb'&&c.bombs<=0)||(a==='jam'&&(c.jams<=0||S.jamT>0))||(a==='order'&&c.orders<=0)||(a==='trap'&&c.traps<=0)||((a==='scope'||a==='call')&&(c.cool[a]||0)>0);}
+function statusIcon(c){if(!c.alive)return['dead',''];if(c.task&&c.task.type==='aim')return['rifle','aim'];if(c.task&&c.task.type==='scope')return['scope','aim'];if(c.task&&c.task.type==='jam')return['jam','aim'];if(c.drag)return['drag',''];if(c.crouch&&inBush(c))return['bush','hid'];if(isLit(c))return['lamp','lit'];if(c.crouch)return['crouch',''];return['',''];}
 function setIcon(el,name){if(el.dataset.i!==name){el.dataset.i=name;el.innerHTML=svg(name);}}
 function updateUI(){
  if(!S.squad)return;
@@ -38,7 +43,7 @@ function updateUI(){
  $('aStop').disabled=!c.alive;
 }
 function toggleCrouch(){const c=S.selected;if(!c||!c.alive||c.drag)return;c.crouch=!c.crouch;sfx.click();updateUI();}
-function useAbility(i){const c=S.selected;if(!c||!c.alive)return;const a=c.ab[i];if(abDisabled(c,a))return;setMode(S.mode===a?null:a);sfx.click();}
+function useAbility(i){const c=S.selected;if(!c||!c.alive)return;const a=c.ab[i];if(abDisabled(c,a))return;if(AB[a].instant){setMode(null);if(a==='jam')startJam(c);updateUI();return;}setMode(S.mode===a?null:a);sfx.click();}
 function dragButton(){const c=S.selected;if(!c||!c.alive)return;if(c.drag){dropBody(c);sfx.click();return;}setMode(S.mode==='drag'?null:'drag');sfx.click();}
 function stopUnit(){const c=S.selected;if(!c)return;c.path=[];c.task=null;setMode(null);}
 function togglePause(){if(!S.started||S.over)return;S.paused=!S.paused;$('paused').style.display=S.paused?'block':'none';setIcon($('bPause'),S.paused?'play':'pause');}

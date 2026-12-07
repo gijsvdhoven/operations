@@ -6,6 +6,7 @@ import {spark} from './effects.js';
 import {alarm,goAlert,killGuard,makeNoise} from './guards.js';
 import {los,moveAlong,pathWorld} from './path.js';
 import {isLit} from './vision.js';
+import {updateSpecialTask} from './specialists.js';
 import {renderObjects} from '../render/objects.js';
 import {toast,updateUI} from '../ui.js';
 
@@ -18,6 +19,12 @@ const AB={
  cut:{label:'Knippen',icon:'cut',hint:'Tik op een stuk hek om erdoor te knippen'},
  none:{label:'—',icon:'',hint:''},
  drag:{label:'Slepen',icon:'drag',hint:'Tik op een lichaam om het weg te slepen'},
+ scope:{label:'Kijker',icon:'scope',range:16,hint:'Tik op de plek waar Noor naar moet kijken'},
+ call:{label:'Lokroep',icon:'bird',range:9,hint:'Tik waar de bewaker heen moet komen'},
+ jam:{label:'Storen',icon:'jam',instant:true,hint:''},
+ order:{label:'Order',icon:'order',hint:'Tik op de bewaker die de valse order krijgt',hint2:'Tik nu op de plek waar hij heen moet'},
+ lights:{label:'Licht uit',icon:'bulbOff',hint:'Tik op een lamp, een wachttoren of een aggregaat'},
+ trap:{label:'Draad',icon:'trap',hint:'Tik waar Daan de struikeldraad moet spannen'},
 };
 function hitChance(c,g,w){
  const d=dist(c,g)/T;let p;
@@ -29,11 +36,11 @@ function hitChance(c,g,w){
 }
 function updateCommando(c,dt){
  if(!c.alive)return;
- c.hurt=Math.max(0,c.hurt-dt);c.cd=Math.max(0,c.cd-dt);
+ c.hurt=Math.max(0,c.hurt-dt);c.cd=Math.max(0,c.cd-dt);for(const k in c.cool)c.cool[k]=Math.max(0,c.cool[k]-dt);
  const wound=[0,.7,.85,1][Math.max(0,c.hp)];
- let speed=(c.drag?c.dragSpd:c.crouch?50:84)*wound;
+ let speed=(c.drag?c.dragSpd:c.crouch?50:84)*wound*(c.drag?1:c.spd||1);
  const t=c.task;
- if(t){
+ if(t&&!updateSpecialTask(c,t,dt)){
   if(t.type==='knife'){const g=t.target;
    if(!g.alive)c.task=null;
    else{const d=dist(c,g);

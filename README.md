@@ -13,6 +13,10 @@ Kies een missie in het menu. Gehaalde missies krijgen een vinkje (opgeslagen in 
 | 1 | **Operatie Zwarte Rivier** | Schemering | Steek de rivier over, blaas het brandstofdepot op en ontsnap met de rubberboot. |
 | 2 | **Operatie Stille Haven** | Nacht | Knip radiotelegrafiste Mira los uit een ren achter een pakhuis en breng haar naar de roeiboot. Mira loopt daarna mee, ongewapend en gewond. |
 | 3 | **Operatie Witte Molen** | Ochtendmist | Steel het codeboek uit de boerderij, blaas de radiomast op en verdwijn in het bos. Een uitkijkpost in de molen kijkt met een verrekijker heel ver over de akkers. |
+| 4 | **Operatie Spoorbrug** | Schemering | Blaas beide landhoofden van een stalen spoorbrug op, één aan elke oever. Introduceert **Noor**, de verkenner. |
+| 5 | **Operatie Stoorzender** | Nacht | Steel een codemachine uit een kasteel en blaas de zendmast in de tuin op. De radio controleert hier elke 30 seconden. Introduceert **Mira** als radiotelegrafiste. |
+| 6 | **Operatie Lichtval** | Nacht | Vernietig twee jagers op een fel verlicht vliegveld met twee zoeklichttorens. Introduceert **Daan**, de monteur. |
+| 7 | **Operatie Laatste Trein** | Mistige nacht | Bevrijd een piloot uit een goederenwagon en blaas de locomotief op, met Noor, Mira, Daan en Jens. |
 
 ## Moeilijkheid
 
@@ -35,6 +39,11 @@ Doelen en het ophaalpunt zijn in elke modus zichtbaar.
 | **Bram** | Soldaat | Mes (stil, alleen van achteren), pistool met demper. Sleept lichamen het snelst. |
 | **Lotte** | Sluipschutter | Geweer met groot bereik en trefkans, steen gooien om bewakers af te leiden. |
 | **Jens** | Genist | Tijdbommen, hek doorknippen. |
+| **Noor** | Verkenner | Verrekijker: kijkt 7 seconden in een gebied tot 16 tegels ver, ook in het donker, en toont daar de kijkkegels. Lokroep: een vogelroep lokt precies één bewaker naar een plek, zonder argwaan. Loopt het snelst. |
+| **Mira** | Radiotelegrafiste | Storen (2×): 25 seconden geen radio, dus geen paraatheid na een gevonden lichaam, geen radiocontrole en alarm blijft lokaal. Valse order (3×): stuur een bewaker naar een plek waar hij even post. |
+| **Daan** | Monteur | Licht uit: saboteer een lamp, het zoeklicht van een toren of een aggregaat (dan gaan alle lampen op dat net uit). Een bewaker in de buurt komt kijken. Struikeldraad (3×): een bewaker die erover loopt, valt stil uit. |
+
+Elke missie kiest zijn eigen team. In de briefing staat wie er meegaat en wat ze kunnen.
 
 ## Spelregels in het kort
 
@@ -42,7 +51,7 @@ Doelen en het ophaalpunt zijn in elke modus zichtbaar.
 - **Zoeklicht:** de wachttoren ziet je in de lichtbundel, behalve gebukt in een bosje.
 - **Geluid:** rechtop lopen op grind, weg of hout hoor je verder dan op gras.
 - **Lichamen:** sleep ze weg en verstop ze in een bosje, in het donker of in de rivier.
-- **Radio:** elke 45 seconden roept het hoofdkwartier de posten op. Wie niet antwoordt, krijgt bezoek.
+- **Radio:** standaard elke 45 seconden roept het hoofdkwartier de posten op. Wie niet antwoordt, krijgt bezoek.
 - **Missie mislukt** zodra één teamlid sneuvelt.
 
 ## Starten
@@ -76,9 +85,11 @@ src/engine/
   effects.js            explosies
   update.js             spelstap per frame, einde missie
   mapkit.js             hulpjes voor kaartbouw (rechthoeken, splines)
+  specialists.js        vaardigheden van Noor, Mira en Daan, lampen als speltoestand, struikeldraden
 src/render/
   terrain.js            eenmalige terreingeneratie (ruis, rivier, wegen)
   objects.js            statische objecten: bomen, gebouwen, bruggen, hek
+  objects2.js           spoor-, vliegveld- en treinobjecten: landhoofd, jager, locomotief, wagon, aggregaat, stalen brug
   scene.js              per-frame tekenen: soldaten, schemering, licht, HUD
   camera.js             camera, zoom, schermformaat
 src/ui.js · input.js · audio.js
@@ -88,10 +99,14 @@ src/engine/objectives.js  doelen: vernietigen, ophalen, bevrijden, ophaalpunt
 src/engine/sight.js     moeilijkheidsmodi, zicht van het team, verkende gebieden, merktekens
 src/missions/
   index.js              lijst met missies in speelvolgorde
-  team.js               het vaste team (Bram, Lotte, Jens)
+  team.js               alle specialisten; een missie kiest wie meegaat
   zwarte-rivier.js      missie 1
   stille-haven.js       missie 2
   witte-molen.js        missie 3
+  spoorbrug.js          missie 4
+  stoorzender.js        missie 5
+  lichtval.js           missie 6
+  laatste-trein.js      missie 7
 ```
 
 ### Principes
@@ -107,18 +122,20 @@ Een missie is één bestand in `src/missions/` dat een `MISSION`-object exportee
 | Veld | Wat |
 | --- | --- |
 | `id`, `name`, `time`, `sub`, `BRIEF` | naam, tijdstip, korte omschrijving en briefing (HTML) |
-| `COMMANDO_DEFS` | `team([[x,y],...])` met de startposities |
+| `COMMANDO_DEFS` | `team(starts, aanpassingen, ids)`: startposities, eventuele aanpassingen (`{jens:{bombs:3}}`) en wie meegaat (`['noor','bram','jens']`) |
 | `buildMap()` | vult `S.map`, `S.tanks` (doelen om op te blazen), `S.GD` (bewakers) en `S.LAY` (bruggen, wegen, steiger, `exfil`-tegels, boot) |
 | `WATER` | rivieren (`river`), horizontaal water (`hriver`) en vijvers (`pond`) |
-| `BUILDINGS`, `LAMPS`, `PROPS`, `YARDS`, `FIELDS` | gebouwen, lampen, rekwisieten (trucks, poorten, kranen, boten), erven en akkers |
+| `BUILDINGS`, `LAMPS`, `PROPS`, `YARDS`, `FIELDS` | gebouwen (daken `tiles`, `wood`, `metal`, `slate`, `arch`, met `turrets` en extra `doors`), lampen (met `grid` hangen ze aan een aggregaat), rekwisieten (trucks, poorten, kranen, boten, `wagons`, `gens`), erven (`kind:'concrete'`, `marks:'runway'`) en akkers |
+| `RADIO` | seconden tussen radiocontroles (standaard 45) |
+| `onGroupDone` | functie per doelgroep die draait als de hele groep vernietigd is (bijvoorbeeld de brug laten instorten) |
 | `AMBIENT` | duisternis, mist en of er krekels zijn |
 | `GUARD_FAR` | standaard kijkbereik van de bewakers; per bewaker kan ook `far` en `fov` |
-| `OBJECTIVES` | doelen van het type `destroy` (groep in `S.tanks`), `pickup` (plek + voorwerp) of `rescue` (plek + nieuw teamlid) |
+| `OBJECTIVES` | doelen van het type `destroy` (groep in `S.tanks`, soorten `tank`, `mast`, `pier`, `plane`, `loco`; klaar als de hele groep weg is), `pickup` (plek + voorwerp) of `rescue` (plek + nieuw teamlid) |
 | `EXFIL` | tekst en icoon voor het ophaalpunt en de eindtekst |
 
-`src/engine/mapkit.js` heeft hulpjes voor het meeste werk: `vegetate`, `paintWater`, `placeBridge`, `layRoads`, `fenceRect`, `hedge` en `clearGuardPaths`.
+`src/engine/mapkit.js` heeft hulpjes voor het meeste werk: `vegetate`, `paintWater`, `placeBridge` (met `style:'steel'` voor een spoorbrug), `layRoads` (`road`, `path` of `rail`), `fenceRect`, `hedge` en `clearGuardPaths`.
 
 ## Bediening
 
 - Tik op een teamlid of zijn kaartje om te selecteren, tik op de kaart om te lopen. Slepen = scrollen, knijpen = zoomen.
-- Toetsenbord: `1`–`4` kiezen, `C` bukken, `Q`/`W` vaardigheden, `E` slepen, `S` stop, spatie pauze, pijltjes scrollen.
+- Toetsenbord: `1`–`5` kiezen, `C` bukken, `Q`/`W` vaardigheden, `E` slepen, `S` stop, spatie pauze, pijltjes scrollen.
