@@ -15,6 +15,10 @@ npm run preview   # build lokaal bekijken
 
 Er is geen framework en er zijn geen runtime-dependencies, alleen Vite als dev-tool. De bron bestaat uit gewone ES-modules, dus `python3 -m http.server` in de projectmap werkt ook.
 
+## Online zetten
+
+Elke push naar `main` bouwt het spel en zet het op GitHub Pages via `.github/workflows/deploy.yml`. Dit hoef je maar één keer in te stellen: zet onder **Settings → Pages → Build and deployment → Source** de bron op **GitHub Actions**. Het spel staat daarna op `https://<gebruiker>.github.io/silent-wire/`. Dankzij `base: './'` in `vite.config.js` werken de paden ook in die submap.
+
 ## Structuur
 
 ```
