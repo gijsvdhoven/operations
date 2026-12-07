@@ -9,6 +9,8 @@ import {grass,makeShelter,reedBelts} from './engine/mapkit.js';
 import {placeRacks} from './engine/disguise.js';
 import {initVehicles} from './engine/vehicles.js';
 import {MISSIONS,PLAYGROUND} from './missions/index.js';
+import {TEAM} from './missions/team.js';
+import {AB} from './engine/squad.js';
 import {cam,clampCam,defaultZoom,resize,updateCam} from './render/camera.js';
 import {renderObjects} from './render/objects.js';
 import {render} from './render/scene.js';
@@ -52,7 +54,10 @@ function chooseMission(i){
  S.mi=i;S.M=i==='pg'?PLAYGROUND:MISSIONS[i];setMapSize(S.M.W||48,S.M.H||32);S.ready=false;S.started=false;S.terrainReady=false;
  document.title=`${S.M.name} · Operations`;
  $('bTitle').textContent=S.M.name;$('bTime').textContent=S.M.time;$('bBody').innerHTML=S.M.BRIEF+(S.M.sandbox?'':'<p><b style="color:var(--red)">Sneuvelt één teamlid, dan mislukt de missie.</b></p>');
- $('bTeam').innerHTML=S.M.COMMANDO_DEFS.map(d=>`<div class="mem"><span class="ic" style="background:${css(shC(d.uni,-14))};border:2px solid ${css(d.ring)}">${d.name[0]}</span><div><b>${d.name}</b> <small>${d.role}</small><br>${(d.desc||'').replace(/\[(\w+)\]/g,(_,n)=>`<span class="ii">${svg(n)}</span>`)}</div></div>`).join('');
+ // compact: per teamlid één regel met zijn vaardigheden; de volledige uitleg staat in het uitlegpaneel
+ const skills=d=>[...d.ab.filter(a=>a!=='none').map(a=>[AB[a].icon,AB[a].label]),...(d.disguise?[['uniform','Verkleden']]:[]),...(d.swim?[['wave','Zwemmen']]:[])].map(([i,l])=>`<span class="sk"><span class="ii">${svg(i)}</span>${l}</span>`).join('');
+ $('helpTeam').innerHTML=TEAM.map(d=>`<div class="mem"><span class="ic" style="background:${css(shC(d.uni,-14))};border:2px solid ${css(d.ring)}">${d.name[0]}</span><div><b>${d.name}</b> <small>${d.role}</small><br>${(d.desc||'').replace(/\[(\w+)\]/g,(_,n)=>`<span class="ii">${svg(n)}</span>`)}</div></div>`).join('');
+ $('bTeam').innerHTML=S.M.COMMANDO_DEFS.map(d=>`<div class="mem"><span class="ic" style="background:${css(shC(d.uni,-14))};border:2px solid ${css(d.ring)}">${d.name[0]}</span><div><b>${d.name}</b> <small>${d.role}</small><div class="sks">${skills(d)}</div></div></div>`).join('');
  $('bStart').disabled=true;$('bStart').textContent='Kaart wordt opgebouwd…';
  $('ovMenu').classList.remove('show');$('ovIntro').classList.add('show');
  setTimeout(()=>{init();S.ready=true;$('bStart').disabled=false;$('bStart').textContent='Start missie';},40);

@@ -58,7 +58,10 @@ $('hintX').onclick=()=>setMode(null);
 $('bPause').onclick=togglePause;
 $('bEye').onclick=()=>{S.showCones=!S.showCones;$('bEye').classList.toggle('on',S.showCones);toast(S.showCones?'Alle kijkkegels zichtbaar':'Kijkkegels uit: tik op een bewaker om de zijne te zien');};
 $('bSnd').onclick=()=>{S.muted=!S.muted;setIcon($('bSnd'),S.muted?'mute':'sound');};
-$('bHelp').onclick=()=>{if(S.started&&!S.paused)togglePause();$('bStart').textContent='Verder';$('ovIntro').classList.add('show');};
+// Uitleg: een apart paneel, te openen met ? in het spel of vanuit de briefing
+function openHelp(){S.helpPaused=S.started&&!S.paused&&!S.over;if(S.helpPaused)togglePause();$('ovHelp').classList.add('show');}
+$('bHelp').onclick=openHelp;$('bHow').onclick=openHelp;
+$('bHelpClose').onclick=()=>{$('ovHelp').classList.remove('show');if(S.helpPaused){S.helpPaused=false;togglePause();}};
 $('bStart').onclick=()=>{if(!S.ready)return;initAudio();$('ovIntro').classList.remove('show');
  if(!S.started){S.started=true;toast('Tip: kijk eerst hoe de bewakers bewegen. Pauzeren mag altijd.');}
  else if(S.paused)togglePause();};

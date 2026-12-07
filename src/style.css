@@ -114,6 +114,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mdone{display:flex;gap:1px}.mdone i .ico{width:13px;height:13px;color:rgba(255,255,255,.16)}.mdone i.on .ico{color:var(--brass)}
 #starTot{font-size:13px;font-weight:600;color:var(--brass);margin-left:8px;display:inline-flex;align-items:center;gap:4px}#starTot .ico{width:14px;height:14px}
 .mcard.pg{border-color:var(--brass)}.mcard.pg .mn .ico{width:20px;height:20px}
+.sks{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:3px}.sk{display:inline-flex;align-items:center;gap:3px;font-size:13px;color:var(--dim)}.sk .ii .ico{width:14px;height:14px}
 .mhead{margin:14px 0 2px;font-size:15px;color:var(--brass)}.mhead small{display:block;font-weight:400;font-size:12px;color:var(--dim)}
 .mcard{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:rgba(0,0,0,.28);border-radius:12px;padding:12px 14px;min-height:64px}
 .mcard:hover,.mcard:focus-visible{border-color:var(--brass);outline:none}
