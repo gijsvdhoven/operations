@@ -43,7 +43,10 @@ function board(c,v){
 function leave(c){const v=c.inVeh;if(!v)return;if(v.kind==='boat'&&!exitSpot(v)&&!c.swim){toast('Hier is geen kant om uit te stappen',true);return;}
  if(v.driver===c){v.driver=null;v.path=[];park(v);}else v.pass=v.pass.filter(p=>p!==c);
  const p=exitSpot(v)||{x:v.x,y:v.y};c.x=p.x;c.y=p.y;c.inVeh=null;c.path=[];sfx.click();updateUI();}
-function driveTo(c,wp){const v=c.inVeh;if(!v||v.driver!==c)return false;const p=pathWorld(v,wp);if(!p){toast(v.kind==='boat'?'Daar kan de boot niet komen':'Daar kan de wagen niet komen',true);return true;}v.path=p;return true;}
+// Tik je met de bestuurder van een boot op de oever, dan vaart de boot erheen en gaat iedereen aan land.
+function driveTo(c,wp){const v=c.inVeh;if(!v||v.driver!==c)return false;
+ const tx=Math.floor(wp.x/T),ty=Math.floor(wp.y/T);v.land=v.kind==='boat'&&walkable(tx,ty)?{x:wp.x,y:wp.y}:null;
+ const p=pathWorld(v,wp);if(!p){toast(v.kind==='boat'?'Daar kan de boot niet komen':'Daar kan de wagen niet komen',true);return true;}v.path=p;return true;}
 
 // Motor starten zonder te rijden: lawaai als dekking, en een bewaker komt kijken.
 function startEngine(c,v){
@@ -62,12 +65,16 @@ function updateVehicles(dt){
    if(!blocked&&v.kind==='boat'){moveAlong(v,70,dt);if(Math.random()<dt*6)S.particles.push({x:v.x-Math.cos(v.face)*20,y:v.y-Math.sin(v.face)*20,vx:0,vy:0,life:1,max:1,size:4,type:'dust'});}
    else if(!blocked){moveAlong(v,110,dt);if(Math.random()<dt*8)S.particles.push({x:v.x-Math.cos(v.face)*40,y:v.y-Math.sin(v.face)*40,vx:(Math.random()-.5)*20,vy:(Math.random()-.5)*20,life:.8,max:.8,size:5,type:'smoke'});}}
   v.wasRunning=run;
+  if(v.land&&v.driver&&!v.path.length)goAshore(v);
   if(v.engineT>0)v.engineT-=dt;
   const loud=v.kind==='truck'&&(run||v.engineT>0||!!v.driver);
   v.ringT-=dt;if(loud&&v.ringT<=0){v.ringT=.8;ring(v.x,v.y,4,'engine');}
   for(const c of[v.driver,...v.pass])if(c){c.x=v.x;c.y=v.y;c.face=v.face;c.moving=false;}
  }
 }
+function goAshore(v){const to=v.land;v.land=null;if(!exitSpot(v)){toast('Hier is geen kant om aan land te gaan',true);return;}
+ const crew=[v.driver,...v.pass];for(const c of crew){leave(c);const p=pathWorld(c,to);if(p)c.path=p;}
+ toast(crew.length>1?'Iedereen gaat aan land':`${crew[0].name} gaat aan land`,false,'boat');}
 // Lawaaibronnen voor sound.js: rijdende of stationair draaiende wagens.
 const engineNoise=()=>(S.vehicles||[]).filter(v=>v.kind==='truck'&&(v.driver||v.engineT>0)).map(v=>({x:v.x,y:v.y,r:4}));
 

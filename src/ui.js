@@ -49,10 +49,11 @@ function updateUI(){
  const c=S.selected;if(!c)return;
  const cr=$('aCrouch');setIcon(cr.querySelector('.i'),c.crouch?'stand':'crouch');cr.querySelector('.l').textContent=c.crouch?'Opstaan':'Bukken';cr.classList.toggle('on',c.crouch);cr.disabled=!c.alive||!!c.drag;
  ['aA1','aA2','aA3','aA4'].forEach((id,i)=>{const a=c.ab[i],b=$(id);b.hidden=!a;if(!a)return;const[ic,l]=abLabel(c,a);setIcon(b.querySelector('.i'),ic);b.querySelector('.l').textContent=l;b.classList.toggle('on',S.mode===a);b.disabled=abDisabled(c,a);});
- const x=$('aCtx'),[ci,cl,,on]=ctxAction(c);setIcon(x.querySelector('.i'),ci);x.querySelector('.l').textContent=cl;x.classList.toggle('on',!!on);x.disabled=!c.alive||c.inVeh;
+ const x=$('aCtx'),[ci,cl,,on]=ctxAction(c);setIcon(x.querySelector('.i'),ci);x.querySelector('.l').textContent=cl;x.classList.toggle('on',!!on);x.disabled=!c.alive;
 }
 // Eén knop die meebeweegt met wat er nu kan: loslaten, neerzetten, ontsteken, opstaan, uniform of slepen.
 function ctxAction(c){
+ if(c.inVeh)return[c.inVeh.kind==='boat'?'boat':'truck','Uitstappen',()=>leave(c),1];
  if(c.drag)return['drop','Loslaten',()=>dropBody(c),1];
  if(c.carrying)return['drum','Neerzetten',()=>dropBarrel(c),1];
  if(c.mg)return['mg','Opstaan',()=>leaveMg(c),1];
@@ -63,7 +64,7 @@ function ctxAction(c){
 }
 function toggleCrouch(){const c=S.selected;if(!c||!c.alive||c.drag)return;c.crouch=!c.crouch;c.run=false;sfx.click();updateUI();}
 function useAbility(i){const c=S.selected;if(!c||!c.alive)return;const a=c.ab[i];if(!a||abDisabled(c,a))return;if(a==='drive'&&c.inVeh){leave(c);return;}if(AB[a].instant){setMode(null);if(a==='jam')startJam(c);if(a==='dive'){if(c.diving){c.diving=false;c.cool.dive=2;}else{c.diving=true;c.breath=10;sfx.splash();}}updateUI();return;}setMode(S.mode===a?null:a);sfx.click();}
-function ctxButton(){const c=S.selected;if(!c||!c.alive||c.inVeh)return;ctxAction(c)[2]();sfx.click();updateUI();}
+function ctxButton(){const c=S.selected;if(!c||!c.alive)return;ctxAction(c)[2]();sfx.click();updateUI();}
 function stopUnit(){const c=S.selected;if(!c)return;c.path=[];c.task=null;setMode(null);}
 function togglePause(){if(!S.started||S.over)return;S.paused=!S.paused;$('paused').style.display=S.paused?'block':'none';setIcon($('bPause'),S.paused?'play':'pause');}
 $('aCrouch').onclick=toggleCrouch;['aA1','aA2','aA3','aA4'].forEach((id,i)=>$(id).onclick=()=>useAbility(i));$('aCtx').onclick=ctxButton;
