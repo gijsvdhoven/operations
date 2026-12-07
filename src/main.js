@@ -8,7 +8,7 @@ import {initLights} from './engine/specialists.js';
 import {grass,makeShelter,reedBelts} from './engine/mapkit.js';
 import {placeRacks} from './engine/disguise.js';
 import {initVehicles} from './engine/vehicles.js';
-import {MISSIONS} from './missions/index.js';
+import {MISSIONS,PLAYGROUND} from './missions/index.js';
 import {cam,clampCam,defaultZoom,resize,updateCam} from './render/camera.js';
 import {renderObjects} from './render/objects.js';
 import {render} from './render/scene.js';
@@ -38,9 +38,10 @@ function init(){
 
 // ---- missiekeuze en briefing ----
 function showMenu(){
+ $('pgSlot').innerHTML=`<button class="mcard pg" data-m="pg"><span class="mn">${svg('target')}</span><span class="mt"><b>${PLAYGROUND.name}</b><small>${PLAYGROUND.sub}</small></span></button>`;
  $('mList').innerHTML=MISSIONS.map((m,i)=>(m.hard&&!(MISSIONS[i-1]||{}).hard?'<h3 class="mhead">Zware missies <small>dubbel zo groot terrein, groter team</small></h3>':'')+`<button class="mcard" data-m="${i}"><span class="mn">${i+1}</span><span class="mt"><b>${m.name}</b><small>${m.time} · ${m.sub}</small></span><span class="mdone">${[0,1,2].map(k=>`<i class="${k<bestStars(m.id)?'on':''}">${svg('star')}</i>`).join('')}</span></button>`).join('');
  const tot=MISSIONS.reduce((a,m)=>a+bestStars(m.id),0);$('starTot').innerHTML=`${svg('star')} ${tot} van ${MISSIONS.length*3}`;
- for(const b of $('mList').querySelectorAll('.mcard'))b.onclick=()=>chooseMission(+b.dataset.m);
+ for(const b of document.querySelectorAll('#mList .mcard,#pgSlot .mcard'))b.onclick=()=>chooseMission(b.dataset.m==='pg'?'pg':+b.dataset.m);
  const drawModes=()=>{$('modes').innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="mode${S.diff===k?' on':''}" data-k="${k}">${m.name}</button>`).join('');
   $('modeDesc').textContent=mode().desc;
   for(const b of $('modes').querySelectorAll('.mode'))b.onclick=()=>{S.diff=b.dataset.k;try{localStorage.setItem('operations.mode',S.diff);}catch(e){}drawModes();};};
@@ -48,9 +49,9 @@ function showMenu(){
  $('ovEnd').classList.remove('show');$('ovIntro').classList.remove('show');$('ovMenu').classList.add('show');
 }
 function chooseMission(i){
- S.mi=i;S.M=MISSIONS[i];setMapSize(S.M.W||48,S.M.H||32);S.ready=false;S.started=false;S.terrainReady=false;
+ S.mi=i;S.M=i==='pg'?PLAYGROUND:MISSIONS[i];setMapSize(S.M.W||48,S.M.H||32);S.ready=false;S.started=false;S.terrainReady=false;
  document.title=`${S.M.name} · Operations`;
- $('bTitle').textContent=S.M.name;$('bTime').textContent=S.M.time;$('bBody').innerHTML=S.M.BRIEF+'<p><b style="color:var(--red)">Sneuvelt één teamlid, dan mislukt de missie.</b></p>';
+ $('bTitle').textContent=S.M.name;$('bTime').textContent=S.M.time;$('bBody').innerHTML=S.M.BRIEF+(S.M.sandbox?'':'<p><b style="color:var(--red)">Sneuvelt één teamlid, dan mislukt de missie.</b></p>');
  $('bTeam').innerHTML=S.M.COMMANDO_DEFS.map(d=>`<div class="mem"><span class="ic" style="background:${css(shC(d.uni,-14))};border:2px solid ${css(d.ring)}">${d.name[0]}</span><div><b>${d.name}</b> <small>${d.role}</small><br>${(d.desc||'').replace(/\[(\w+)\]/g,(_,n)=>`<span class="ii">${svg(n)}</span>`)}</div></div>`).join('');
  $('bStart').disabled=true;$('bStart').textContent='Kaart wordt opgebouwd…';
  $('ovMenu').classList.remove('show');$('ovIntro').classList.add('show');

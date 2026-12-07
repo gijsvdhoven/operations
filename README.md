@@ -18,6 +18,10 @@ Kies een missie in het menu. Gehaalde missies krijgen een vinkje (opgeslagen in 
 | 6 | **Operatie Lichtval** | Nacht | Vernietig twee jagers op een fel verlicht vliegveld met twee zoeklichttorens. Introduceert **Daan**, de monteur. Bram gaat mee. |
 | 7 | **Operatie Laatste Trein** | Mistige nacht | Bevrijd een piloot uit een goederenwagon en blaas de locomotief op, met Noor, Mira, Daan, Jens en Bram. |
 
+### Oefenterrein
+
+Een apart level bovenaan het menu om alles uit te proberen: alle acht specialisten, kogels, bommen en ladingen raken niet op, en wie zou sneuvelen staat weer op. Er is een rivier met rubberboot, vrachtwagens, kledingrekken, brandstofvaten tussen bewakers, een verlicht depot met aggregaat, een zoeklichttoren, een waakhond, hoog gras en een ren met een gevangene. Telt niet mee voor de sterren. Bestand: `src/missions/oefenterrein.js` (`sandbox:true`).
+
 ### Zware missies
 
 Twee keer zo veel terrein (68×46 tegels), meer bewakers en grotere teams.

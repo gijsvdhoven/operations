@@ -139,10 +139,12 @@ function hurt(c){
  for(let i=0;i<5;i++)S.particles.push({x:c.x,y:c.y,vx:(Math.random()-.5)*50,vy:(Math.random()-.5)*50,life:.35,max:.35,size:1.6,type:'blood'});
  S.decals.push({k:'blood',x:c.x,y:c.y,r:2.5});
  if(c.el){c.el.classList.remove('hurt');void c.el.offsetWidth;c.el.classList.add('hurt');}
- if(c.hp<=0)killCommando(c);else toast(`${c.name} is geraakt en loopt langzamer`,true);
+ if(c.hp<=0&&S.M.sandbox){c.hp=3;toast(`Oefenterrein: ${c.name} zou zijn gesneuveld, maar staat weer op`,true);}
+ else if(c.hp<=0)killCommando(c);else toast(`${c.name} is geraakt en loopt langzamer`,true);
  updateUI();
 }
 function killCommando(c){
+ if(S.M.sandbox){c.hp=3;c.hurt=.5;toast(`Oefenterrein: ${c.name} zou zijn gesneuveld, maar staat weer op`,true);updateUI();return;}
  if(!c.alive)return;c.alive=false;c.hp=0;c.path=[];c.task=null;
  if(c.drag)dropBody(c,true);
  if(c.task&&c.task.type==='struggle')c.task.target.grappled=null;c.task=null;

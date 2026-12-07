@@ -1,4 +1,6 @@
-// Alle missies, in speelvolgorde.
+// Alle missies, in speelvolgorde, plus het losse oefenterrein.
+import {MISSION as oefenterrein} from './oefenterrein.js';
+export const PLAYGROUND=oefenterrein;
 import {MISSION as zwarteRivier} from './zwarte-rivier.js';
 import {MISSION as stilleHaven} from './stille-haven.js';
 import {MISSION as witteMolen} from './witte-molen.js';

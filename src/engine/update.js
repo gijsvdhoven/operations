@@ -18,7 +18,8 @@ function update(dt){
  S.stats.time+=dt;S.time+=dt;
  for(const c of S.squad)updateCommando(c,dt);
  for(const g of S.guards){updateGuard(g,dt);updateGuardSounds(g,dt);}
- updateRings(dt);updateVehicles(dt);
+ updateRings(dt);
+ if(S.M.sandbox){S.refillT=(S.refillT||0)-dt;if(S.refillT<=0){S.refillT=1;for(const c of S.squad){const d=S.M.COMMANDO_DEFS.find(x=>x.id===c.id);if(!d)continue;c.ammo=d.ammo||0;c.bombs=d.bombs||0;c.jams=d.jams||0;c.orders=d.orders||0;c.traps=d.traps||0;}for(const r of S.racks||[])if(r.n<2){r.n=2;S.redrawObjects=true;}}}updateVehicles(dt);
  if(S.redrawObjects){S.redrawObjects=false;renderObjects();}
  if(S.jamT>0){S.jamT-=dt;if(S.jamT<=0){S.jamT=0;S.jamNote=0;toast('De radio werkt weer',false,'radio');}}
  else S.radioT-=dt;
@@ -58,7 +59,7 @@ function endGame(win,tx){
  $('endCrit').innerHTML=crit.map(([ok,t,d])=>`<li class="${ok?'ok':''}">${svg(ok?'check':'close')}<span>${t}</span>${d&&!ok?`<small>${d}</small>`:''}</li>`).join('')
   +(win&&n===3?'<li class="ghost">Titel: <b>Spook</b></li>':'')+(win&&n>best&&best>0?`<li class="new">Nieuw record: ${n} van de 3 sterren</li>`:'');
  $('ovEnd').classList.add('show');win?sfx.win():sfx.fail();
- if(win){markDone(S.M.id);saveStars(S.M.id,n);}
+ if(win&&!S.M.sandbox){markDone(S.M.id);saveStars(S.M.id,n);}
 }
 
 export {update,endGame};
