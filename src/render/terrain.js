@@ -8,6 +8,7 @@ const objC=document.createElement('canvas');objC.width=terrainC.width;objC.heigh
 const shadC=document.createElement('canvas');shadC.width=terrainC.width;shadC.height=terrainC.height;
 const miniStat=document.createElement('canvas');miniStat.width=W*4;miniStat.height=H*4;
 function buildTerrain(){
+ terrainC.width=objC.width=shadC.width=W*T*SS;terrainC.height=objC.height=shadC.height=H*T*SS;miniStat.width=W*4;miniStat.height=H*4;
  const w=W*T,h=H*T,tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;const tc=tmp.getContext('2d');
  // maskers: R = water (afstandsveld), G = wegen, B = paden
  const mk=document.createElement('canvas');mk.width=w;mk.height=h;const m=mk.getContext('2d');

@@ -1,7 +1,11 @@
 // Basis: constanten, wiskunde, ruis, tegels
 import {S} from './state.js';
 
-const T=32,W=48,H=32,PI=Math.PI,TAU=PI*2,SS=2;
+const T=32,PI=Math.PI,TAU=PI*2;
+// Kaartgrootte per missie (in tegels). SS is de overbemonstering van de statische lagen;
+// grote kaarten krijgen 1,5 om het geheugen op telefoons te sparen.
+let W=48,H=32,SS=2;
+function setMapSize(w,h){W=w;H=h;SS=w*h>2000?1.5:2;}
 const FOV=PI*.47,FAR=7,NEAR=3.4,NEAR_ALERT=5;
 const $=id=>document.getElementById(id);
 const cv=$('c'),ctx=cv.getContext('2d');
@@ -37,4 +41,4 @@ const darkC=document.createElement('canvas');
 const mini=$('mini'),mctx=mini.getContext('2d');
 
 const tc=t=>({x:(t.x+t.w/2)*T,y:(t.y+t.h/2)*T});
-export {tc,T,W,H,PI,TAU,SS,FOV,FAR,NEAR,NEAR_ALERT,$,cv,ctx,mulberry32,hash,clamp,dist,angDiff,angTo,turnTo,mixC,shC,css,circ,ell,rrect,LAT,vnoise,TP,inb,walkable,seeThrough,tileOf,tAt,inBush,walkW,darkC,mini,mctx};
+export {setMapSize,tc,T,W,H,PI,TAU,SS,FOV,FAR,NEAR,NEAR_ALERT,$,cv,ctx,mulberry32,hash,clamp,dist,angDiff,angTo,turnTo,mixC,shC,css,circ,ell,rrect,LAT,vnoise,TP,inb,walkable,seeThrough,tileOf,tAt,inBush,walkW,darkC,mini,mctx};

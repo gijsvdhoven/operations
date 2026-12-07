@@ -35,7 +35,7 @@ function collectObjs(){
  if(S.LAY.boat)L.push({k:'boat',x:S.LAY.boat.x,y:S.LAY.boat.y*T,z:0});
  if(S.LAY.dock&&S.LAY.dock.length)L.push({k:'dock',x:0,y:-50,z:0});
  if(S.LAY.flare)L.push({k:'flare',x:S.LAY.flare[0]*T,y:S.LAY.flare[1]*T,z:2});
- for(const b of S.LAY.bridges){const xl=b.xl*T-12,xr=b.xr*T+12;L.push({k:'bridge',x:(xl+xr)/2,y:b.yc*T,yc:b.yc*T,xl,xr,steel:b.style==='steel',broken:b.broken,z:1});}
+ for(const b of S.LAY.bridges){const xl=b.xl*T-12,xr=b.xr*T+12;L.push({k:'bridge',x:b.vert?b.yc*T:(xl+xr)/2,y:b.vert?(xl+xr)/2:b.yc*T,yc:b.yc*T,xl,xr,vert:!!b.vert,steel:b.style==='steel',broken:b.broken,z:1});}
  for(const l of S.M.LAMPS)L.push({k:'lamp',x:l.x*T,y:l.y*T,z:2});
  L.sort((a,b)=>a.z-b.z||a.y-b.y);
  return L;
@@ -57,7 +57,7 @@ function shadowOf(s,o){
   case'crane':s.fillRect(x-T+8,y-T+8,2*T,2*T);s.save();s.strokeStyle='#000';s.lineWidth=6;s.beginPath();s.moveTo(x+10,y+12);s.lineTo(x+10+Math.cos(o.cr.a)*o.cr.len*T,y+12+Math.sin(o.cr.a)*o.cr.len*T);s.stroke();s.restore();break;
   case'moored':ell(s,x+4,y+5,o.m.len*T*.5,10,o.m.a||0);break;
   case'tower':{s.fillRect(x+14,y+14,40,40);s.save();s.lineWidth=2.5;s.strokeStyle='#000';s.beginPath();for(const[a,b]of[[-16,-16],[16,-16],[-16,16],[16,16]]){s.moveTo(x+a,y+b);s.lineTo(x+a+30,y+b+34);}s.stroke();s.restore();break;}
-  case'bridge':s.fillRect(o.xl+6,o.yc-28+8,o.xr-o.xl,58);break;
+  case'bridge':if(o.vert)s.fillRect(o.yc-28+8,o.xl+6,58,o.xr-o.xl);else s.fillRect(o.xl+6,o.yc-28+8,o.xr-o.xl,58);break;
   case'gate':s.fillRect(x-3+3,y-1.3*T+3,7,7);s.fillRect(x-3+3,y+1.3*T-4+3,7,7);break;
   case'boat':ell(s,x+4,y+5,22,40);break;
   case'boulder':ell(s,x+6,y+7,14,11);break;
@@ -130,7 +130,8 @@ function paintObj(g,o){
    g.strokeStyle='#3e2e1e';g.lineWidth=2.5;g.strokeRect(x-s+2,y-s+2,2*s-4,2*s-4);g.strokeStyle='rgba(255,230,190,.18)';g.lineWidth=1;g.strokeRect(x-s+4,y-s+4,2*s-8,2*s-8);break;}
   case'wagon':paintWagon(g,o.wg);break;
   case'gen':paintGen(g,o.gn);break;
-  case'bridge':if(o.steel){paintSteelBridge(g,o);break;}{const yc=o.yc,hd=27,xl=o.xl,xr=o.xr;
+  case'bridge':if(o.vert){g.save();g.transform(0,1,1,0,0,0);paintObj(g,{...o,vert:false});g.restore();break;}
+   if(o.steel){paintSteelBridge(g,o);break;}{const yc=o.yc,hd=27,xl=o.xl,xr=o.xr;
    for(const[ax,dir]of[[xl-12,1],[xr-4,-1]]){const gr=g.createLinearGradient(ax,0,ax+16,0);gr.addColorStop(dir>0?0:1,'rgba(120,108,84,0)');gr.addColorStop(dir>0?1:0,'#7d7466');g.fillStyle=gr;g.fillRect(ax,yc-hd-2,16,2*hd+4);
     g.fillStyle='#6e6a60';g.fillRect(dir>0?ax+10:ax,yc-hd-4,6,2*hd+8);g.strokeStyle='rgba(30,28,24,.5)';g.lineWidth=.8;for(let k=-hd;k<hd;k+=9){g.strokeRect(dir>0?ax+10:ax,yc+k,6,9);}}
    for(let x=xl;x<xr;x+=5){g.fillStyle=css(mixC([96,70,44],[126,96,62],hash(x|0,yc|0,3)));g.fillRect(x,yc-hd,4.3,2*hd);}

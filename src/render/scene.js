@@ -5,7 +5,7 @@ import {H,NEAR,tc,NEAR_ALERT,PI,T,TAU,W,angTo,circ,clamp,css,ctx,darkC,dist,ell,
 import {los} from '../engine/path.js';
 import {effFar} from '../engine/vision.js';
 import {bodyVisible,mode,visibleToTeam} from '../engine/sight.js';
-const fogC=document.createElement('canvas');fogC.width=W;fogC.height=H;const fogX=fogC.getContext('2d'),fogI=fogX.createImageData(W,H);
+const fogC=document.createElement('canvas');fogC.width=W;fogC.height=H;const fogX=fogC.getContext('2d');let fogI=fogX.createImageData(W,H);
 import {AB,hitChance} from '../engine/squad.js';
 import {SCOPE_R,lightTargets,scopeSpots} from '../engine/specialists.js';
 import {cam} from './camera.js';
@@ -74,6 +74,7 @@ function render(){
   else if(d.k==='drag'){ctx.save();ctx.translate(d.x,d.y);ctx.rotate(d.a);ctx.fillStyle='rgba(40,30,18,.22)';ctx.fillRect(-5,-3.5,10,1.6);ctx.fillRect(-5,2,10,1.6);ctx.restore();}}
  ctx.drawImage(objC,0,0,W*T,H*T);
  // mist van onwetendheid: nooit gezien = donker, eerder gezien = gedimd, nu in zicht = helder
+ if(fogC.width!==W||fogC.height!==H){fogC.width=W;fogC.height=H;fogI=fogX.createImageData(W,H);}
  if(mode().fog&&S.seen){const d=fogI.data;for(let i=0;i<W*H;i++){d[i*4]=4;d[i*4+1]=6;d[i*4+2]=12;d[i*4+3]=S.vis[i]?0:S.seen[i]?(mode().live?105:0):205;}
   fogX.putImageData(fogI,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(fogC,0,0,W*T,H*T);}
  // ophaalpunt: altijd zichtbaar, fel zodra alle doelen klaar zijn

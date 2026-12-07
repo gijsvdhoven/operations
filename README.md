@@ -18,6 +18,18 @@ Kies een missie in het menu. Gehaalde missies krijgen een vinkje (opgeslagen in 
 | 6 | **Operatie Lichtval** | Nacht | Vernietig twee jagers op een fel verlicht vliegveld met twee zoeklichttorens. Introduceert **Daan**, de monteur. |
 | 7 | **Operatie Laatste Trein** | Mistige nacht | Bevrijd een piloot uit een goederenwagon en blaas de locomotief op, met Noor, Mira, Daan en Jens. |
 
+### Zware missies
+
+Twee keer zo veel terrein (68×46 tegels), meer bewakers en grotere teams.
+
+| # | Missie | Tijd | Team | Doel |
+| --- | --- | --- | --- | --- |
+| 8 | **Operatie Dubbele Dijk** | Schemering | 4 | Blaas beide sluisdeuren in de vaart op en steel de dijkkaarten. Patrouilles op beide dijken, twee zoeklichttorens. |
+| 9 | **Operatie IJzeren Woud** | Nacht | 5 (+1) | Blaas drie brandstoftanks en een zendmast op en bevrijd verzetsman Wim uit een gevangenkamp, diep in het bos. |
+| 10 | **Operatie Havenlicht** | Nacht | 5 | Steel de konvooiroutes uit het havenkantoor en blaas vijf olietanks op. Ontsnappen per boot. |
+| 11 | **Operatie Grensovergang** | Ochtendmist | 5 | Steel het douaneregister, blaas beide landhoofden van de grensbrug en de zendmast op. |
+| 12 | **Operatie Zwaar Water** | Nacht | 6 (+1) | Finale in een fabriekscomplex met vier torens en twee aggregaten: bevrijd scheikundige Hanna, steel de formules en blaas drie tanks op. |
+
 ## Moeilijkheid
 
 Kies in het menu een modus; je keuze wordt onthouden.
@@ -107,13 +119,14 @@ src/missions/
   stoorzender.js        missie 5
   lichtval.js           missie 6
   laatste-trein.js      missie 7
+  dubbele-dijk.js … zwaar-water.js   zware missies 8 t/m 12
 ```
 
 ### Principes
 
 - **Alle veranderlijke status zit in `S`** (`src/state.js`): kaart, bewakers, team, camera-instellingen, timers. Modules importeren functies van elkaar, maar delen data alleen via `S`.
 - **De engine kent de missie alleen via `S.M`.** Een missiebestand exporteert één `MISSION`-object met o.a. `buildMap()`, `COMMANDO_DEFS`, `LAMPS`, `BUILDINGS`, `PROPS`, `RIV` en `START_CAM`. `buildMap()` vult `S.map`, `S.GD` (bewakers) en `S.LAY` (bruggen, wegen, steiger).
-- **De kaart is een tegelraster** (48×32, tegels van 32 px). Tegeltypes en of ze beloopbaar en doorzichtig zijn staan in `TP` in `core.js`. De weergave is los van het raster: terrein, rivier en wegen worden vloeiend getekend uit ruis en splines.
+- **De kaart is een tegelraster** (standaard 48×32, zware missies 68×46; tegels van 32 px). `setMapSize()` in `core.js` zet de grootte per missie; grote kaarten krijgen een lagere overbemonstering om geheugen te sparen. Tegeltypes en of ze beloopbaar en doorzichtig zijn staan in `TP` in `core.js`. De weergave is los van het raster: terrein, rivier en wegen worden vloeiend getekend uit ruis en splines.
 
 ## Een nieuwe missie maken
 
@@ -122,6 +135,7 @@ Een missie is één bestand in `src/missions/` dat een `MISSION`-object exportee
 | Veld | Wat |
 | --- | --- |
 | `id`, `name`, `time`, `sub`, `BRIEF` | naam, tijdstip, korte omschrijving en briefing (HTML) |
+| `W`, `H`, `hard` | kaartgrootte in tegels (standaard 48×32) en of de missie onder *Zware missies* valt |
 | `COMMANDO_DEFS` | `team(starts, aanpassingen, ids)`: startposities, eventuele aanpassingen (`{jens:{bombs:3}}`) en wie meegaat (`['noor','bram','jens']`) |
 | `buildMap()` | vult `S.map`, `S.tanks` (doelen om op te blazen), `S.GD` (bewakers) en `S.LAY` (bruggen, wegen, steiger, `exfil`-tegels, boot) |
 | `WATER` | rivieren (`river`), horizontaal water (`hriver`) en vijvers (`pond`) |
@@ -133,9 +147,9 @@ Een missie is één bestand in `src/missions/` dat een `MISSION`-object exportee
 | `OBJECTIVES` | doelen van het type `destroy` (groep in `S.tanks`, soorten `tank`, `mast`, `pier`, `plane`, `loco`; klaar als de hele groep weg is), `pickup` (plek + voorwerp) of `rescue` (plek + nieuw teamlid) |
 | `EXFIL` | tekst en icoon voor het ophaalpunt en de eindtekst |
 
-`src/engine/mapkit.js` heeft hulpjes voor het meeste werk: `vegetate`, `paintWater`, `placeBridge` (met `style:'steel'` voor een spoorbrug), `layRoads` (`road`, `path` of `rail`), `fenceRect`, `hedge` en `clearGuardPaths`.
+`src/engine/mapkit.js` heeft hulpjes voor het meeste werk: `vegetate`, `paintWater`, `placeBridge` (met `style:'steel'` voor een spoorbrug), `placeVBridge` (brug over horizontaal water), `layRoads` (`road`, `path` of `rail`), `fenceRect`, `hedge` en `clearGuardPaths`.
 
 ## Bediening
 
 - Tik op een teamlid of zijn kaartje om te selecteren, tik op de kaart om te lopen. Slepen = scrollen, knijpen = zoomen.
-- Toetsenbord: `1`–`5` kiezen, `C` bukken, `Q`/`W` vaardigheden, `E` slepen, `S` stop, spatie pauze, pijltjes scrollen.
+- Toetsenbord: `1`–`7` kiezen, `C` bukken, `Q`/`W` vaardigheden, `E` slepen, `S` stop, spatie pauze, pijltjes scrollen.

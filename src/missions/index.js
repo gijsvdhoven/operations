@@ -6,5 +6,11 @@ import {MISSION as spoorbrug} from './spoorbrug.js';
 import {MISSION as stoorzender} from './stoorzender.js';
 import {MISSION as lichtval} from './lichtval.js';
 import {MISSION as laatsteTrein} from './laatste-trein.js';
+import {MISSION as dubbeleDijk} from './dubbele-dijk.js';
+import {MISSION as ijzerenWoud} from './ijzeren-woud.js';
+import {MISSION as havenlicht} from './havenlicht.js';
+import {MISSION as grensovergang} from './grensovergang.js';
+import {MISSION as zwaarWater} from './zwaar-water.js';
 
-export const MISSIONS=[zwarteRivier,stilleHaven,witteMolen,spoorbrug,stoorzender,lichtval,laatsteTrein];
+export const MISSIONS=[zwarteRivier,stilleHaven,witteMolen,spoorbrug,stoorzender,lichtval,laatsteTrein,
+ dubbeleDijk,ijzerenWoud,havenlicht,grensovergang,zwaarWater];

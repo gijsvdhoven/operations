@@ -44,6 +44,14 @@ function placeBridge(w,yc){
  return b;
 }
 
+// Brug over horizontaal water (hriver) op kolom xc: loopt noord-zuid.
+function placeVBridge(w,xc){
+ let yt=1e9,yb=-1e9;for(let x=xc-.9;x<=xc+.9;x+=.1){yt=Math.min(yt,w.cy(x)-w.hw(x));yb=Math.max(yb,w.cy(x)+w.hw(x));}
+ const x0=Math.floor(xc-.9),x1=Math.floor(xc+.85);
+ for(let x=x0;x<=x1;x++)for(let y=Math.floor(yt)-1;y<=Math.ceil(yb);y++)if(inb(x,y)&&S.map[y][x]==='~')S.map[y][x]='B';
+ return{xl:yt,xr:yb,yc:xc,vert:true};
+}
+
 // ---- begroeiing ----
 // bias(x,y) geeft per plek extra (of minder) kans op bomen.
 function vegetate(seed,bias,tree=.74,bush=.6){
@@ -94,4 +102,4 @@ function clearGuardPaths(GD,starts){
 function newMap(){S.map=Array.from({length:H},()=>Array(W).fill('.'));S.under=Array.from({length:H},()=>Array(W).fill('g'));}
 function underRect(x0,y0,x1,y1){for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(inb(x,y))S.under[y][x]='d';}
 
-export {rect,setT,catmull,distPL,pondR,inWater,waterPoly,paintWater,bridgeSpan,placeBridge,vegetate,blob,boulders,hedge,layRoads,fenceRect,clearGuardPaths,newMap,underRect};
+export {rect,setT,catmull,distPL,pondR,inWater,waterPoly,paintWater,bridgeSpan,placeBridge,placeVBridge,vegetate,blob,boulders,hedge,layRoads,fenceRect,clearGuardPaths,newMap,underRect};
