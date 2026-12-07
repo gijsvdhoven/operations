@@ -8,6 +8,7 @@ function collectObjs(){
  const L=[],isWt=(x,y)=>inb(x,y)&&S.map[y][x]==='~';
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const t=S.map[y][x],cx=(x+.5)*T,cy=(y+.5)*T;
   if(t==='T'){const pine=(x<=15||x>=46||y<=3)&&hash(x,y,3)<.38,big=hash(x,y,12)<.12;L.push({k:pine?'pine':'tree',x:cx+(hash(x,y,4)-.5)*12,y:cy+(hash(x,y,5)-.5)*12,r:pine?13+hash(x,y,6)*4:(big?20:14)+hash(x,y,6)*6,s:x*131+y*7,z:3});}
+  else if(t==='g')L.push({k:'grass',x:cx,y:cy,s:x*29+y*13,z:0});
   else if(t==='b')L.push({k:'bush',x:cx+(hash(x,y,4)-.5)*6,y:cy+(hash(x,y,5)-.5)*6,s:x*31+y*17,z:2});
   else if(t==='R')L.push({k:'boulder',x:cx,y:cy,s:x*13+y*29,z:2});
   else if(t==='c')L.push({k:'crate',x:cx,y:cy,s:x*11+y,z:1});
@@ -46,6 +47,7 @@ function shadowOf(s,o){
  switch(o.k){
   case'tree':case'pine':for(let i=0;i<5;i++)ell(s,x+i*2.6,y+i*2.9,o.r*.92,o.r*.85);break;
   case'bush':ell(s,x+4,y+5,11,8);break;
+  case'grass':break;
   case'crate':s.fillRect(x-11+5,y-11+6,22,22);break;
   case'sand':ell(s,x+3,y+4,13,11);break;
   case'barrel':circ(s,x+4,y+4,8);break;
@@ -82,6 +84,10 @@ function paintObj(g,o){
    [[1,[22,40,26]],[.74,[32,58,34]],[.48,[46,78,44]],[.24,[60,94,54]]].forEach(([sc,c])=>{g.fillStyle=css(c);g.beginPath();
     for(let i=0;i<=20;i++){const a=rot+i/20*TAU,rr=(i%2?r*sc*.6:r*sc)*(1+(hash(o.s,i,7)-.5)*.15);i?g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr):g.moveTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}g.fill();});
    g.fillStyle='rgba(180,210,140,.18)';ell(g,x-r*.25,y-r*.3,r*.3,r*.2,-.6);break;}
+  case'grass':for(let i=0;i<14;i++){const ox=(hash(o.s,i,41)-.5)*30,oy=(hash(o.s,i,51)-.5)*30,a=-PI/2+(hash(o.s,i,61)-.5)*1.1,l=6+hash(o.s,i,71)*6,lt=hash(o.s,i,81);
+   g.strokeStyle=css(mixC([92,104,52],[164,160,92],lt));g.lineWidth=1.3;g.beginPath();g.moveTo(x+ox,y+oy);g.quadraticCurveTo(x+ox+Math.cos(a)*l*.5+2,y+oy+Math.sin(a)*l*.5,x+ox+Math.cos(a)*l,y+oy+Math.sin(a)*l);g.stroke();
+   if(lt>.8){g.fillStyle='#6a5232';ell(g,x+ox+Math.cos(a)*l,y+oy+Math.sin(a)*l,1.2,2.4,a);}}
+   g.fillStyle='rgba(60,72,30,.22)';ell(g,x,y,15,13);break;
   case'bush':for(let i=0;i<6;i++){const ox=(hash(o.s,i,40)-.5)*15,oy=(hash(o.s,i,50)-.5)*15,br=6+hash(o.s,i,60)*3.5,lt=clamp(.5-(ox+oy)/30,0,1),col=mixC([44,70,32],[90,124,58],lt);
    const gr=g.createRadialGradient(x+ox-2,y+oy-2,1,x+ox,y+oy,br);gr.addColorStop(0,css(shC(col,14)));gr.addColorStop(1,css(shC(col,-26)));g.fillStyle=gr;circ(g,x+ox,y+oy,br);}break;
   case'crate':{g.save();g.translate(x,y);g.rotate((hash(o.s,0,1)-.5)*.16);const olive=hash(o.s,1,1)>.6,base=olive?[84,92,58]:[142,106,64];

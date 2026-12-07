@@ -55,12 +55,12 @@ function buildMap(){
  const exfil=[];for(let y=0;y<=3;y++)for(let x=22;x<=25;x++){S.map[y][x]='.';exfil.push([x,y]);}
  S.GD=[
   {p:[21,15],looks:[-PI/2,PI,0]},
-  {route:[[8,13],[33,13]]},
-  {route:[[34,15],[9,15]]},
+  {route:[[8,13],[18,13]]},
+  {route:[[34,15],[26,15]]},
   {p:[32,14],looks:[0,PI,PI/2]},
   {p:[42,17],tower:true,beamMid:PI*1.05,beamSpan:.85},
-  {route:[[12,10],[38,10]]},
-  {p:[21,10],looks:[PI/2,0,PI]},
+  {route:[[28,10],[38,10]]},
+  {p:[21,10],looks:[-PI/4,-PI*3/4]},
   {route:[[21,17],[8,17]]},
   {p:[35,26],looks:[PI/2,PI,0]},
   {route:[[31,21],[31,26],[40,26],[40,21]]},

@@ -62,13 +62,13 @@ function buildMap(){
   {p:[bE(22)+2,22],looks:[PI,PI/2,-PI/2]},
   {route:[[20,24],[33,22]]},
   {route:[[29,9],[36,9],[36,12],[29,12]]},
-  {p:[33,9],looks:[PI/2,PI,0]},
+  {p:[33,9],looks:[PI/2,0]},
   {p:[36,4],looks:[PI,PI/2]},
   {p:[35,21],looks:[PI,-PI/2]},
   {route:[[38,20],[43,20],[43,25],[38,25]]},
   {route:[[17,3],[25,3],[25,8],[17,8]]},
   {p:[bE(7)+2,6],looks:[PI,-PI/2,PI/2]},
-  {route:[[27,11],[27,18]]},
+  {route:[[27,13],[27,18]]},
  ];
  clearGuardPaths(S.GD,STARTS);
  S.LAY={bridges:[bS,bN],roads,dock:[],exfil,flare:[4.6,13.4]};

@@ -75,7 +75,7 @@ function buildMap(){
  const exfil=[];for(let y=2;y<=5;y++)for(let x=62;x<=65;x++){S.map[y][x]='.';exfil.push([x,y]);}
  S.GD=[
   {p:[Math.floor(bN.xl)-2,9],looks:[0,PI,PI/2]},
-  {p:[Math.ceil(bN.xr)+1,8],looks:[PI,0,-PI/2]},
+  {p:[Math.ceil(bN.xr)+3,9],looks:[0,PI/2]},
   {p:[46,24],tower:true,beamMid:PI,beamSpan:.9},
   {p:[dx(23,-2.2),23],looks:[0,-PI/2,PI/2]},
   {p:[dx(30,2.4),30],looks:[PI,PI/2,-PI/2]},
@@ -84,8 +84,7 @@ function buildMap(){
   {route:[[53,13],[62,13],[62,26],[53,26]]},
   {p:[57,19],looks:[PI/2,-PI/2,0]},
   {p:[52,21],looks:[PI,PI/2,-PI/2]},
-  {p:[49,13],looks:[PI/2,PI,0]},
-  {route:[[46,6],[56,6],[56,10]]},
+  {route:[[46,13],[52,13],[52,7],[46,7]]},
   {route:[[15,26],[23,26],[23,19],[15,19]]},
   {p:[19,8],looks:[PI/2,-PI/2,0]},
   {route:[[5,11],[30,11]]},
@@ -112,7 +111,7 @@ export const MISSION={
  BRIEF:`<p>De vijand heeft de sluis in de vaart in handen. Met de dijkkaarten uit het dijkhuis kunnen ze de hele polder onder water zetten zodra wij oprukken. Blaas beide sluisdeuren op, dan loopt de polder nu leeg en is het water geen wapen meer. Steel ook de kaarten uit het dijkhuis aan de overkant.</p>
 <p>Het gebied is groot. Langs de vaart lopen patrouilles op beide dijken, en twee zoeklichttorens houden de sluis in de gaten. Noor verkent vooruit, Lotte dekt van ver, Bram doet het stille werk en Jens heeft drie bommen. Ontsnap via het bos in het noordoosten.</p>`,
  COMMANDO_DEFS:team(STARTS,{jens:{bombs:3}},['bram','lotte','jens','noor']),START_CAM:[8,38],
- POSTNAMES:['brug west','brug oost','sluistoren','sluis west','sluis oost','westdijk','oostdijk','depot','depotplein','depotpoort','dijkhuis','noordweg','boerderij','akkerweg','polderweg','gemaal','wetering','zuidakkers','zuidhoeve','poldertoren','westpolder','noordbos','kruispunt','loods'],
+ POSTNAMES:['brug west','brug oost','sluistoren','sluis west','sluis oost','westdijk','oostdijk','depot','depotplein','depotpoort','dijkhuis','boerderij','akkerweg','polderweg','gemaal','wetering','zuidakkers','zuidhoeve','poldertoren','westpolder','noordbos','kruispunt','loods'],
  BUILDINGS,LAMPS,PROPS,WATER,YARDS,FIELDS,GUARD_FAR:7.5,RADIO:40,
  NOISE:[{x:34.5,y:35,r:4}],
  AMBIENT:{dark:'rgba(40,36,70,.36)',mini:'rgba(30,26,60,.2)',fog:0},

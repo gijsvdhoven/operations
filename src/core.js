@@ -29,13 +29,14 @@ function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y);let xf=x-xi,yf=y-yi
  return a+(b-a)*xf+(c-a)*yf+(a-b-c+d)*xf*yf;}
 
 // tegels: [loopbaar, doorzichtig]
-const TP={'.':[1,1],'#':[0,0],'T':[0,0],'~':[0,1],'f':[0,1],'=':[1,1],',':[1,1],'c':[0,0],'B':[1,1],'F':[0,0],'E':[1,1],'b':[1,1],'x':[1,1],'r':[1,1],'s':[0,1],'o':[0,1],'v':[0,0],'W':[0,1],'M':[0,1],'h':[0,0],'K':[0,0],'R':[0,0],'G':[0,1],'P':[0,0]};
+const TP={'.':[1,1],'#':[0,0],'T':[0,0],'~':[0,1],'f':[0,1],'=':[1,1],',':[1,1],'c':[0,0],'B':[1,1],'F':[0,0],'E':[1,1],'b':[1,1],'x':[1,1],'r':[1,1],'s':[0,1],'o':[0,1],'v':[0,0],'W':[0,1],'M':[0,1],'h':[0,0],'K':[0,0],'R':[0,0],'G':[0,1],'P':[0,0],'g':[1,1]};
 const inb=(x,y)=>x>=0&&y>=0&&x<W&&y<H;
 const walkable=(x,y)=>inb(x,y)&&TP[S.map[y][x]][0]===1;
 const seeThrough=(x,y)=>inb(x,y)&&TP[S.map[y][x]][1]===1;
 const tileOf=p=>[Math.floor(p.x/T),Math.floor(p.y/T)];
 const tAt=p=>{const[x,y]=tileOf(p);return inb(x,y)?S.map[y][x]:'#';};
-const inBush=p=>tAt(p)==='b';
+// Bosjes en hoog gras/riet: gebukt ben je daarin verborgen.
+const inBush=p=>{const t=tAt(p);return t==='b'||t==='g';};
 const walkW=(x,y)=>walkable(Math.floor(x/T),Math.floor(y/T));
 const darkC=document.createElement('canvas');
 const mini=$('mini'),mctx=mini.getContext('2d');

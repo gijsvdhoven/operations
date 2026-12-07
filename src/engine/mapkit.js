@@ -89,6 +89,16 @@ function fenceRect(x0,y0,x1,y1){
  for(let y=y0;y<=y1;y++){fz(x0,y);fz(x1,y);}
 }
 
+// ---- dekking: hoog gras en riet ----
+// Rietkragen langs al het water, en losse plukken hoog gras waar een missie dat wil.
+function reedBelts(seed=1){
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(S.map[y][x]!=='.')continue;
+  let wet=false;for(let dy=-1;dy<=1&&!wet;dy++)for(let dx=-1;dx<=1;dx++)if(inb(x+dx,y+dy)&&S.map[y+dy][x+dx]==='~'){wet=true;break;}
+  if(wet&&vnoise(x*.35+seed,y*.35)>.42)S.map[y][x]='g';}
+}
+function grass(cx,cy,r){for(let y=Math.floor(cy-r-1);y<=cy+r+1;y++)for(let x=Math.floor(cx-r-1);x<=cx+r+1;x++){if(!inb(x,y)||S.map[y][x]!=='.')continue;
+ const dx=x+.5-cx,dy=y+.5-cy;if(Math.hypot(dx,dy)<r*(.8+.4*vnoise(x*.7+cx,y*.7+cy)))S.map[y][x]='g';}}
+
 // ---- schuilplaats ----
 // Een camouflagenet rond de startposities: wie eronder staat, is onzichtbaar en onhoorbaar.
 function makeShelter(starts){
@@ -111,4 +121,4 @@ function clearGuardPaths(GD,starts){
 function newMap(){S.map=Array.from({length:H},()=>Array(W).fill('.'));S.under=Array.from({length:H},()=>Array(W).fill('g'));}
 function underRect(x0,y0,x1,y1){for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(inb(x,y))S.under[y][x]='d';}
 
-export {makeShelter,rect,setT,catmull,distPL,pondR,inWater,waterPoly,paintWater,bridgeSpan,placeBridge,placeVBridge,vegetate,blob,boulders,hedge,layRoads,fenceRect,clearGuardPaths,newMap,underRect};
+export {reedBelts,grass,makeShelter,rect,setT,catmull,distPL,pondR,inWater,waterPoly,paintWater,bridgeSpan,placeBridge,placeVBridge,vegetate,blob,boulders,hedge,layRoads,fenceRect,clearGuardPaths,newMap,underRect};
