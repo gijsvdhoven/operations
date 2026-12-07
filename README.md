@@ -1,8 +1,31 @@
-# Silent Wire
+# Operations
 
 Sluiptactiek in de browser, in de geest van de jaren-90-klassiekers. Je stuurt een klein team specialisten ongezien door vijandelijk gebied: kijkkegels ontwijken, bewakers uitschakelen, lichamen verstoppen en het doel saboteren. Werkt met touch (telefoon) en met muis en toetsenbord.
 
-Eerste missie: **Operatie Zwarte Rivier**: blaas in de schemering een brandstofdepot op en ontsnap met de rubberboot.
+**Spelen:** [gijsvdhoven.github.io/operations](https://gijsvdhoven.github.io/operations/)
+
+## Missies
+
+| Missie | Doel |
+| --- | --- |
+| **Operatie Zwarte Rivier** | Steek in de schemering de rivier over, blaas het brandstofdepot op en ontsnap met de rubberboot. |
+
+## Het team
+
+| | Rol | Vaardigheden |
+| --- | --- | --- |
+| **Bram** | Soldaat | Mes (stil, alleen van achteren), pistool met demper. Sleept lichamen het snelst. |
+| **Lotte** | Sluipschutter | Geweer met groot bereik en trefkans, steen gooien om bewakers af te leiden. |
+| **Jens** | Genist | Tijdbommen, hek doorknippen. |
+
+## Spelregels in het kort
+
+- **Kijkkegels:** in het nabije deel word je altijd gezien, in het verre deel alleen als je rechtop staat of onder een lamp.
+- **Zoeklicht:** de wachttoren ziet je in de lichtbundel, behalve gebukt in een bosje.
+- **Geluid:** rechtop lopen op grind, weg of hout hoor je verder dan op gras.
+- **Lichamen:** sleep ze weg en verstop ze in een bosje, in het donker of in de rivier.
+- **Radio:** elke 45 seconden roept het hoofdkwartier de posten op. Wie niet antwoordt, krijgt bezoek.
+- **Missie mislukt** zodra één teamlid sneuvelt.
 
 ## Starten
 
@@ -17,7 +40,7 @@ Er is geen framework en er zijn geen runtime-dependencies, alleen Vite als dev-t
 
 ## Online zetten
 
-Elke push naar `main` bouwt het spel en zet het op GitHub Pages via `.github/workflows/deploy.yml`. Dit hoef je maar één keer in te stellen: zet onder **Settings → Pages → Build and deployment → Source** de bron op **GitHub Actions**. Het spel staat daarna op `https://gijsvdhoven.github.io/operations/`. Dankzij `base: './'` in `vite.config.js` werken de paden ook in die submap (`/operations/`).
+Elke push naar `main` bouwt het spel en zet het op [GitHub Pages](https://gijsvdhoven.github.io/operations/) via `.github/workflows/deploy.yml`. Je kunt de workflow ook handmatig starten onder **Actions → Deploy naar GitHub Pages → Run workflow**. Dankzij `base: './'` in `vite.config.js` werken de paden ook in de submap `/operations/`.
 
 ## Structuur
 
