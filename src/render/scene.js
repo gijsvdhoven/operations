@@ -117,11 +117,19 @@ function render(){
   ctx.fillStyle=p.type==='fire'?`rgba(255,${(120+a*110)|0},40,${a*.8})`:`rgba(255,240,170,${a})`;circ(ctx,p.x,p.y,p.size);}
  for(const f of S.flashes){if(f.boom)continue;ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.a);ctx.fillStyle='rgba(255,235,170,.9)';ctx.beginPath();ctx.moveTo(0,-2.5);ctx.lineTo(f.r*3.5,0);ctx.lineTo(0,2.5);ctx.lineTo(-2,0);ctx.fill();ctx.restore();}
  ctx.globalCompositeOperation='source-over';
- // kijkkegels (als zaklampen)
+ // kijkkegels: zacht licht dat naar de rand uitdooft, met een fijne stippellijn waar het nabije deel ophoudt
  for(const g of S.guards){if(!g.alive||!(S.showCones||g.inspect))continue;const[fp,np]=conePoly(g);
   const al=g.state==='alert'||g.state==='search',su=g.state==='suspicious'||g.state==='investigate';
-  ctx.fillStyle=al?'rgba(255,70,50,.14)':su?'rgba(255,170,60,.13)':'rgba(255,238,170,.09)';fillPoly(g.x,g.y,fp);
-  ctx.fillStyle=al?'rgba(255,60,40,.24)':su?'rgba(255,160,50,.22)':'rgba(255,225,130,.18)';fillPoly(g.x,g.y,np);}
+  const col=al?'255,80,60':su?'255,180,80':'255,236,190',k=al?1.7:su?1.35:1,far=FAR*T,near=(al?NEAR_ALERT:NEAR)*T;
+  let gr=ctx.createRadialGradient(g.x,g.y,0,g.x,g.y,far);
+  gr.addColorStop(0,`rgba(${col},${.09*k})`);gr.addColorStop(.5,`rgba(${col},${.045*k})`);gr.addColorStop(1,`rgba(${col},0)`);
+  ctx.fillStyle=gr;fillPoly(g.x,g.y,fp);
+  gr=ctx.createRadialGradient(g.x,g.y,0,g.x,g.y,near);
+  gr.addColorStop(0,`rgba(${col},${.07*k})`);gr.addColorStop(1,`rgba(${col},${.035*k})`);
+  ctx.fillStyle=gr;fillPoly(g.x,g.y,np);
+  ctx.strokeStyle=`rgba(${col},${.2*k})`;ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.beginPath();
+  for(let i=0;i<np.length;i+=2)i?ctx.lineTo(np[i],np[i+1]):ctx.moveTo(np[i],np[i+1]);
+  ctx.stroke();ctx.setLineDash([]);}
  // bomtimer
  ctx.font='bold 13px system-ui';ctx.textAlign='center';
  for(const b of S.bombs){ctx.lineWidth=3;ctx.strokeStyle='#000';ctx.strokeText(Math.ceil(b.t),b.x,b.y-11);ctx.fillStyle='#ffd24a';ctx.fillText(Math.ceil(b.t),b.x,b.y-11);}
