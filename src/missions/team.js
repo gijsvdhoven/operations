@@ -2,7 +2,7 @@
 // desc staat in de briefing; [icoon] wordt daar een icoon.
 export const TEAM=[
  {id:'bram',name:'Bram',role:'Soldaat',icon:'knife',ring:[150,220,90],uni:[84,112,58],trim:[46,62,32],head:'beret',gun:'pistol',ab:['knife','pistol'],ammo:3,bombs:0,dragSpd:48,
-  desc:'[knife] Mes: stil, maar alleen van achteren. Van voren kan de bewaker nog schreeuwen.<br>[pistol] Pistool met demper: 3 kogels, kort bereik, zacht.<br>Sleept lichamen het snelst.'},
+  desc:'[knife] Mes: een korte worsteling. Van achteren en gebukt duurt die een seconde en is hij vrij stil. Van voren duurt hij langer, schreeuwt de bewaker om hulp en kan Bram gewond raken.<br>[pistol] Pistool met demper: 3 kogels, kort bereik, zacht.<br>Sleept lichamen het snelst.'},
  {id:'lotte',name:'Lotte',role:'Sluipschutter',short:'Schutter',icon:'rifle',ring:[240,200,90],uni:[128,112,72],trim:[84,70,42],head:'hood',gun:'sniper',ab:['rifle','stone'],ammo:5,bombs:0,dragSpd:34,
   desc:'[rifle] Geweer: 5 kogels, groot bereik. Richten kost tijd en je ziet de trefkans. Een schot is luid.<br>[stone] Steen: lokt bewakers naar een plek.'},
  {id:'jens',name:'Jens',role:'Genist',icon:'bomb',ring:[110,200,230],uni:[70,96,80],trim:[38,56,46],head:'helmet',gun:'smg',ab:['bomb','cut'],ammo:0,bombs:2,dragSpd:34,packCol:[60,64,44],

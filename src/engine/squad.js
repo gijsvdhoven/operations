@@ -47,12 +47,18 @@ function updateCommando(c,dt){
   if(t.type==='knife'){const g=t.target;
    if(!g.alive)c.task=null;
    else{const d=dist(c,g);
-    if(d<36){knifeKill(c,g);c.task=null;c.path=[];}
+    if(d<36){startStruggle(c,g);c.path=[];}
     else{t.re-=dt;if(t.re<=0){c.path=pathWorld(c,g)||[];t.re=.3;}if(d<1.8*T)speed=150;}}}
   else if(t.type==='pickup'){const b=t.target;
    if(b.dragged||b.alive||b.floating)c.task=null;
    else if(dist(c,b)<30){c.drag=b;b.dragged=true;c.crouch=false;c.task=null;c.path=[];sfx.drag();toast(`${c.name} sleept het lichaam. Leg het in een bosje, in het donker of in de rivier.`);updateUI();}
    else if(!c.path.length)c.path=pathWorld(c,b)||[];}
+  else if(t.type==='struggle'){const g=t.target;
+   if(!g.alive){g.grappled=null;c.task=null;}
+   else{t.t+=dt;c.face=angTo(c,g);g.face=angTo(g,c);
+    t.nT-=dt;if(t.nT<=0){t.nT=.45;sfx.scuffle();makeNoise(c.x,c.y,t.noise,'struggle');
+     for(let i=0;i<3;i++)S.particles.push({x:(c.x+g.x)/2,y:(c.y+g.y)/2,vx:(Math.random()-.5)*50,vy:(Math.random()-.5)*50,life:.4,max:.4,size:3,type:'dust'});}
+    if(t.t>=t.dur){c.task=null;finishStruggle(c,g,t);}}}
   else if(t.type==='aim'){const g=t.target;
    if(!g.alive)c.task=null;else{c.face=angTo(c,g);t.t+=dt;if(t.t>=t.dur){fireAt(c,g,t.w);c.task=null;}}}
   else if(t.type==='bomb'){if(!c.path.length){t.prog=(t.prog||0)+dt;if(t.prog>=1.1){placeBomb(c);c.task=null;}}}
@@ -69,7 +75,26 @@ function updateCommando(c,dt){
  if(c.hp<3&&c.moving&&Math.random()<dt*(3-c.hp)*1.2)S.decals.push({k:'blood',x:c.x+(Math.random()-.5)*6,y:c.y+(Math.random()-.5)*6,r:1.2+Math.random()});
  while(S.decals.length>700)S.decals.shift();
 }
-function knifeKill(c,g){
+// Mes: geen klik maar een worsteling. Van achteren en gebukt is het kort en vrij stil;
+// van voren duurt het langer, schreeuwt de bewaker om hulp en kun je gewond raken.
+function startStruggle(c,g){
+ const a=Math.abs(angDiff(angTo(g,c),g.face)),front=(a<g.fov/2&&g.state!=='post')||a<.6||g.state==='alert'||g.state==='search';
+ const sneak=!front&&c.crouch,dur=(front?2.2:sneak?1:1.5)+(c.hp<3?.4:0)+(g.dog?.2:0);
+ c.task={type:'struggle',target:g,t:0,dur,front,noise:front?3:sneak?1.2:2,nT:0};g.grappled=c;g.path=[];
+ c.crouch=false;sfx.knife();
+ if(front){toast(g.dog?'De hond sloeg aan en vecht terug!':'Hij zag je aankomen: een worsteling, en hij schreeuwt om hulp!',true);
+  for(const o of S.guards)if(o.alive&&o!==g&&dist(o,g)<6*T&&o.state!=='alert')goAlert(o,{x:c.x,y:c.y},null);alarm();}
+ updateUI();
+}
+function finishStruggle(c,g,t){
+ g.grappled=null;
+ const hurtP=t.front?(g.dog?.55:.35):t.noise>1.5?.08:0;
+ if(Math.random()<hurtP){toast(`${c.name} raakt gewond in de worsteling`,true);hurt(c);if(!c.alive)return;}
+ knifeKill(c,g,true);
+}
+function knifeKill(c,g,quiet){
+ if(quiet){c.face=angTo(c,g);killGuard(g);S.decals.push({k:'blood',x:g.x,y:g.y,r:3});sfx.knife();
+  toast(`${c.name} heeft ${g.dog?'een waakhond':'een bewaker'} uitgeschakeld`);return;}
  c.face=angTo(c,g);sfx.knife();
  const front=Math.abs(angDiff(angTo(g,c),g.face))<g.fov/2&&g.state!=='post'||Math.abs(angDiff(angTo(g,c),g.face))<.6;
  killGuard(g);S.decals.push({k:'blood',x:g.x,y:g.y,r:3});
@@ -105,6 +130,7 @@ function hurt(c){
 function killCommando(c){
  if(!c.alive)return;c.alive=false;c.hp=0;c.path=[];c.task=null;
  if(c.drag)dropBody(c,true);
+ if(c.task&&c.task.type==='struggle')c.task.target.grappled=null;c.task=null;
  toast(`${c.name} is gesneuveld!`,true);
  if(S.endTimer<0){S.endTimer=1.8;S.endInfo={win:false,tx:`${c.name} is gesneuveld. Niemand blijft achter, dus de missie is afgeblazen.`};}
  updateUI();
@@ -133,4 +159,4 @@ function cutFence(fx,fy){
  makeNoise((fx+.5)*T,(fy+.5)*T,1.5,'cut');
 }
 
-export {AB,hitChance,updateCommando,knifeKill,fireAt,hurt,killCommando,dropBody,placeBomb,cutFence};
+export {AB,hitChance,updateCommando,startStruggle,finishStruggle,knifeKill,fireAt,hurt,killCommando,dropBody,placeBomb,cutFence};

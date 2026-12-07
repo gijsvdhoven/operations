@@ -29,7 +29,7 @@ function abLabel(c,a){
  if(a==='scope'&&c.cool.scope>0)return[AB.scope.icon,'Kijker…'];
  return[AB[a].icon,AB[a].label];}
 function abDisabled(c,a){return!c.alive||a==='none'||((a==='rifle'||a==='pistol')&&c.ammo<=0)||(a==='bomb'&&c.bombs<=0)||(a==='jam'&&(c.jams<=0||S.jamT>0))||(a==='order'&&c.orders<=0)||(a==='trap'&&c.traps<=0)||((a==='scope'||a==='call')&&(c.cool[a]||0)>0);}
-function statusIcon(c){if(!c.alive)return['dead',''];if(c.task&&c.task.type==='aim')return['rifle','aim'];if(c.task&&c.task.type==='scope')return['scope','aim'];if(c.task&&c.task.type==='jam')return['jam','aim'];if(c.drag)return['drag',''];if(c.run)return['run','lit'];if(inSafe(c))return['shelter','hid'];if(c.crouch&&inBush(c))return['bush','hid'];if(isLit(c))return['lamp','lit'];if(c.crouch)return['crouch',''];return['',''];}
+function statusIcon(c){if(!c.alive)return['dead',''];if(c.task&&c.task.type==='aim')return['rifle','aim'];if(c.task&&c.task.type==='scope')return['scope','aim'];if(c.task&&c.task.type==='jam')return['jam','aim'];if(c.task&&c.task.type==='struggle')return['knife','aim'];if(c.drag)return['drag',''];if(c.run)return['run','lit'];if(inSafe(c))return['shelter','hid'];if(c.crouch&&inBush(c))return['bush','hid'];if(isLit(c))return['lamp','lit'];if(c.crouch)return['crouch',''];return['',''];}
 function setIcon(el,name){if(el.dataset.i!==name){el.dataset.i=name;el.innerHTML=svg(name);}}
 function updateUI(){
  if(!S.squad)return;

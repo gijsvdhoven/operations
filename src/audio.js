@@ -36,6 +36,7 @@ const sfx={
  jam(){noise(1.2,.08,2600,'bandpass');for(let i=0;i<6;i++)tone(400+i*170,.08,.03,'sawtooth',900,i*.12);},
  step(v,pan,dog){noise(dog?.04:.07,(dog?.05:.09)*v,dog?2600:900,'bandpass',0,pan);},
  whistle(v,pan){const f=1500+Math.random()*300;tone(f,.18,.035*v,'sine',f*1.25,0,pan);tone(f*1.25,.22,.035*v,'sine',f*.95,.24,pan);},
+ scuffle(){noise(.18,.14,600,'lowpass');noise(.06,.08,2400,'bandpass',.08);},
  bite(){noise(.12,.3,1400,'bandpass');tone(200,.1,.12,'sawtooth',90);},
  bark(v,pan){for(let i=0;i<2;i++){tone(320,.1,.16*v,'sawtooth',180,i*.2,pan);noise(.08,.12*v,900,'bandpass',i*.2,pan);}},
  win(){[523,659,784,1046].forEach((f,i)=>tone(f,.35,.12,'triangle',0,i*.16));},

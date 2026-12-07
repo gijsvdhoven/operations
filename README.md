@@ -48,7 +48,7 @@ Doelen en het ophaalpunt zijn in elke modus zichtbaar.
 
 | | Rol | Vaardigheden |
 | --- | --- | --- |
-| **Bram** | Soldaat | Mes (stil, alleen van achteren), pistool met demper. Sleept lichamen het snelst. |
+| **Bram** | Soldaat | Mes: een worsteling. Van achteren en gebukt kort en vrij stil (1 s), rechtop wat langer en luider, van voren 2,2 s, met hulpgeroep en kans op verwonding. Pistool met demper. Sleept lichamen het snelst. |
 | **Lotte** | Sluipschutter | Geweer met groot bereik en trefkans, steen gooien om bewakers af te leiden. |
 | **Jens** | Genist | Tijdbommen, hek doorknippen. |
 | **Noor** | Verkenner | Verrekijker: kijkt 7 seconden in een gebied tot 16 tegels ver, ook in het donker, en toont daar de kijkkegels. Lokroep: een vogelroep lokt precies één bewaker naar een plek, zonder argwaan. Loopt het snelst. |

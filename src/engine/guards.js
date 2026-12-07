@@ -81,6 +81,8 @@ function updateGuard(g,dt){
    if(g.ft>5)g.sunk=true;}
   return;
  }
+ // vastgehouden in een worsteling: hij kan niets anders dan zich verzetten
+ if(g.grappled){if(!g.grappled.alive)g.grappled=null;else{g.face=angTo(g,g.grappled);return;}}
  if(g.tower)updateTowerBeam(g,dt);
  let best=null,bz=0;
  for(const c of S.squad){if(!c.alive)continue;const z=seeCommando(g,c);if(z>bz||(z&&z===bz&&dist(g,c)<dist(g,best))){best=c;bz=z;}}
