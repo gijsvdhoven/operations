@@ -1,0 +1,81 @@
+// Aanraken, muis en tikken op de kaart
+import {S} from './state.js';
+import {sfx} from './audio.js';
+import {H,T,W,angTo,clamp,cv,dist,mini,walkable} from './core.js';
+import {los,pathWorld} from './engine/path.js';
+import {AB} from './engine/squad.js';
+import {cam,clampCam,minZoom,resize,s2w} from './render/camera.js';
+import {select,setMode,toast,updateUI} from './ui.js';
+
+addEventListener('resize',resize);
+
+const ptrs=new Map();let drag=null,pinch=null;
+cv.addEventListener('pointerdown',e=>{
+ cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(e.button===2){setMode(null);return;}
+ if(ptrs.size===1)drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,moved:false};
+ else if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:cam.z,w:s2w((a.x+b.x)/2,(a.y+b.y)/2)};if(drag)drag.moved=true;}
+});
+cv.addEventListener('pointermove',e=>{
+ if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pinch&&ptrs.size>=2){const[a,b]=[...ptrs.values()],mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+  cam.z=clamp(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,minZoom(),2.6);cam.x=pinch.w.x-(mx-S.VW/2)/cam.z;cam.y=pinch.w.y-(my-S.VH/2)/cam.z;clampCam();}
+ else if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)>10)drag.moved=true;
+  if(drag.moved){cam.x=drag.cx-dx/cam.z;cam.y=drag.cy-dy/cam.z;clampCam();}}
+});
+const endPtr=e=>{
+ if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);
+ if(e.type==='pointerup'&&drag&&!drag.moved&&!pinch&&e.button!==2)onTap(e.clientX,e.clientY);
+ if(ptrs.size<2)pinch=null;
+ if(ptrs.size===0)drag=null;else if(ptrs.size===1){const p=[...ptrs.values()][0];drag={x:p.x,y:p.y,cx:cam.x,cy:cam.y,moved:true};}
+};
+cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('wheel',e=>{e.preventDefault();const w=s2w(e.clientX,e.clientY);cam.z=clamp(cam.z*Math.exp(-e.deltaY*.0015),minZoom(),2.6);
+ cam.x=w.x-(e.clientX-S.VW/2)/cam.z;cam.y=w.y-(e.clientY-S.VH/2)/cam.z;clampCam();},{passive:false});
+mini.addEventListener('pointerdown',e=>{const r=mini.getBoundingClientRect();cam.x=(e.clientX-r.left)/r.width*W*T;cam.y=(e.clientY-r.top)/r.height*H*T;clampCam();});
+
+function nearestOf(list,p,r){let best=null,bd=r;for(const o of list){const d=dist(o,p);if(d<bd){bd=d;best=o;}}return best;}
+const draggable=()=>S.guards.filter(g=>!g.alive&&!g.dragged&&!g.floating&&!g.sunk);
+function startDrag(c,b){
+ if(b.tower){toast('Dat lichaam ligt boven op de toren',true);return;}
+ if(c.drag){toast('Laat eerst het andere lichaam los',true);return;}
+ c.task={type:'pickup',target:b};c.path=pathWorld(c,b)||[];
+}
+function onTap(sx,sy){
+ if(!S.started||S.over)return;
+ const wp=s2w(sx,sy),hr=30/cam.z;
+ const own=nearestOf(S.squad.filter(c=>c.alive),wp,hr);
+ if(!S.mode&&own){select(own);sfx.click();return;}
+ const c=S.selected;if(!c||!c.alive)return;
+ if(S.mode){abilityTap(c,S.mode,wp,hr);return;}
+ const body=nearestOf(draggable(),wp,hr*1.1);
+ if(body&&!c.drag){startDrag(c,body);return;}
+ if(!S.showCones){const g=nearestOf(S.guards.filter(g=>g.alive),wp,hr);if(g){g.inspect=!g.inspect;return;}}
+ c.task=null;
+ const p=pathWorld(c,wp);if(!p){toast('Daar kan niemand komen',true);return;}
+ c.path=p;
+}
+function abilityTap(c,m,wp,hr){
+ if(m==='knife'){const g=nearestOf(S.guards.filter(g=>g.alive),wp,hr*1.3);if(!g){toast('Tik op een bewaker');return;}
+  c.task={type:'knife',target:g,re:0};}
+ else if(m==='drag'){const b=nearestOf(draggable(),wp,hr*1.3);if(!b){toast('Tik op een lichaam');return;}startDrag(c,b);}
+ else if(m==='rifle'||m==='pistol'){const g=nearestOf(S.guards.filter(g=>g.alive),wp,hr*1.3);if(!g){toast('Tik op een bewaker');return;}
+  if(dist(c,g)>AB[m].range*T){toast('Buiten bereik',true);return;}
+  if(!los(c.x,c.y,g.x,g.y)){toast('Geen vrij schootsveld',true);return;}
+  c.path=[];c.task={type:'aim',target:g,t:0,w:m,dur:m==='rifle'?(c.crouch?.9:1.25):.45};}
+ else if(m==='stone'){if(dist(c,wp)>AB.stone.range*T){toast('Te ver om te gooien',true);return;}
+  if(c.cd>0)return;c.cd=1.5;c.face=angTo(c,wp);c.path=[];c.task=null;S.stones.push({sx:c.x,sy:c.y,tx:wp.x,ty:wp.y,t:0,dur:.6});}
+ else if(m==='bomb'){const p=pathWorld(c,wp);if(!p){toast('Daar kan Jens niet komen',true);return;}c.path=p;c.task={type:'bomb'};}
+ else if(m==='cut'){let ft=null,bd=hr*1.4;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(S.map[y][x]==='f'){const d=Math.hypot((x+.5)*T-wp.x,(y+.5)*T-wp.y);if(d<bd){bd=d;ft=[x,y];}}
+  if(!ft){toast('Tik op een stuk hek');return;}
+  let bestP=null,bl=1e9;
+  for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=ft[0]+dx,ny=ft[1]+dy;if(!walkable(nx,ny))continue;
+   const p=pathWorld(c,{x:(nx+.5)*T,y:(ny+.5)*T});if(!p)continue;let l=0,q=c;for(const s of p){l+=dist(q,s);q=s;}if(l<bl){bl=l;bestP=p;}}
+  if(!bestP){toast('Jens kan dat stuk hek niet bereiken',true);return;}
+  c.path=bestP;c.task={type:'cut',fx:ft[0],fy:ft[1],fc:{x:(ft[0]+.5)*T,y:(ft[1]+.5)*T}};}
+ setMode(null);updateUI();
+}
+
+export {ptrs,drag,pinch,endPtr,nearestOf,draggable,startDrag,onTap,abilityTap};

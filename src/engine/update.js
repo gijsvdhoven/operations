@@ -1,0 +1,42 @@
+// Spelstap per frame en einde van de missie
+import {S} from '../state.js';
+import {sfx} from '../audio.js';
+import {$,T,tAt} from '../core.js';
+import {explode} from './effects.js';
+import {makeNoise,radioCheck,updateGuard} from './guards.js';
+import {updateCommando} from './squad.js';
+
+function update(dt){
+ S.stats.time+=dt;S.time+=dt;
+ for(const c of S.squad)updateCommando(c,dt);
+ for(const g of S.guards)updateGuard(g,dt);
+ S.radioT-=dt;if(S.radioT<=0){S.radioT=45;radioCheck();}
+ S.cricketT-=dt;if(S.cricketT<=0){S.cricketT=1.5+Math.random()*4;sfx.cricket();}
+ for(let i=S.bombs.length-1;i>=0;i--){const b=S.bombs[i];b.t-=dt;if(b.t<b.beep){b.beep-=1;sfx.tick();}if(b.t<=0){S.bombs.splice(i,1);explode(b.x,b.y,2.6,false);}}
+ for(const b of S.bombs)if(Math.ceil(b.t)!==b.lastS){b.lastS=Math.ceil(b.t);sfx.tick();}
+ for(let i=S.stones.length-1;i>=0;i--){const s=S.stones[i];s.t+=dt;if(s.t>=s.dur){S.stones.splice(i,1);sfx.stone();
+  for(let k=0;k<6;k++)S.particles.push({x:s.tx,y:s.ty,vx:(Math.random()-.5)*50,vy:(Math.random()-.5)*50,life:.4,max:.4,size:3,type:'dust'});
+  makeNoise(s.tx,s.ty,5,'stone');}}
+ for(let i=S.timers.length-1;i>=0;i--){S.timers[i].t-=dt;if(S.timers[i].t<=0){const f=S.timers[i].fn;S.timers.splice(i,1);f();}}
+ for(let i=S.tracers.length-1;i>=0;i--){S.tracers[i].t-=dt;if(S.tracers[i].t<=0)S.tracers.splice(i,1);}
+ for(let i=S.flashes.length-1;i>=0;i--){S.flashes[i].t-=dt;if(S.flashes[i].t<=0)S.flashes.splice(i,1);}
+ for(const t of S.tanks)if(t.destroyed){if(Math.random()<dt*16){const cx=(t.x+1)*T+(Math.random()-.5)*40,cy=(t.y+1)*T+(Math.random()-.5)*40;
+  S.particles.push({x:cx,y:cy,vx:(Math.random()-.5)*14,vy:-18-Math.random()*20,life:.7,max:.7,size:6+Math.random()*7,type:'fire'});
+  if(Math.random()<.6)S.particles.push({x:cx,y:cy-10,vx:10+Math.random()*10,vy:-22,life:3,max:3,size:10+Math.random()*10,type:'smoke'});}}
+ for(let i=S.particles.length-1;i>=0;i--){const p=S.particles[i];p.life-=dt;if(p.life<=0){S.particles.splice(i,1);continue;}
+  p.x+=p.vx*dt;p.y+=p.vy*dt;const dr=p.type==='smoke'?.6:2.5;p.vx-=p.vx*dr*dt;p.vy-=p.vy*dr*dt;
+  if(p.type==='smoke'){p.size+=10*dt;p.vx+=14*dt;}}
+ S.alarmT-=dt;S.shake=Math.max(0,S.shake-dt*1.6);
+ if(S.endTimer>=0){S.endTimer-=dt;if(S.endTimer<0)endGame(S.endInfo.win,S.endInfo.tx);}
+ else if(S.objectiveDone&&S.squad.every(c=>c.alive&&tAt(c)==='E')){
+  S.endTimer=.6;S.endInfo={win:true,tx:'Het depot staat in lichterlaaie en het hele team is veilig aan boord.'};}
+}
+function endGame(win,tx){
+ S.over=true;$('endTitle').textContent=win?'Missie geslaagd':'Missie mislukt';
+ $('endTitle').style.color=win?'var(--brass)':'var(--red)';$('endTx').textContent=tx;
+ const s=Math.floor(S.stats.time);$('sTime').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+ $('sKills').textContent=S.stats.kills;$('sAlarms').textContent=S.stats.alarms;
+ $('ovEnd').classList.add('show');win?sfx.win():sfx.fail();
+}
+
+export {update,endGame};

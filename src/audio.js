@@ -1,0 +1,38 @@
+// Geluidseffecten (Web Audio)
+import {S} from './state.js';
+import {T,clamp} from './core.js';
+import {alarm} from './engine/guards.js';
+import {hurt} from './engine/squad.js';
+import {drag} from './input.js';
+import {cam} from './render/camera.js';
+
+function initAudio(){if(S.AC){S.AC.resume&&S.AC.resume();return;}try{S.AC=new(window.AudioContext||window.webkitAudioContext)();
+ S.noiseBuf=S.AC.createBuffer(1,S.AC.sampleRate*2,S.AC.sampleRate);const d=S.noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}catch(e){S.AC=null;}}
+function noise(dur,vol,freq,type,delay){if(!S.AC||S.muted||vol<=0)return;const t=S.AC.currentTime+(delay||0),s=S.AC.createBufferSource(),f=S.AC.createBiquadFilter(),g=S.AC.createGain();
+ s.buffer=S.noiseBuf;f.type=type||'lowpass';f.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+ s.connect(f);f.connect(g);g.connect(S.AC.destination);s.start(t);s.stop(t+dur+.05);}
+function tone(f0,dur,vol,type,f1,delay){if(!S.AC||S.muted||vol<=0)return;const t=S.AC.currentTime+(delay||0),o=S.AC.createOscillator(),g=S.AC.createGain();
+ o.type=type||'square';o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(S.AC.destination);o.start(t);o.stop(t+dur+.05);}
+const vAt=p=>p?clamp(1-Math.hypot(p.x-cam.x,p.y-cam.y)/(22*T),.15,1):1;
+const sfx={
+ click(){tone(1100,.03,.04,'square');},
+ knife(){noise(.12,.35,3500,'highpass');tone(300,.08,.1,'triangle',120);},
+ rifle(){noise(.45,.7,1300);tone(110,.2,.3,'sine',40);noise(.8,.12,600,'lowpass',.12);},
+ pistol(){noise(.09,.25,2200,'bandpass');tone(500,.04,.06,'square',200);},
+ shot(g){const v=vAt(g);noise(.22,.35*v,1800);},
+ stone(){tone(800,.05,.12,'triangle',500);noise(.05,.15,4000,'bandpass');},
+ boom(big){noise(big?2:1.4,1,big?280:450);tone(70,big?1.3:.8,.6,'sine',22);},
+ alarm(){for(let i=0;i<4;i++)tone(620,.3,.07,'square',920,i*.32);},
+ hurt(){tone(240,.16,.18,'sawtooth',100);},
+ cut(){noise(.07,.3,5000,'highpass');noise(.07,.3,5000,'highpass',.13);},
+ drag(){noise(.5,.08,700,'lowpass');},
+ splash(){noise(.6,.3,900,'bandpass');noise(.3,.15,2500,'highpass',.1);},
+ tick(){tone(1800,.04,.05,'square');},
+ radio(){noise(.25,.06,1800,'bandpass');tone(900,.06,.04,'square',0,.28);tone(900,.06,.04,'square',0,.4);noise(.4,.05,1500,'bandpass',.5);},
+ cricket(){for(let i=0;i<3;i++)tone(4300,.04,.012,'sine',0,i*.07);},
+ win(){[523,659,784,1046].forEach((f,i)=>tone(f,.35,.12,'triangle',0,i*.16));},
+ fail(){[392,330,262,196].forEach((f,i)=>tone(f,.45,.12,'triangle',0,i*.22));},
+};
+
+export {initAudio,noise,tone,vAt,sfx};

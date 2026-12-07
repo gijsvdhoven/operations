@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Operatie Zwarte Rivier</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="vig"></div>
+<div id="top">
+  <button class="tb" id="bPause" aria-label="Pauze">❚❚</button>
+  <div id="obj"><span id="objTx"><b>Doel</b> Blaas het brandstofdepot op</span></div>
+  <button class="tb on" id="bEye" aria-label="Kijkkegels tonen">👁</button>
+  <button class="tb" id="bSnd" aria-label="Geluid">🔊</button>
+  <button class="tb" id="bHelp" aria-label="Uitleg">?</button>
+</div>
+<canvas id="mini"></canvas>
+<div id="alarm">ALARM</div>
+<div id="toasts"></div>
+<div id="paused">PAUZE</div>
+<div id="bottom">
+  <div id="hint"><span id="hintTx"></span><button id="hintX" aria-label="Annuleren">✕</button></div>
+  <div id="actions">
+    <button class="act" id="aCrouch"><span class="i">⬇️</span><span class="l">Bukken</span></button>
+    <button class="act" id="aA1"><span class="i"></span><span class="l"></span></button>
+    <button class="act" id="aA2"><span class="i"></span><span class="l"></span></button>
+    <button class="act" id="aDrag"><span class="i">🫳</span><span class="l">Slepen</span></button>
+    <button class="act" id="aStop"><span class="i">✋</span><span class="l">Stop</span></button>
+  </div>
+  <div id="squad"></div>
+</div>
+
+<div class="ov show" id="ovIntro"><div class="pnl">
+  <p class="sub" style="margin-top:12px">Sluiptactiek in de geest van de jaren-90-klassiekers</p>
+  <h1>Operatie Zwarte Rivier</h1>
+  <div class="brief">
+    <p>Schemering. Aan de overkant van de rivier ligt een brandstofdepot dat het front bevoorraadt. Breng je drie specialisten ongezien achter het hek, blaas de tanks op en ontsnap met de rubberboot.</p>
+    <p><b style="color:var(--red)">Sneuvelt één teamlid, dan mislukt de missie.</b></p>
+  </div>
+  <h2>Het team</h2>
+  <div class="team">
+    <div class="mem"><span class="ic" style="background:#54703a">B</span><div><b>Bram</b> <small>Soldaat</small><br>🔪 Mes: stil, maar alleen van achteren. Van voren kan de bewaker nog schreeuwen.<br>🔇 Pistool met demper: 3 kogels, kort bereik, zacht.<br>Sleept lichamen het snelst.</div></div>
+    <div class="mem"><span class="ic" style="background:#806f46">L</span><div><b>Lotte</b> <small>Sluipschutter</small><br>🎯 Geweer: 5 kogels, groot bereik. Richten kost tijd en je ziet de trefkans. Een schot is luid.<br>🪨 Steen: lokt bewakers naar een plek.</div></div>
+    <div class="mem"><span class="ic" style="background:#466050">J</span><div><b>Jens</b> <small>Genist</small><br>💣 Tijdbom: 2 stuks. Planten duurt even, daarna 5 seconden.<br>✂️ Hek knippen: maakt een stille doorgang.</div></div>
+  </div>
+  <h2>Zo werkt het</h2>
+  <ul>
+    <li>Tik op een teamlid of zijn kaartje onderin en tik op de kaart om te lopen. Nog eens op het kaartje tikken centreert de camera.</li>
+    <li>Sleep om de kaart te verschuiven, knijp om te zoomen.</li>
+    <li><b>Kijkkegels:</b> in het felle, nabije deel word je altijd gezien. In het verre deel alleen als je rechtop staat, of als je onder een lamp 💡 staat.</li>
+    <li><b>Zoeklicht</b> op de wachttoren: in de lichtbundel word je altijd gezien, behalve gebukt in een bosje.</li>
+    <li><b>Geluid:</b> rechtop lopen op grind, weg of hout hoor je verder dan op gras. Gebukt op gras ben je stil.</li>
+    <li><b>Lichamen:</b> tik op een lichaam (of 🫳 Slepen) om het weg te slepen. Verstop het in een bosje, laat het in het donker liggen (alleen van dichtbij te zien) of laat het in de rivier glijden.</li>
+    <li><b>Radio:</b> het hoofdkwartier roept elke 45 seconden de posten op. Wie niet antwoordt, krijgt bezoek.</li>
+    <li>Gewond loop je langzamer. Met ❚❚ pauzeer je, en dan kun je rustig bevelen geven.</li>
+  </ul>
+  <p class="note">Toetsenbord: 1-3 kiezen, C bukken, Q/W vaardigheden, E slepen, S stop, spatie pauze, pijltjes scrollen, rechtermuisknop annuleert.</p>
+  <button class="big" id="bStart" disabled>Kaart wordt opgebouwd…</button>
+</div></div>
+
+<div class="ov" id="ovEnd"><div class="pnl" style="text-align:center;padding-top:8vh">
+  <h1 id="endTitle">Missie geslaagd</h1>
+  <p id="endTx" class="sub"></p>
+  <div class="stats">
+    <div><b id="sTime">0:00</b><span>Tijd</span></div>
+    <div><b id="sKills">0</b><span>Uitgeschakeld</span></div>
+    <div><b id="sAlarms">0</b><span>Alarmen</span></div>
+  </div>
+  <button class="big" id="bAgain">Opnieuw spelen</button>
+</div></div>
+
+<script type="module" src="/src/main.js"></script>
+
+</body>
+</html>

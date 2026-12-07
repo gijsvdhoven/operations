@@ -1,0 +1,38 @@
+// Kijkkegels, licht en voetstapgeluid
+import {S} from '../state.js';
+import {FAR,FOV,NEAR,NEAR_ALERT,T,angDiff,dist,inBush,inb,tAt,tileOf} from '../core.js';
+import {los} from './path.js';
+
+function isLit(p){
+ for(const l of S.M.LAMPS)if(Math.hypot(p.x-l.x*T,p.y-l.y*T)<l.r*T*.8)return true;
+ for(const t of S.tanks)if(t.destroyed&&Math.hypot(p.x-(t.x+1)*T,p.y-(t.y+1)*T)<4.5*T)return true;
+ return false;
+}
+function visZone(g,x,y,low,hidden,lit){
+ const dx=x-g.x,dy=y-g.y,d=Math.hypot(dx,dy);
+ if(d<T*.9)return 2;
+ const a=Math.abs(angDiff(Math.atan2(dy,dx),g.face));
+ if(d<1.8*T&&a<1.35&&!(low&&hidden))return los(g.x,g.y,x,y)?2:0;
+ if(d>FAR*T||a>FOV/2)return 0;
+ const alert=g.state==='alert'||g.state==='search';
+ const zone=d<=(alert?NEAR_ALERT:NEAR)*T?2:1;
+ if(zone===1&&low&&!lit)return 0;
+ if(hidden&&low&&d>T*1.4)return 0;
+ return los(g.x,g.y,x,y)?zone:0;
+}
+function inSpot(g,c){return g.tower&&g.alive&&dist(c,g.spot)<1.35*T&&!(c.crouch&&inBush(c))&&los(g.x,g.y,c.x,c.y);}
+function seeCommando(g,c){let z=visZone(g,c.x,c.y,c.crouch&&!c.drag,inBush(c),isLit(c));if(!z&&inSpot(g,c))z=2;return z;}
+function seeBody(g,o){
+ if(o.tower||o.floating||o.dragged)return false;
+ if(inBush(o)&&dist(g,o)>T*1.4)return false;
+ if(visZone(g,o.x,o.y,true,false,isLit(o))>0)return true;
+ return g.tower&&g.alive&&dist(o,g.spot)<1.35*T&&!inBush(o)&&los(g.x,g.y,o.x,o.y);
+}
+function footR(c){
+ if(!c.moving)return 0;
+ const t=tAt(c),[x,y]=tileOf(c),hard='=,BE'.includes(t)||(inb(x,y)&&S.under[y][x]==='d');
+ if(c.crouch)return hard?.9:0;
+ return(hard?2.5:1.7)*(c.drag?1.2:1);
+}
+
+export {isLit,visZone,inSpot,seeCommando,seeBody,footR};

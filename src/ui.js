@@ -1,0 +1,62 @@
+// Knoppen, kaartjes, meldingen en toetsenbord
+import {S} from './state.js';
+import {initAudio,sfx} from './audio.js';
+import {$,css,inBush,shC} from './core.js';
+import {AB,dropBody} from './engine/squad.js';
+import {isLit} from './engine/vision.js';
+import {init} from './main.js';
+import {cam,centerOn,clampCam} from './render/camera.js';
+
+const toastBox=$('toasts');
+function toast(msg,bad){const d=document.createElement('div');d.className='toast'+(bad?' bad':'');d.textContent=msg;toastBox.appendChild(d);
+ while(toastBox.children.length>3)toastBox.firstChild.remove();
+ setTimeout(()=>d.classList.add('out'),2800);setTimeout(()=>d.remove(),3300);}
+function buildSquadUI(){const box=$('squad');box.innerHTML='';
+ S.squad.forEach(c=>{const b=document.createElement('button');b.className='card';
+  b.innerHTML=`<span class="ic" style="background:${css(shC(c.uni,-14))};border-color:${css(c.ring)}">${c.name[0]}</span><span class="tx"><span class="nm">${c.name}</span><span class="rl">${c.icon} ${c.short||c.role}</span><span class="hp"></span></span><span class="st"></span>`;
+  b.onclick=()=>{if(!c.alive)return;if(S.selected===c)centerOn(c);else select(c);sfx.click();};box.appendChild(b);c.el=b;});}
+function select(c){if(S.selected!==c)setMode(null,true);S.selected=c;updateUI();}
+function setMode(m,silent){S.mode=m;const h=$('hint');if(m){$('hintTx').textContent=AB[m].hint;h.classList.add('show');}else h.classList.remove('show');if(!silent)updateUI();}
+function abLabel(c,a){
+ if(a==='rifle')return[AB.rifle.icon,`Geweer ${c.ammo}`];
+ if(a==='pistol')return[AB.pistol.icon,`Pistool ${c.ammo}`];
+ if(a==='bomb')return[AB.bomb.icon,`Bom ${c.bombs}`];
+ return[AB[a].icon,AB[a].label];}
+function abDisabled(c,a){return!c.alive||((a==='rifle'||a==='pistol')&&c.ammo<=0)||(a==='bomb'&&c.bombs<=0);}
+function statusIcon(c){if(!c.alive)return'✝';if(c.task&&c.task.type==='aim')return'🎯';if(c.drag)return'🫳';if(c.crouch&&inBush(c))return'🌿';if(isLit(c))return'💡';if(c.crouch)return'⬇️';return'';}
+function updateUI(){
+ if(!S.squad)return;
+ for(const c of S.squad){const e=c.el;if(!e)continue;e.classList.toggle('sel',c===S.selected);e.classList.toggle('dead',!c.alive);
+  e.querySelector('.hp').textContent='♥'.repeat(Math.max(0,c.hp))+'♡'.repeat(3-Math.max(0,c.hp));
+  e.querySelector('.st').textContent=statusIcon(c);}
+ const c=S.selected;if(!c)return;
+ const cr=$('aCrouch');cr.querySelector('.i').textContent=c.crouch?'⬆️':'⬇️';cr.querySelector('.l').textContent=c.crouch?'Opstaan':'Bukken';cr.classList.toggle('on',c.crouch);cr.disabled=!c.alive||!!c.drag;
+ [['aA1',0],['aA2',1]].forEach(([id,i])=>{const a=c.ab[i],b=$(id),[ic,l]=abLabel(c,a);b.querySelector('.i').textContent=ic;b.querySelector('.l').textContent=l;b.classList.toggle('on',S.mode===a);b.disabled=abDisabled(c,a);});
+ const dg=$('aDrag');dg.querySelector('.i').textContent=c.drag?'⬇️':'🫳';dg.querySelector('.l').textContent=c.drag?'Loslaten':'Slepen';dg.classList.toggle('on',S.mode==='drag'||!!c.drag);dg.disabled=!c.alive;
+ $('aStop').disabled=!c.alive;
+}
+function toggleCrouch(){const c=S.selected;if(!c||!c.alive||c.drag)return;c.crouch=!c.crouch;sfx.click();updateUI();}
+function useAbility(i){const c=S.selected;if(!c||!c.alive)return;const a=c.ab[i];if(abDisabled(c,a))return;setMode(S.mode===a?null:a);sfx.click();}
+function dragButton(){const c=S.selected;if(!c||!c.alive)return;if(c.drag){dropBody(c);sfx.click();return;}setMode(S.mode==='drag'?null:'drag');sfx.click();}
+function stopUnit(){const c=S.selected;if(!c)return;c.path=[];c.task=null;setMode(null);}
+function togglePause(){if(!S.started||S.over)return;S.paused=!S.paused;$('paused').style.display=S.paused?'block':'none';$('bPause').textContent=S.paused?'▶':'❚❚';}
+$('aCrouch').onclick=toggleCrouch;$('aA1').onclick=()=>useAbility(0);$('aA2').onclick=()=>useAbility(1);$('aDrag').onclick=dragButton;$('aStop').onclick=stopUnit;
+$('hintX').onclick=()=>setMode(null);
+$('bPause').onclick=togglePause;
+$('bEye').onclick=()=>{S.showCones=!S.showCones;$('bEye').classList.toggle('on',S.showCones);toast(S.showCones?'Alle kijkkegels zichtbaar':'Kijkkegels uit: tik op een bewaker om de zijne te zien');};
+$('bSnd').onclick=()=>{S.muted=!S.muted;$('bSnd').textContent=S.muted?'🔇':'🔊';};
+$('bHelp').onclick=()=>{if(S.started&&!S.paused)togglePause();$('bStart').textContent='Verder';$('ovIntro').classList.add('show');};
+$('bStart').onclick=()=>{if(!S.ready)return;initAudio();$('ovIntro').classList.remove('show');
+ if(!S.started){S.started=true;toast('Tip: kijk eerst hoe de bewakers en het zoeklicht bewegen. Pauzeren mag altijd.');}
+ else if(S.paused)togglePause();};
+$('bAgain').onclick=()=>{$('ovEnd').classList.remove('show');init();};
+addEventListener('keydown',e=>{
+ if(!S.started||S.over)return;const k=e.key.toLowerCase();
+ if(k>='1'&&k<='3'){const c=S.squad[+k-1];if(c.alive)select(c);}
+ else if(k==='c')toggleCrouch();else if(k==='q')useAbility(0);else if(k==='w')useAbility(1);else if(k==='e')dragButton();else if(k==='s')stopUnit();
+ else if(k===' '){e.preventDefault();togglePause();}else if(k==='escape')setMode(null);
+ else if(k.startsWith('arrow')){const s=120/cam.z;if(k==='arrowleft')cam.x-=s;if(k==='arrowright')cam.x+=s;if(k==='arrowup')cam.y-=s;if(k==='arrowdown')cam.y+=s;clampCam();}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.started&&!S.paused&&!S.over)togglePause();});
+
+export {toastBox,toast,buildSquadUI,select,setMode,abLabel,abDisabled,statusIcon,updateUI,toggleCrouch,useAbility,dragButton,stopUnit,togglePause};

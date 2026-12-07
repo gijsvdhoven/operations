@@ -1,0 +1,15 @@
+{
+  "name": "silent-wire",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Real-time stealth tactics in the browser: a small squad of specialists, vision cones, dusk lighting and sabotage missions.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
