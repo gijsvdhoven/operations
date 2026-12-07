@@ -8,12 +8,14 @@ function isLit(p){
  for(const t of S.tanks)if(t.destroyed){const c=tc(t);if(Math.hypot(p.x-c.x,p.y-c.y)<4.5*T)return true;}
  return false;
 }
+// Kijkbereik, een tegel verder tijdens verhoogde paraatheid.
+const effFar=g=>g.far+(S.alertT>0?1:0);
 function visZone(g,x,y,low,hidden,lit){
  const dx=x-g.x,dy=y-g.y,d=Math.hypot(dx,dy);
  if(d<T*.9)return 2;
  const a=Math.abs(angDiff(Math.atan2(dy,dx),g.face));
  if(d<1.8*T&&a<1.35&&!(low&&hidden))return los(g.x,g.y,x,y)?2:0;
- if(d>g.far*T||a>g.fov/2)return 0;
+ if(d>effFar(g)*T||a>g.fov/2)return 0;
  const alert=g.state==='alert'||g.state==='search';
  const zone=d<=(alert?NEAR_ALERT:NEAR)*T?2:1;
  if(zone===1&&low&&!lit)return 0;
@@ -35,4 +37,4 @@ function footR(c){
  return(hard?2.5:1.7)*(c.drag?1.2:1);
 }
 
-export {isLit,visZone,inSpot,seeCommando,seeBody,footR};
+export {effFar,isLit,visZone,inSpot,seeCommando,seeBody,footR};

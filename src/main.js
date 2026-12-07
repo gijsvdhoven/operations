@@ -22,7 +22,7 @@ function init(){
  S.guards=S.GD.map(mkGuard);
  S.bombs=[];S.stones=[];S.tracers=[];S.particles=[];S.decals=[];S.timers=[];S.flashes=[];
  S.selected=S.squad[0];S.mode=null;S.paused=false;S.over=false;S.endTimer=-1;
- S.stats={kills:0,alarms:0,time:0};S.alarmT=0;S.shake=0;S.radioT=45;
+ S.stats={kills:0,alarms:0,time:0};S.alarmT=0;S.alertT=0;S.shake=0;S.radioT=45;
  cam.z=defaultZoom();cam.x=S.M.START_CAM[0]*T;cam.y=S.M.START_CAM[1]*T;clampCam();
  initObjectives();
  buildSquadUI();setMode(null);updateUI();
@@ -51,7 +51,9 @@ function frame(now){
  if(S.ready){
   if(S.started&&!S.paused&&!S.over)update(dt);
   updateCam(dt);
-  $('alarm').classList.toggle('show',S.alarmT>0&&!S.over);$('vig').classList.toggle('alarm',S.alarmT>0&&!S.over);
+  $('alarm').classList.toggle('show',S.alarmT>0&&!S.over);
+  const wary=S.alertT>0&&S.alarmT<=0&&!S.over;$('wary').classList.toggle('show',wary);
+  if(wary){const s=Math.ceil(S.alertT);$('waryT').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}$('vig').classList.toggle('alarm',S.alarmT>0&&!S.over);
   S.uiT-=dt;if(S.uiT<=0){S.uiT=.25;updateUI();}
   render();
  }

@@ -3,6 +3,7 @@ import {S} from '../state.js';
 import {drawIcon} from '../icons.js';
 import {H,NEAR,tc,NEAR_ALERT,PI,T,TAU,W,angTo,circ,clamp,css,ctx,darkC,dist,ell,hash,inBush,mctx,mini,rrect,seeThrough,shC} from '../core.js';
 import {los} from '../engine/path.js';
+import {effFar} from '../engine/vision.js';
 import {AB,hitChance} from '../engine/squad.js';
 import {cam} from './camera.js';
 import {miniStat,objC,terrainC} from './terrain.js';
@@ -128,7 +129,7 @@ function render(){
  // kijkkegels: zacht licht dat naar de rand uitdooft; het nabije deel is iets helderder
  for(const g of S.guards){if(!g.alive||!(S.showCones||g.inspect))continue;const[fp,np]=conePoly(g);
   const al=g.state==='alert'||g.state==='search',su=g.state==='suspicious'||g.state==='investigate';
-  const col=al?'255,80,60':su?'255,180,80':'255,236,190',k=al?1.7:su?1.35:1,far=g.far*T,near=(al?NEAR_ALERT:NEAR)*T;
+  const col=al?'255,80,60':su?'255,180,80':'255,236,190',k=al?1.7:su?1.35:1,far=effFar(g)*T,near=(al?NEAR_ALERT:NEAR)*T;
   let gr=ctx.createRadialGradient(g.x,g.y,0,g.x,g.y,far);
   gr.addColorStop(0,`rgba(${col},${.09*k})`);gr.addColorStop(.5,`rgba(${col},${.045*k})`);gr.addColorStop(1,`rgba(${col},0)`);
   ctx.fillStyle=gr;fillPoly(g.x,g.y,fp);
@@ -165,7 +166,7 @@ function render(){
  drawMini();
 }
 function conePoly(g){
- const far=g.far*T,FOV=g.fov,alert=g.state==='alert'||g.state==='search',near=(alert?NEAR_ALERT:NEAR)*T,n=24,fp=[],np=[];
+ const far=effFar(g)*T,FOV=g.fov,alert=g.state==='alert'||g.state==='search',near=(alert?NEAR_ALERT:NEAR)*T,n=24,fp=[],np=[];
  for(let i=0;i<=n;i++){const a=g.face-FOV/2+FOV*i/n,c=Math.cos(a),s=Math.sin(a);let d=0;
   while(d<far){d+=6;if(!seeThrough(Math.floor((g.x+c*d)/T),Math.floor((g.y+s*d)/T))){d-=3;break;}}
   d=Math.min(d,far);fp.push(g.x+c*d,g.y+s*d);const dn=Math.min(d,near);np.push(g.x+c*dn,g.y+s*dn);}

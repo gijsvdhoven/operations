@@ -1,6 +1,7 @@
 // Spelstap per frame en einde van de missie
 import {S} from '../state.js';
 import {sfx} from '../audio.js';
+import {toast} from '../ui.js';
 import {$,T,tc} from '../core.js';
 import {inExfil,updateObjectives} from './objectives.js';
 import {markDone} from '../progress.js';
@@ -12,7 +13,9 @@ function update(dt){
  S.stats.time+=dt;S.time+=dt;
  for(const c of S.squad)updateCommando(c,dt);
  for(const g of S.guards)updateGuard(g,dt);
- S.radioT-=dt;if(S.radioT<=0){S.radioT=45;radioCheck();}
+ S.radioT-=dt;if(S.radioT<=0){S.radioT=S.alertT>0?25:45;radioCheck();}
+ if(S.alertT>0){S.alertT-=dt;if(S.alertT<=0){S.alertT=0;for(const g of S.guards)g.alertMul=Math.max(g.alertMul,1.25);
+  toast('De paraatheid zakt weer, maar de bewakers blijven alerter dan eerst.',false,'eye');}}
  S.cricketT-=dt;if(S.cricketT<=0){S.cricketT=1.5+Math.random()*4;if(S.M.AMBIENT.crickets!==false)sfx.cricket();}
  updateObjectives();
  for(let i=S.bombs.length-1;i>=0;i--){const b=S.bombs[i];b.t-=dt;if(b.t<b.beep){b.beep-=1;sfx.tick();}if(b.t<=0){S.bombs.splice(i,1);explode(b.x,b.y,2.6,false);}}

@@ -109,3 +109,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .big.alt{background:transparent;color:var(--brass);border:1px solid var(--brass);margin-top:10px}
 #squad:has(.card:nth-child(4)) .card .rl{display:none}
 #squad:has(.card:nth-child(4)) .card{gap:5px;padding:4px 5px}
+
+#wary{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 60px);transform:translateX(-50%);display:none;align-items:center;gap:6px;background:rgba(214,132,40,.94);color:#1d1408;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 0 16px rgba(214,132,40,.45)}
+#wary.show{display:flex}
+#wary .ico{width:15px;height:15px}
+#wary b{font-variant-numeric:tabular-nums}
+@media(max-width:520px){#wary{left:8px;transform:none;font-size:12px;padding:4px 10px}}

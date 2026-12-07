@@ -20,10 +20,15 @@ function killGuard(g){
  if(!g.alive)return;g.alive=false;g.path=[];S.stats.kills++;
  for(const c of S.squad)if(c.task&&c.task.target===g&&(c.task.type==='knife'||c.task.type==='aim'))c.task=null;
 }
-function goAlert(g,pos,target){g.state='alert';g.sus=1;g.lastKnown={x:pos.x,y:pos.y};g.triedPath=false;g.path=[];g.searchT=7;g.target=target;g.shootT=Math.max(g.shootT,.7);}
-function raiseAlarm(g,pos,target){
+const searchTime=()=>S.alertT>0?24:7;
+function goAlert(g,pos,target){g.state='alert';g.sus=1;g.lastKnown={x:pos.x,y:pos.y};g.triedPath=false;g.path=[];g.searchT=searchTime();g.target=target;g.shootT=Math.max(g.shootT,.7);}
+// Een gevonden lichaam zet de hele bezetting op scherp: verhoogde paraatheid.
+function raiseAlarm(g,pos,target,kind){
+ const body=kind==='body';
+ if(body){const first=S.alertT<=0;S.alertT=Math.max(S.alertT,90);S.radioT=Math.min(S.radioT,10);
+  if(first)S.timers.push({t:1.2,fn:()=>toast('Verhoogde paraatheid: de bewakers zoeken het gebied af, kijken verder en reageren sneller.',true,'eye')});}
  goAlert(g,pos,target);
- for(const o of S.guards)if(o.alive&&o!==g&&dist(o,g)<9*T&&o.state!=='alert')goAlert(o,pos,null);
+ for(const o of S.guards)if(o.alive&&o!==g&&dist(o,g)<(body?13:9)*T&&o.state!=='alert')goAlert(o,pos,null);
  alarm();
 }
 function alarm(){if(S.alarmT<=0){S.stats.alarms++;sfx.alarm();}S.alarmT=4;}
@@ -75,31 +80,32 @@ function updateGuard(g,dt){
  let best=null,bz=0;
  for(const c of S.squad){if(!c.alive)continue;const z=seeCommando(g,c);if(z>bz||(z&&z===bz&&dist(g,c)<dist(g,best))){best=c;bz=z;}}
  if(g.state==='alert'||g.state==='search'){
-  if(best){g.lastKnown={x:best.x,y:best.y};g.triedPath=false;g.target=best;g.state='alert';g.searchT=7;}
+  if(best){g.lastKnown={x:best.x,y:best.y};g.triedPath=false;g.target=best;g.state='alert';g.searchT=searchTime();}
   handleAlert(g,dt,best);return;
  }
  let heard=null,body=null;
  if(!best&&!g.tower)for(const c of S.squad){const r=c.alive?footR(c):0;if(r>0&&dist(g,c)<r*T){heard=c;break;}}
  if(!best)for(const o of S.guards){if(o.alive||o.dragged||o.discovered||o.floating)continue;if(seeBody(g,o)){body=o;break;}}
- if(best){g.sus+=(bz===2?3:1.15)*g.alertMul*dt;g.susPos={x:best.x,y:best.y};g.susKind='enemy';g.susRef=best;}
- else if(body){g.sus+=.9*g.alertMul*dt;g.susPos={x:body.x,y:body.y};g.susKind='body';g.susRef=body;}
+ const am=g.alertMul*(S.alertT>0?1.4:1);
+ if(best){g.sus+=(bz===2?3:1.15)*am*dt;g.susPos={x:best.x,y:best.y};g.susKind='enemy';g.susRef=best;}
+ else if(body){g.sus+=.9*am*dt;g.susPos={x:body.x,y:body.y};g.susKind='body';g.susRef=body;}
  else if(heard){g.sus=Math.max(g.sus,.45);g.susPos={x:heard.x,y:heard.y};g.susKind='noise';}
  else g.sus=Math.max(0,g.sus-.22*dt);
  if(g.sus>=1){
   if(g.susKind==='body'){g.susRef.discovered=true;toast('Een bewaker heeft een lichaam gevonden!',true);}
-  raiseAlarm(g,g.susPos,g.susKind==='enemy'?g.susRef:null);return;
+  raiseAlarm(g,g.susPos,g.susKind==='enemy'?g.susRef:null,g.susKind);return;
  }
  if(g.sus>.3&&g.state!=='suspicious'&&g.state!=='investigate'){g.state='suspicious';g.path=[];g.suspT=0;}
  switch(g.state){
   case'post':
    if(g.tower)break;
-   g.lookT-=dt;if(g.lookT<=0){g.lookIdx=(g.lookIdx+1)%g.looks.length;g.lookT=2.4+hash(g.id,g.lookIdx,3)*2;}
+   g.lookT-=dt;if(g.lookT<=0){g.lookIdx=(g.lookIdx+1)%g.looks.length;g.lookT=(S.alertT>0?1.3:2.4)+hash(g.id,g.lookIdx,3)*2;}
    turnTo(g,g.looks[g.lookIdx],dt,1.6);break;
   case'patrol':
    if(g.pauseT>0){g.pauseT-=dt;turnTo(g,g.pauseFace+Math.sin((2.4-g.pauseT)*1.7)*1.2,dt,2.6);
     if(g.pauseT<=0){g.ri=(g.ri+1)%g.route.length;g.path=pathWorld(g,g.route[g.ri])||[];}}
    else{if(!g.path.length)g.path=pathWorld(g,g.route[g.ri])||[];
-    if(moveAlong(g,34,dt)){g.pauseT=2.4;g.pauseFace=g.face;}}
+    if(moveAlong(g,S.alertT>0?44:34,dt)){g.pauseT=2.4;g.pauseFace=g.face;}}
    break;
   case'suspicious':
    if(!g.tower)turnTo(g,angTo(g,g.susPos),dt,4);
@@ -126,7 +132,16 @@ function handleAlert(g,dt,vis){
  if(g.state==='alert'){
   if(g.path.length)moveAlong(g,64,dt);
   else if(g.lastKnown&&!g.triedPath&&dist(g,g.lastKnown)>12){g.triedPath=true;g.path=pathWorld(g,g.lastKnown)||[];if(!g.path.length){g.state='search';g.searchT=6;}}
-  else{g.state='search';g.searchT=6;}
+  else{g.state='search';g.searchT=searchTime();g.sweepT=0;}
+ }else if(S.alertT>0){
+  // doorzoeken: telkens een andere plek rond het laatste spoor
+  g.searchT-=dt;
+  if(g.path.length)moveAlong(g,50,dt);
+  else{g.sweepT=(g.sweepT||0)-dt;g.face+=1.8*dt;
+   if(g.sweepT<=0){g.sweepT=1.6;const c=g.lastKnown||g;
+    for(let k=0;k<6;k++){const a=Math.random()*PI*2,r=(1.5+Math.random()*3.5)*T,p={x:c.x+Math.cos(a)*r,y:c.y+Math.sin(a)*r},[tx,ty]=tileOf(p);
+     if(walkable(tx,ty)){g.path=pathWorld(g,p)||[];break;}}}}
+  if(g.searchT<=0){g.sus=0;g.alertMul=1.8;goReturn(g);}
  }else{g.searchT-=dt;g.face+=1.6*dt;if(g.searchT<=0){g.sus=0;g.alertMul=1.5;goReturn(g);}}
 }
 function radioCheck(){
