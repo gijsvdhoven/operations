@@ -3,7 +3,7 @@ import {S} from './state.js';
 import {$,PI,T,css,setMapSize,shC} from './core.js';
 import {mkGuard} from './engine/guards.js';
 import {update} from './engine/update.js';
-import {initObjectives} from './engine/objectives.js';
+import {briefSteps,initObjectives} from './engine/objectives.js';
 import {initLights} from './engine/specialists.js';
 import {grass,makeShelter,reedBelts} from './engine/mapkit.js';
 import {placeRacks} from './engine/disguise.js';
@@ -60,7 +60,7 @@ function extras(M){const L=[];
 function chooseMission(i){
  S.mi=i;S.M=i==='pg'?PLAYGROUND:MISSIONS[i];setMapSize(S.M.W||48,S.M.H||32);S.ready=false;S.started=false;S.terrainReady=false;
  document.title=`${S.M.name} · Operations`;
- $('bTitle').textContent=S.M.name;$('bTime').textContent=S.M.time;$('bBody').innerHTML=S.M.BRIEF+extras(S.M)+(S.M.sandbox?'':'<p><b style="color:var(--red)">Sneuvelt één teamlid, dan mislukt de missie.</b></p>');
+ $('bTitle').textContent=S.M.name;$('bTime').textContent=S.M.time;$('bBody').innerHTML=S.M.BRIEF+(S.M.sandbox?'':`<h3 class="sh">Deelmissies</h3>${briefSteps(S.M)}`)+extras(S.M)+(S.M.sandbox?'':'<p><b style="color:var(--red)">Sneuvelt één teamlid, dan mislukt de missie.</b></p>');
  // compact: per teamlid één regel met zijn vaardigheden; de volledige uitleg staat in het uitlegpaneel
  const skills=d=>[...d.ab.filter(a=>a!=='none').map(a=>[AB[a].icon,AB[a].label]),...(d.disguise?[['uniform','Verkleden']]:[]),...(d.swim?[['wave','Zwemmen']]:[])].map(([i,l])=>`<span class="sk"><span class="ii">${svg(i)}</span>${l}</span>`).join('');
  $('helpTeam').innerHTML=TEAM.map(d=>`<div class="mem"><span class="ic" style="background:${css(shC(d.uni,-14))};border:2px solid ${css(d.ring)}">${d.name[0]}</span><div><b>${d.name}</b> <small>${d.role}</small><br>${(d.desc||'').replace(/\[(\w+)\]/g,(_,n)=>`<span class="ii">${svg(n)}</span>`)}</div></div>`).join('');

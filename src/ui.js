@@ -1,3 +1,4 @@
+import {peekObjectives,toggleObjectives} from './engine/objectives.js';
 // Knoppen, kaartjes, meldingen en toetsenbord
 import {S} from './state.js';
 import {initAudio,sfx} from './audio.js';
@@ -76,7 +77,8 @@ $('bSnd').onclick=()=>{S.muted=!S.muted;setIcon($('bSnd'),S.muted?'mute':'sound'
 function openHelp(){S.helpPaused=S.started&&!S.paused&&!S.over;if(S.helpPaused)togglePause();$('ovHelp').classList.add('show');}
 $('bHelp').onclick=openHelp;$('bHow').onclick=openHelp;
 $('bHelpClose').onclick=()=>{$('ovHelp').classList.remove('show');if(S.helpPaused){S.helpPaused=false;togglePause();}};
-$('bStart').onclick=()=>{if(!S.ready)return;initAudio();$('ovIntro').classList.remove('show');
+$('obj').onclick=toggleObjectives;
+$('bStart').onclick=()=>{if(!S.ready)return;initAudio();$('ovIntro').classList.remove('show');setTimeout(()=>peekObjectives(5),400);
  if(!S.started){S.started=true;toast('Tip: kijk eerst hoe de bewakers bewegen. Pauzeren mag altijd.');}
  else if(S.paused)togglePause();};
 $('bAgain').onclick=()=>{$('ovEnd').classList.remove('show');init();};

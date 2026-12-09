@@ -2,7 +2,7 @@
 import {S} from '../state.js';
 import {sfx} from '../audio.js';
 import {T,TAU,tc} from '../core.js';
-import {completeObjective} from './objectives.js';
+import {completeObjective,showObjective} from './objectives.js';
 import {killGuard,makeNoise} from './guards.js';
 import {rect} from './mapkit.js';
 import {killCommando} from './squad.js';
@@ -24,7 +24,7 @@ function explode(x,y,r,big){
  for(const t of S.tanks){if(t.destroyed)continue;const{x:cx,y:cy}=tc(t);
   if(Math.hypot(cx-x,cy-y)<(r+.3+t.w/2)*T){t.destroyed=true;k++;S.timers.push({t:.25*k,fn:()=>{rect(t.x,t.y,t.x+t.w-1,t.y+t.h-1,'r');renderObjects();explode(cx,cy,t.kind==='tank'?3.2:2.4,true);}});
    const left=S.tanks.filter(o=>o.group===t.group&&!o.destroyed).length;
-   if(!left){completeObjective(t.group);const f=S.M.onGroupDone&&S.M.onGroupDone[t.group];if(f)S.timers.push({t:.5,fn:()=>{f();renderObjects();}});}else S.timers.push({t:.6,fn:()=>toast(`Raak! Nog ${left} te gaan.`)});}}
+   if(!left){completeObjective(t.group);const f=S.M.onGroupDone&&S.M.onGroupDone[t.group];if(f)S.timers.push({t:.5,fn:()=>{f();renderObjects();}});}else S.timers.push({t:.6,fn:()=>{toast(`Raak! Nog ${left} te gaan.`);showObjective();}});}}
  // brandstofvaten in de buurt gaan mee
  const R=Math.ceil(r+1),cx0=Math.floor(x/T),cy0=Math.floor(y/T);
  for(let ty=cy0-R;ty<=cy0+R;ty++)for(let tx=cx0-R;tx<=cx0+R;tx++){if(!S.map[ty]||S.map[ty][tx]!=='o')continue;

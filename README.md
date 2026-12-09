@@ -92,6 +92,7 @@ Oude missie-id's `noor` en `daan` worden automatisch vervangen door `lotte` en `
 - **Schuilplaats:** het startpunt ligt onder een camouflagenet. Daaronder ziet en hoort niemand je, en ook lichamen blijven er onzichtbaar. Geen enkele patrouille loopt erdoorheen.
 - **Versterking:** wie gezien wordt en alarm veroorzaakt, krijgt na zo'n 10 s een groepje van drie (zware missies: vier) bewakers op zich af, vanaf het eind van de weg. Eén keer per missie, in zware missies twee keer (`REINF`, eigen ingang met `REINF_AT`).
 - **Officieren** (`OFFICERS:[index]`): herkenbaar aan pet en rode band. Binnen 4 tegels prikken ze door een vermomming heen en ze laten zich niet afleiden.
+- **Deelmissies:** elke missie bestaat uit de doelen in `OBJECTIVES` plus het ophaalpunt als laatste stap. De briefing toont ze genummerd; in het spel staat de huidige bovenin (met teller bij meerdere doelen, zoals 2/5 tanks) en een tik klapt de hele lijst uit. Bij de start en na elke voltooide deelmissie klapt de lijst even vanzelf open.
 - **Contextknop:** de laatste knop wisselt tussen Slepen, Loslaten, Neerzetten, Ontsteken, Opstaan en Uniform. Tik op het geselecteerde teamlid zelf om te stoppen.
 - **Missie mislukt** zodra één teamlid sneuvelt.
 

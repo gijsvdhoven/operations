@@ -11,11 +11,12 @@
 <div id="vig"></div>
 <div id="top">
   <button class="tb" id="bPause" aria-label="Pauze"><span class="ii" data-i="pause"></span></button>
-  <div id="obj"><span id="objTx"></span></div>
+  <div id="obj" role="button" aria-label="Deelmissies"><span id="objTx"></span></div>
   <button class="tb on" id="bEye" aria-label="Kijkkegels tonen"><span class="ii" data-i="eye"></span></button>
   <button class="tb" id="bSnd" aria-label="Geluid"><span class="ii" data-i="sound"></span></button>
   <button class="tb" id="bHelp" aria-label="Uitleg"><span class="ii" data-i="help"></span></button>
 </div>
+<ol id="objList"></ol>
 <canvas id="mini"></canvas>
 <div id="alarm">ALARM</div>
 <div id="wary"><span class="ii" data-i="eye"></span> Verhoogde paraatheid <b id="waryT"></b></div>
@@ -63,6 +64,7 @@
   <h1>Uitleg</h1>
   <h2>Regels</h2>
   <ul>
+    <li><b>Deelmissies:</b> bovenin staat de huidige deelmissie (bijvoorbeeld 2/3). Tik erop voor de hele lijst; afgevinkte delen zijn doorgestreept.</li>
     <li>Tik op een teamlid of zijn kaartje onderin en tik op de kaart om te lopen. Nog eens op het kaartje tikken centreert de camera. Tik op het geselecteerde teamlid zelf om te stoppen.</li>
     <li><b>De laatste knop</b> verandert mee met wat er kan: Slepen, Loslaten, Neerzetten, Ontsteken, Opstaan of Uniform.</li>
     <li>Sleep om de kaart te verschuiven, knijp om te zoomen.</li>

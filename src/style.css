@@ -142,3 +142,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mode.on{border-color:var(--brass);background:rgba(216,191,98,.18);color:var(--brass)}
 .act[hidden]{display:none!important}
 .extra{color:var(--dim);font-size:14px;line-height:1.6}.extra .ico{width:15px;height:15px;vertical-align:-3px;margin-right:2px}
+
+#obj{cursor:pointer;min-width:0}
+#objTx{display:flex;align-items:center;gap:6px;min-width:0;width:100%}
+#objTx .ot{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#objTx small,#objList small{color:var(--brass);font-weight:700}
+#objTx .chev .ico{width:15px;height:15px;color:var(--dim)}
+#objList{position:fixed;left:60px;right:60px;top:calc(env(safe-area-inset-top) + 58px);margin:0;padding:8px 10px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.55);font-size:14px;line-height:1.25;display:none;z-index:6}
+#objList.show{display:block}
+#objList li{display:flex;align-items:center;gap:8px;padding:6px 2px}
+#objList li+li{border-top:1px solid var(--line)}
+#objList .n{width:20px;height:20px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;flex:none}
+#objList .ico{width:16px;height:16px;flex:none;color:var(--brass)}
+#objList li.cur .n{border-color:var(--brass);color:var(--brass);font-weight:700}
+#objList li.done{color:var(--dim);text-decoration:line-through}
+#objList li.done .n{background:#3f6a3a;border-color:#5d9a55;color:#fff}
+#objList li.done .n .ico{width:12px;height:12px;color:#fff}
+#objList li.later{opacity:.6}
+.steps{margin:4px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:flex;align-items:center;gap:10px;padding:7px 0;counter-increment:s}
+.steps li::before{content:counter(s);width:22px;height:22px;border-radius:50%;border:1px solid var(--brass);color:var(--brass);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.steps li+li{border-top:1px solid var(--line)}
+.steps .ico{width:17px;height:17px;color:var(--brass);flex:none}
+.sh{margin:14px 0 2px;font-size:15px;color:var(--brass)}
